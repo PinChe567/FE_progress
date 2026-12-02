@@ -1,0 +1,834 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分析圖庫</title><link rel="stylesheet" href="../assets/report.css"></head><body><main><header><h1>分析圖庫</h1></header><p><a href="../index.html">回到實驗報告</a>　<a href="figure-index.csv" download>下載圖檔清單</a></p>
+<div class="controls"><label>圖別 <select id="family"><option value="">全部圖別</option><option>光柵方向矩陣</option><option>單條群體比較</option><option>速度機率熱圖</option><option>單隻 ON/OFF</option><option>雷達與軌跡</option><option>Holder 速度</option><option>同尺度軌跡與時程</option><option>角度與平移速度</option><option>光柵速度相關</option><option>逐段轉向時程</option></select></label>
+<label>樣本 <select id="sample"><option value="">全部樣本</option><option>A01</option><option>A02</option><option>A03</option><option>B01</option><option>B02</option><option>B03</option><option>B04</option><option>B05</option><option>B06</option><option>B07</option></select></label>
+<label>搜尋 <input type="search" id="query" placeholder="例如 trial 06" aria-label="搜尋圖名、trial 或條件"></label>
+<output id="count" aria-live="polite"></output></div>
+<div class="scroll"><table id="list" class="data-table"><thead><tr><th>圖別</th><th>樣本／test</th><th>開啟原圖</th><th>格式</th></tr></thead><tbody><tr data-kind="光柵方向矩陣" data-sid="A02"><th scope="row">光柵方向矩陣</th><td>A02</td><td><a href="grating/A02/directions-01.png">trial 01</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="A02"><th scope="row">光柵方向矩陣</th><td>A02</td><td><a href="grating/A02/directions-02.png">trial 02</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="A02"><th scope="row">光柵方向矩陣</th><td>A02</td><td><a href="grating/A02/directions-03.png">trial 03</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="A02"><th scope="row">光柵方向矩陣</th><td>A02</td><td><a href="grating/A02/directions-all.png">三個 trial 合併</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="A03"><th scope="row">光柵方向矩陣</th><td>A03</td><td><a href="grating/A03/directions-01.png">trial 01</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="A03"><th scope="row">光柵方向矩陣</th><td>A03</td><td><a href="grating/A03/directions-02.png">trial 02</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="A03"><th scope="row">光柵方向矩陣</th><td>A03</td><td><a href="grating/A03/directions-03.png">trial 03</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="A03"><th scope="row">光柵方向矩陣</th><td>A03</td><td><a href="grating/A03/directions-all.png">三個 trial 合併</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="B07"><th scope="row">光柵方向矩陣</th><td>B07</td><td><a href="grating/B07/directions-01.png">trial 01</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="B07"><th scope="row">光柵方向矩陣</th><td>B07</td><td><a href="grating/B07/directions-02.png">trial 02</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="B07"><th scope="row">光柵方向矩陣</th><td>B07</td><td><a href="grating/B07/directions-03.png">trial 03</a></td><td>PNG</td></tr>
+<tr data-kind="光柵方向矩陣" data-sid="B07"><th scope="row">光柵方向矩陣</th><td>B07</td><td><a href="grating/B07/directions-all.png">三個 trial 合併</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid=""><th scope="row">單條群體比較</th><td>群體</td><td><a href="comparisons/fixation.png">前方停留與打亂對照</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid=""><th scope="row">單條群體比較</th><td>群體</td><td><a href="comparisons/heading-dark-active.png">偏好角與 R₁ · 固定起始暗條與單亮條 · 活動達標</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid=""><th scope="row">單條群體比較</th><td>群體</td><td><a href="comparisons/heading-dark-all.png">偏好角與 R₁ · 固定起始暗條與單亮條 · 全部樣本</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid=""><th scope="row">單條群體比較</th><td>群體</td><td><a href="comparisons/heading-random-active.png">偏好角與 R₁ · 隨機起始暗條與單亮條 · 活動達標</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid=""><th scope="row">單條群體比較</th><td>群體</td><td><a href="comparisons/heading-random-all.png">偏好角與 R₁ · 隨機起始暗條與單亮條 · 全部樣本</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid=""><th scope="row">單條群體比較</th><td>群體</td><td><a href="comparisons/pairs-dark-active.png">ON/OFF 配對 · 固定起始暗條與單亮條 · 活動達標</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid=""><th scope="row">單條群體比較</th><td>群體</td><td><a href="comparisons/pairs-dark-all.png">ON/OFF 配對 · 固定起始暗條與單亮條 · 全部樣本</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid=""><th scope="row">單條群體比較</th><td>群體</td><td><a href="comparisons/pairs-random-active.png">ON/OFF 配對 · 隨機起始暗條與單亮條 · 活動達標</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid=""><th scope="row">單條群體比較</th><td>群體</td><td><a href="comparisons/pairs-random-all.png">ON/OFF 配對 · 隨機起始暗條與單亮條 · 全部樣本</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid="B01"><th scope="row">單條群體比較</th><td>B01</td><td><a href="comparisons/random-1.png">隨機起始角與末段方位</a></td><td>PNG</td></tr>
+<tr data-kind="單條群體比較" data-sid="B04"><th scope="row">單條群體比較</th><td>B04 · 學弟操作</td><td><a href="comparisons/random-4.png">隨機起始角與末段方位</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="A01"><th scope="row">速度機率熱圖</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/heat/speed_deg_s-off.png">行為攝影 · 轉向速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="A01"><th scope="row">速度機率熱圖</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/heat/speed_deg_s-on.png">行為攝影 · 轉向速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="A01"><th scope="row">速度機率熱圖</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/heat/speed_mm_s-off.png">行為攝影 · 行走速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="A01"><th scope="row">速度機率熱圖</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/heat/speed_mm_s-on.png">行為攝影 · 行走速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="A01"><th scope="row">速度機率熱圖</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/heat/speed_ratio-off.png">行為攝影 · 行走／轉向 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="A01"><th scope="row">速度機率熱圖</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/heat/speed_ratio-on.png">行為攝影 · 行走／轉向 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/heat/speed_deg_s-off.png">行為攝影 · 轉向速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/heat/speed_deg_s-on.png">行為攝影 · 轉向速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/heat/speed_mm_s-off.png">行為攝影 · 行走速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/heat/speed_mm_s-on.png">行為攝影 · 行走速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/heat/speed_ratio-off.png">行為攝影 · 行走／轉向 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/heat/speed_ratio-on.png">行為攝影 · 行走／轉向 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/heat/speed_deg_s-off.png">隨機起始暗條 · 轉向速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/heat/speed_deg_s-on.png">隨機起始暗條 · 轉向速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/heat/speed_mm_s-off.png">隨機起始暗條 · 行走速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/heat/speed_mm_s-on.png">隨機起始暗條 · 行走速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/heat/speed_ratio-off.png">隨機起始暗條 · 行走／轉向 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B01"><th scope="row">速度機率熱圖</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/heat/speed_ratio-on.png">隨機起始暗條 · 行走／轉向 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B02"><th scope="row">速度機率熱圖</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/heat/speed_deg_s-off.png">單暗條 · 轉向速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B02"><th scope="row">速度機率熱圖</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/heat/speed_deg_s-on.png">單暗條 · 轉向速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B02"><th scope="row">速度機率熱圖</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/heat/speed_mm_s-off.png">單暗條 · 行走速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B02"><th scope="row">速度機率熱圖</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/heat/speed_mm_s-on.png">單暗條 · 行走速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B02"><th scope="row">速度機率熱圖</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/heat/speed_ratio-off.png">單暗條 · 行走／轉向 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B02"><th scope="row">速度機率熱圖</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/heat/speed_ratio-on.png">單暗條 · 行走／轉向 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B03"><th scope="row">速度機率熱圖</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/heat/speed_deg_s-off.png">單亮條 · 轉向速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B03"><th scope="row">速度機率熱圖</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/heat/speed_deg_s-on.png">單亮條 · 轉向速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B03"><th scope="row">速度機率熱圖</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/heat/speed_mm_s-off.png">單亮條 · 行走速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B03"><th scope="row">速度機率熱圖</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/heat/speed_mm_s-on.png">單亮條 · 行走速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B03"><th scope="row">速度機率熱圖</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/heat/speed_ratio-off.png">單亮條 · 行走／轉向 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B03"><th scope="row">速度機率熱圖</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/heat/speed_ratio-on.png">單亮條 · 行走／轉向 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B04"><th scope="row">速度機率熱圖</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/heat/speed_deg_s-off.png">隨機起始暗條 · 轉向速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B04"><th scope="row">速度機率熱圖</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/heat/speed_deg_s-on.png">隨機起始暗條 · 轉向速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B04"><th scope="row">速度機率熱圖</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/heat/speed_mm_s-off.png">隨機起始暗條 · 行走速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B04"><th scope="row">速度機率熱圖</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/heat/speed_mm_s-on.png">隨機起始暗條 · 行走速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B04"><th scope="row">速度機率熱圖</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/heat/speed_ratio-off.png">隨機起始暗條 · 行走／轉向 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B04"><th scope="row">速度機率熱圖</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/heat/speed_ratio-on.png">隨機起始暗條 · 行走／轉向 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B05"><th scope="row">速度機率熱圖</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/heat/speed_deg_s-off.png">單暗條 · 轉向速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B05"><th scope="row">速度機率熱圖</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/heat/speed_deg_s-on.png">單暗條 · 轉向速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B05"><th scope="row">速度機率熱圖</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/heat/speed_mm_s-off.png">單暗條 · 行走速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B05"><th scope="row">速度機率熱圖</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/heat/speed_mm_s-on.png">單暗條 · 行走速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B05"><th scope="row">速度機率熱圖</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/heat/speed_ratio-off.png">單暗條 · 行走／轉向 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B05"><th scope="row">速度機率熱圖</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/heat/speed_ratio-on.png">單暗條 · 行走／轉向 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B06"><th scope="row">速度機率熱圖</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/heat/speed_deg_s-off.png">單亮條 · 轉向速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B06"><th scope="row">速度機率熱圖</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/heat/speed_deg_s-on.png">單亮條 · 轉向速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B06"><th scope="row">速度機率熱圖</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/heat/speed_mm_s-off.png">單亮條 · 行走速率 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B06"><th scope="row">速度機率熱圖</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/heat/speed_mm_s-on.png">單亮條 · 行走速率 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B06"><th scope="row">速度機率熱圖</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/heat/speed_ratio-off.png">單亮條 · 行走／轉向 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="速度機率熱圖" data-sid="B06"><th scope="row">速度機率熱圖</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/heat/speed_ratio-on.png">單亮條 · 行走／轉向 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="單隻 ON/OFF" data-sid="A01"><th scope="row">單隻 ON/OFF</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/on-off.png">行為攝影 · 海報 A–E</a></td><td>PNG</td></tr>
+<tr data-kind="單隻 ON/OFF" data-sid="B01"><th scope="row">單隻 ON/OFF</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/on-off.png">行為攝影 · 海報 A–E</a></td><td>PNG</td></tr>
+<tr data-kind="單隻 ON/OFF" data-sid="B01"><th scope="row">單隻 ON/OFF</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/on-off.png">隨機起始暗條 · 海報 A–E</a></td><td>PNG</td></tr>
+<tr data-kind="單隻 ON/OFF" data-sid="B02"><th scope="row">單隻 ON/OFF</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/on-off.png">單暗條 · 海報 A–E</a></td><td>PNG</td></tr>
+<tr data-kind="單隻 ON/OFF" data-sid="B03"><th scope="row">單隻 ON/OFF</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/on-off.png">單亮條 · 海報 A–E</a></td><td>PNG</td></tr>
+<tr data-kind="單隻 ON/OFF" data-sid="B04"><th scope="row">單隻 ON/OFF</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/on-off.png">隨機起始暗條 · 海報 A–E</a></td><td>PNG</td></tr>
+<tr data-kind="單隻 ON/OFF" data-sid="B05"><th scope="row">單隻 ON/OFF</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/on-off.png">單暗條 · 海報 A–E</a></td><td>PNG</td></tr>
+<tr data-kind="單隻 ON/OFF" data-sid="B06"><th scope="row">單隻 ON/OFF</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/on-off.png">單亮條 · 海報 A–E</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-01-off.png">行為攝影 · trial 01 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-01-on.png">行為攝影 · trial 01 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-02-off.png">行為攝影 · trial 02 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-02-on.png">行為攝影 · trial 02 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-03-off.png">行為攝影 · trial 03 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-03-on.png">行為攝影 · trial 03 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-04-off.png">行為攝影 · trial 04 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-04-on.png">行為攝影 · trial 04 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-05-off.png">行為攝影 · trial 05 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-05-on.png">行為攝影 · trial 05 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-06-off.png">行為攝影 · trial 06 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-06-on.png">行為攝影 · trial 06 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-07-off.png">行為攝影 · trial 07 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-07-on.png">行為攝影 · trial 07 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-08-off.png">行為攝影 · trial 08 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-08-on.png">行為攝影 · trial 08 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-09-off.png">行為攝影 · trial 09 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-09-on.png">行為攝影 · trial 09 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-10-off.png">行為攝影 · trial 10 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="A01"><th scope="row">雷達與軌跡</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/radar/trial-10-on.png">行為攝影 · trial 10 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-01-off.png">行為攝影 · trial 01 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-01-on.png">行為攝影 · trial 01 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-02-off.png">行為攝影 · trial 02 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-02-on.png">行為攝影 · trial 02 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-03-off.png">行為攝影 · trial 03 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-03-on.png">行為攝影 · trial 03 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-04-off.png">行為攝影 · trial 04 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-04-on.png">行為攝影 · trial 04 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-05-off.png">行為攝影 · trial 05 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-05-on.png">行為攝影 · trial 05 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-06-off.png">行為攝影 · trial 06 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-06-on.png">行為攝影 · trial 06 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-07-off.png">行為攝影 · trial 07 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-07-on.png">行為攝影 · trial 07 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-08-off.png">行為攝影 · trial 08 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-08-on.png">行為攝影 · trial 08 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-09-off.png">行為攝影 · trial 09 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-09-on.png">行為攝影 · trial 09 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-10-off.png">行為攝影 · trial 10 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/radar/trial-10-on.png">行為攝影 · trial 10 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-01-off.png">隨機起始暗條 · trial 01 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-01-on.png">隨機起始暗條 · trial 01 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-02-off.png">隨機起始暗條 · trial 02 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-02-on.png">隨機起始暗條 · trial 02 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-03-off.png">隨機起始暗條 · trial 03 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-03-on.png">隨機起始暗條 · trial 03 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-04-off.png">隨機起始暗條 · trial 04 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-04-on.png">隨機起始暗條 · trial 04 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-05-off.png">隨機起始暗條 · trial 05 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-05-on.png">隨機起始暗條 · trial 05 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-06-off.png">隨機起始暗條 · trial 06 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-06-on.png">隨機起始暗條 · trial 06 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-07-off.png">隨機起始暗條 · trial 07 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-07-on.png">隨機起始暗條 · trial 07 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-08-off.png">隨機起始暗條 · trial 08 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-08-on.png">隨機起始暗條 · trial 08 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-09-off.png">隨機起始暗條 · trial 09 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-09-on.png">隨機起始暗條 · trial 09 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-10-off.png">隨機起始暗條 · trial 10 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B01"><th scope="row">雷達與軌跡</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/radar/trial-10-on.png">隨機起始暗條 · trial 10 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-01-off.png">單暗條 · trial 01 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-01-on.png">單暗條 · trial 01 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-02-off.png">單暗條 · trial 02 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-02-on.png">單暗條 · trial 02 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-03-off.png">單暗條 · trial 03 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-03-on.png">單暗條 · trial 03 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-04-off.png">單暗條 · trial 04 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-04-on.png">單暗條 · trial 04 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-05-off.png">單暗條 · trial 05 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-05-on.png">單暗條 · trial 05 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-06-off.png">單暗條 · trial 06 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-06-on.png">單暗條 · trial 06 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-07-off.png">單暗條 · trial 07 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-07-on.png">單暗條 · trial 07 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-08-off.png">單暗條 · trial 08 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-08-on.png">單暗條 · trial 08 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-09-off.png">單暗條 · trial 09 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-09-on.png">單暗條 · trial 09 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-10-off.png">單暗條 · trial 10 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B02"><th scope="row">雷達與軌跡</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/radar/trial-10-on.png">單暗條 · trial 10 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-01-off.png">單亮條 · trial 01 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-01-on.png">單亮條 · trial 01 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-02-off.png">單亮條 · trial 02 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-02-on.png">單亮條 · trial 02 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-03-off.png">單亮條 · trial 03 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-03-on.png">單亮條 · trial 03 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-04-off.png">單亮條 · trial 04 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-04-on.png">單亮條 · trial 04 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-05-off.png">單亮條 · trial 05 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-05-on.png">單亮條 · trial 05 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-06-off.png">單亮條 · trial 06 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-06-on.png">單亮條 · trial 06 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-07-off.png">單亮條 · trial 07 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-07-on.png">單亮條 · trial 07 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-08-off.png">單亮條 · trial 08 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-08-on.png">單亮條 · trial 08 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-09-off.png">單亮條 · trial 09 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-09-on.png">單亮條 · trial 09 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-10-off.png">單亮條 · trial 10 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B03"><th scope="row">雷達與軌跡</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/radar/trial-10-on.png">單亮條 · trial 10 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-01-off.png">隨機起始暗條 · trial 01 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-01-on.png">隨機起始暗條 · trial 01 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-02-off.png">隨機起始暗條 · trial 02 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-02-on.png">隨機起始暗條 · trial 02 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-03-off.png">隨機起始暗條 · trial 03 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-03-on.png">隨機起始暗條 · trial 03 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-04-off.png">隨機起始暗條 · trial 04 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-04-on.png">隨機起始暗條 · trial 04 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-05-off.png">隨機起始暗條 · trial 05 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-05-on.png">隨機起始暗條 · trial 05 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-06-off.png">隨機起始暗條 · trial 06 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-06-on.png">隨機起始暗條 · trial 06 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-07-off.png">隨機起始暗條 · trial 07 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-07-on.png">隨機起始暗條 · trial 07 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-08-off.png">隨機起始暗條 · trial 08 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-08-on.png">隨機起始暗條 · trial 08 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-09-off.png">隨機起始暗條 · trial 09 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-09-on.png">隨機起始暗條 · trial 09 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-10-off.png">隨機起始暗條 · trial 10 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B04"><th scope="row">雷達與軌跡</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/radar/trial-10-on.png">隨機起始暗條 · trial 10 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-01-off.png">單暗條 · trial 01 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-01-on.png">單暗條 · trial 01 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-02-off.png">單暗條 · trial 02 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-02-on.png">單暗條 · trial 02 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-03-off.png">單暗條 · trial 03 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-03-on.png">單暗條 · trial 03 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-04-off.png">單暗條 · trial 04 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-04-on.png">單暗條 · trial 04 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-05-off.png">單暗條 · trial 05 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-05-on.png">單暗條 · trial 05 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-06-off.png">單暗條 · trial 06 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-06-on.png">單暗條 · trial 06 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-07-off.png">單暗條 · trial 07 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-07-on.png">單暗條 · trial 07 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-08-off.png">單暗條 · trial 08 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-08-on.png">單暗條 · trial 08 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-09-off.png">單暗條 · trial 09 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-09-on.png">單暗條 · trial 09 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-10-off.png">單暗條 · trial 10 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B05"><th scope="row">雷達與軌跡</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/radar/trial-10-on.png">單暗條 · trial 10 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-01-off.png">單亮條 · trial 01 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-01-on.png">單亮條 · trial 01 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-02-off.png">單亮條 · trial 02 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-02-on.png">單亮條 · trial 02 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-03-off.png">單亮條 · trial 03 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-03-on.png">單亮條 · trial 03 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-04-off.png">單亮條 · trial 04 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-04-on.png">單亮條 · trial 04 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-05-off.png">單亮條 · trial 05 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-05-on.png">單亮條 · trial 05 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-06-off.png">單亮條 · trial 06 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-06-on.png">單亮條 · trial 06 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-07-off.png">單亮條 · trial 07 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-07-on.png">單亮條 · trial 07 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-08-off.png">單亮條 · trial 08 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-08-on.png">單亮條 · trial 08 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-09-off.png">單亮條 · trial 09 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-09-on.png">單亮條 · trial 09 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-10-off.png">單亮條 · trial 10 · OFF</a></td><td>PNG</td></tr>
+<tr data-kind="雷達與軌跡" data-sid="B06"><th scope="row">雷達與軌跡</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/radar/trial-10-on.png">單亮條 · trial 10 · ON</a></td><td>PNG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/all-walk.svg">全部刺激 · 行走</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/all-turn.svg">全部刺激 · 轉向段</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/all-turnAll.svg">全部刺激 · 全程轉向</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bars-walk.svg">全部單條 · 行走</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bars-turn.svg">全部單條 · 轉向段</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bars-turnAll.svg">全部單條 · 全程轉向</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bright-walk.svg">單亮條 · 行走</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bright-turn.svg">單亮條 · 轉向段</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bright-turnAll.svg">單亮條 · 全程轉向</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/dark-walk.svg">單暗條 · 行走</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/dark-turn.svg">單暗條 · 轉向段</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/dark-turnAll.svg">單暗條 · 全程轉向</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/grid-walk.svg">光柵 · 行走</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/grid-turn.svg">光柵 · 轉向段</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/grid-turnAll.svg">光柵 · 全程轉向</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-01-path-on.svg">行為攝影 · trial 01 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-01-path-off.svg">行為攝影 · trial 01 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-01-bearing-time.svg">行為攝影 · trial 01 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-02-path-on.svg">行為攝影 · trial 02 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-02-path-off.svg">行為攝影 · trial 02 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-02-bearing-time.svg">行為攝影 · trial 02 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-03-path-on.svg">行為攝影 · trial 03 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-03-path-off.svg">行為攝影 · trial 03 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-03-bearing-time.svg">行為攝影 · trial 03 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-04-path-on.svg">行為攝影 · trial 04 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-04-path-off.svg">行為攝影 · trial 04 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-04-bearing-time.svg">行為攝影 · trial 04 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-05-path-on.svg">行為攝影 · trial 05 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-05-path-off.svg">行為攝影 · trial 05 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-05-bearing-time.svg">行為攝影 · trial 05 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-06-path-on.svg">行為攝影 · trial 06 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-06-path-off.svg">行為攝影 · trial 06 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-06-bearing-time.svg">行為攝影 · trial 06 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-07-path-on.svg">行為攝影 · trial 07 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-07-path-off.svg">行為攝影 · trial 07 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-07-bearing-time.svg">行為攝影 · trial 07 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-08-path-on.svg">行為攝影 · trial 08 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-08-path-off.svg">行為攝影 · trial 08 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-08-bearing-time.svg">行為攝影 · trial 08 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-09-path-on.svg">行為攝影 · trial 09 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-09-path-off.svg">行為攝影 · trial 09 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-09-bearing-time.svg">行為攝影 · trial 09 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-10-path-on.svg">行為攝影 · trial 10 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-10-path-off.svg">行為攝影 · trial 10 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-10-bearing-time.svg">行為攝影 · trial 10 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-01-path-on.svg">行為攝影 · trial 01 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-01-path-off.svg">行為攝影 · trial 01 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-01-bearing-time.svg">行為攝影 · trial 01 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-02-path-on.svg">行為攝影 · trial 02 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-02-path-off.svg">行為攝影 · trial 02 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-02-bearing-time.svg">行為攝影 · trial 02 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-03-path-on.svg">行為攝影 · trial 03 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-03-path-off.svg">行為攝影 · trial 03 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-03-bearing-time.svg">行為攝影 · trial 03 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-04-path-on.svg">行為攝影 · trial 04 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-04-path-off.svg">行為攝影 · trial 04 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-04-bearing-time.svg">行為攝影 · trial 04 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-05-path-on.svg">行為攝影 · trial 05 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-05-path-off.svg">行為攝影 · trial 05 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-05-bearing-time.svg">行為攝影 · trial 05 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-06-path-on.svg">行為攝影 · trial 06 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-06-path-off.svg">行為攝影 · trial 06 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-06-bearing-time.svg">行為攝影 · trial 06 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-07-path-on.svg">行為攝影 · trial 07 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-07-path-off.svg">行為攝影 · trial 07 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-07-bearing-time.svg">行為攝影 · trial 07 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-08-path-on.svg">行為攝影 · trial 08 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-08-path-off.svg">行為攝影 · trial 08 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-08-bearing-time.svg">行為攝影 · trial 08 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-09-path-on.svg">行為攝影 · trial 09 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-09-path-off.svg">行為攝影 · trial 09 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-09-bearing-time.svg">行為攝影 · trial 09 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-10-path-on.svg">行為攝影 · trial 10 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-10-path-off.svg">行為攝影 · trial 10 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 00</td><td><a href="landmark/B01/test-00/detail/trial-10-bearing-time.svg">行為攝影 · trial 10 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-01-path-on.svg">隨機起始暗條 · trial 01 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-01-path-off.svg">隨機起始暗條 · trial 01 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-01-bearing-time.svg">隨機起始暗條 · trial 01 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-02-path-on.svg">隨機起始暗條 · trial 02 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-02-path-off.svg">隨機起始暗條 · trial 02 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-02-bearing-time.svg">隨機起始暗條 · trial 02 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-03-path-on.svg">隨機起始暗條 · trial 03 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-03-path-off.svg">隨機起始暗條 · trial 03 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-03-bearing-time.svg">隨機起始暗條 · trial 03 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-04-path-on.svg">隨機起始暗條 · trial 04 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-04-path-off.svg">隨機起始暗條 · trial 04 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-04-bearing-time.svg">隨機起始暗條 · trial 04 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-05-path-on.svg">隨機起始暗條 · trial 05 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-05-path-off.svg">隨機起始暗條 · trial 05 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-05-bearing-time.svg">隨機起始暗條 · trial 05 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-06-path-on.svg">隨機起始暗條 · trial 06 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-06-path-off.svg">隨機起始暗條 · trial 06 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-06-bearing-time.svg">隨機起始暗條 · trial 06 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-07-path-on.svg">隨機起始暗條 · trial 07 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-07-path-off.svg">隨機起始暗條 · trial 07 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-07-bearing-time.svg">隨機起始暗條 · trial 07 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-08-path-on.svg">隨機起始暗條 · trial 08 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-08-path-off.svg">隨機起始暗條 · trial 08 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-08-bearing-time.svg">隨機起始暗條 · trial 08 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-09-path-on.svg">隨機起始暗條 · trial 09 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-09-path-off.svg">隨機起始暗條 · trial 09 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-09-bearing-time.svg">隨機起始暗條 · trial 09 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-10-path-on.svg">隨機起始暗條 · trial 10 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-10-path-off.svg">隨機起始暗條 · trial 10 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B01"><th scope="row">同尺度軌跡與時程</th><td>B01 · test 01</td><td><a href="landmark/B01/test-01/detail/trial-10-bearing-time.svg">隨機起始暗條 · trial 10 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-01-path-on.svg">單暗條 · trial 01 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-01-path-off.svg">單暗條 · trial 01 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-01-bearing-time.svg">單暗條 · trial 01 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-02-path-on.svg">單暗條 · trial 02 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-02-path-off.svg">單暗條 · trial 02 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-02-bearing-time.svg">單暗條 · trial 02 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-03-path-on.svg">單暗條 · trial 03 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-03-path-off.svg">單暗條 · trial 03 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-03-bearing-time.svg">單暗條 · trial 03 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-04-path-on.svg">單暗條 · trial 04 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-04-path-off.svg">單暗條 · trial 04 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-04-bearing-time.svg">單暗條 · trial 04 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-05-path-on.svg">單暗條 · trial 05 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-05-path-off.svg">單暗條 · trial 05 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-05-bearing-time.svg">單暗條 · trial 05 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-06-path-on.svg">單暗條 · trial 06 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-06-path-off.svg">單暗條 · trial 06 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-06-bearing-time.svg">單暗條 · trial 06 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-07-path-on.svg">單暗條 · trial 07 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-07-path-off.svg">單暗條 · trial 07 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-07-bearing-time.svg">單暗條 · trial 07 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-08-path-on.svg">單暗條 · trial 08 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-08-path-off.svg">單暗條 · trial 08 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-08-bearing-time.svg">單暗條 · trial 08 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-09-path-on.svg">單暗條 · trial 09 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-09-path-off.svg">單暗條 · trial 09 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-09-bearing-time.svg">單暗條 · trial 09 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-10-path-on.svg">單暗條 · trial 10 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-10-path-off.svg">單暗條 · trial 10 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B02"><th scope="row">同尺度軌跡與時程</th><td>B02 · test 02 · 學弟操作</td><td><a href="landmark/B02/test-02/detail/trial-10-bearing-time.svg">單暗條 · trial 10 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-01-path-on.svg">單亮條 · trial 01 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-01-path-off.svg">單亮條 · trial 01 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-01-bearing-time.svg">單亮條 · trial 01 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-02-path-on.svg">單亮條 · trial 02 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-02-path-off.svg">單亮條 · trial 02 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-02-bearing-time.svg">單亮條 · trial 02 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-03-path-on.svg">單亮條 · trial 03 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-03-path-off.svg">單亮條 · trial 03 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-03-bearing-time.svg">單亮條 · trial 03 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-04-path-on.svg">單亮條 · trial 04 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-04-path-off.svg">單亮條 · trial 04 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-04-bearing-time.svg">單亮條 · trial 04 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-05-path-on.svg">單亮條 · trial 05 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-05-path-off.svg">單亮條 · trial 05 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-05-bearing-time.svg">單亮條 · trial 05 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-06-path-on.svg">單亮條 · trial 06 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-06-path-off.svg">單亮條 · trial 06 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-06-bearing-time.svg">單亮條 · trial 06 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-07-path-on.svg">單亮條 · trial 07 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-07-path-off.svg">單亮條 · trial 07 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-07-bearing-time.svg">單亮條 · trial 07 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-08-path-on.svg">單亮條 · trial 08 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-08-path-off.svg">單亮條 · trial 08 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-08-bearing-time.svg">單亮條 · trial 08 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-09-path-on.svg">單亮條 · trial 09 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-09-path-off.svg">單亮條 · trial 09 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-09-bearing-time.svg">單亮條 · trial 09 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-10-path-on.svg">單亮條 · trial 10 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-10-path-off.svg">單亮條 · trial 10 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B03"><th scope="row">同尺度軌跡與時程</th><td>B03 · test 03 · 學弟操作</td><td><a href="landmark/B03/test-03/detail/trial-10-bearing-time.svg">單亮條 · trial 10 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-01-path-on.svg">隨機起始暗條 · trial 01 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-01-path-off.svg">隨機起始暗條 · trial 01 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-01-bearing-time.svg">隨機起始暗條 · trial 01 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-02-path-on.svg">隨機起始暗條 · trial 02 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-02-path-off.svg">隨機起始暗條 · trial 02 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-02-bearing-time.svg">隨機起始暗條 · trial 02 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-03-path-on.svg">隨機起始暗條 · trial 03 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-03-path-off.svg">隨機起始暗條 · trial 03 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-03-bearing-time.svg">隨機起始暗條 · trial 03 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-04-path-on.svg">隨機起始暗條 · trial 04 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-04-path-off.svg">隨機起始暗條 · trial 04 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-04-bearing-time.svg">隨機起始暗條 · trial 04 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-05-path-on.svg">隨機起始暗條 · trial 05 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-05-path-off.svg">隨機起始暗條 · trial 05 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-05-bearing-time.svg">隨機起始暗條 · trial 05 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-06-path-on.svg">隨機起始暗條 · trial 06 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-06-path-off.svg">隨機起始暗條 · trial 06 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-06-bearing-time.svg">隨機起始暗條 · trial 06 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-07-path-on.svg">隨機起始暗條 · trial 07 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-07-path-off.svg">隨機起始暗條 · trial 07 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-07-bearing-time.svg">隨機起始暗條 · trial 07 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-08-path-on.svg">隨機起始暗條 · trial 08 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-08-path-off.svg">隨機起始暗條 · trial 08 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-08-bearing-time.svg">隨機起始暗條 · trial 08 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-09-path-on.svg">隨機起始暗條 · trial 09 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-09-path-off.svg">隨機起始暗條 · trial 09 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-09-bearing-time.svg">隨機起始暗條 · trial 09 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-10-path-on.svg">隨機起始暗條 · trial 10 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-10-path-off.svg">隨機起始暗條 · trial 10 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B04"><th scope="row">同尺度軌跡與時程</th><td>B04 · test 04 · 學弟操作</td><td><a href="landmark/B04/test-04/detail/trial-10-bearing-time.svg">隨機起始暗條 · trial 10 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-01-path-on.svg">單暗條 · trial 01 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-01-path-off.svg">單暗條 · trial 01 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-01-bearing-time.svg">單暗條 · trial 01 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-02-path-on.svg">單暗條 · trial 02 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-02-path-off.svg">單暗條 · trial 02 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-02-bearing-time.svg">單暗條 · trial 02 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-03-path-on.svg">單暗條 · trial 03 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-03-path-off.svg">單暗條 · trial 03 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-03-bearing-time.svg">單暗條 · trial 03 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-04-path-on.svg">單暗條 · trial 04 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-04-path-off.svg">單暗條 · trial 04 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-04-bearing-time.svg">單暗條 · trial 04 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-05-path-on.svg">單暗條 · trial 05 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-05-path-off.svg">單暗條 · trial 05 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-05-bearing-time.svg">單暗條 · trial 05 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-06-path-on.svg">單暗條 · trial 06 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-06-path-off.svg">單暗條 · trial 06 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-06-bearing-time.svg">單暗條 · trial 06 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-07-path-on.svg">單暗條 · trial 07 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-07-path-off.svg">單暗條 · trial 07 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-07-bearing-time.svg">單暗條 · trial 07 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-08-path-on.svg">單暗條 · trial 08 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-08-path-off.svg">單暗條 · trial 08 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-08-bearing-time.svg">單暗條 · trial 08 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-09-path-on.svg">單暗條 · trial 09 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-09-path-off.svg">單暗條 · trial 09 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-09-bearing-time.svg">單暗條 · trial 09 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-10-path-on.svg">單暗條 · trial 10 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-10-path-off.svg">單暗條 · trial 10 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B05"><th scope="row">同尺度軌跡與時程</th><td>B05 · test 05</td><td><a href="landmark/B05/test-05/detail/trial-10-bearing-time.svg">單暗條 · trial 10 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-01-path-on.svg">單亮條 · trial 01 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-01-path-off.svg">單亮條 · trial 01 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-01-bearing-time.svg">單亮條 · trial 01 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-02-path-on.svg">單亮條 · trial 02 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-02-path-off.svg">單亮條 · trial 02 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-02-bearing-time.svg">單亮條 · trial 02 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-03-path-on.svg">單亮條 · trial 03 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-03-path-off.svg">單亮條 · trial 03 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-03-bearing-time.svg">單亮條 · trial 03 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-04-path-on.svg">單亮條 · trial 04 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-04-path-off.svg">單亮條 · trial 04 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-04-bearing-time.svg">單亮條 · trial 04 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-05-path-on.svg">單亮條 · trial 05 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-05-path-off.svg">單亮條 · trial 05 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-05-bearing-time.svg">單亮條 · trial 05 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-06-path-on.svg">單亮條 · trial 06 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-06-path-off.svg">單亮條 · trial 06 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-06-bearing-time.svg">單亮條 · trial 06 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-07-path-on.svg">單亮條 · trial 07 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-07-path-off.svg">單亮條 · trial 07 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-07-bearing-time.svg">單亮條 · trial 07 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-08-path-on.svg">單亮條 · trial 08 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-08-path-off.svg">單亮條 · trial 08 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-08-bearing-time.svg">單亮條 · trial 08 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-09-path-on.svg">單亮條 · trial 09 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-09-path-off.svg">單亮條 · trial 09 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-09-bearing-time.svg">單亮條 · trial 09 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-10-path-on.svg">單亮條 · trial 10 · 刺激期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-10-path-off.svg">單亮條 · trial 10 · 全暗期軌跡</a></td><td>SVG</td></tr>
+<tr data-kind="同尺度軌跡與時程" data-sid="B06"><th scope="row">同尺度軌跡與時程</th><td>B06 · test 06</td><td><a href="landmark/B06/test-06/detail/trial-10-bearing-time.svg">單亮條 · trial 10 · 條紋方位時程</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/win-bearing-on.svg">單亮條 · 關燈前後各 20 秒 · 條紋方位 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/win-bearing-off.svg">單亮條 · 關燈前後各 20 秒 · 條紋方位 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/win-bearing-curve.svg">單亮條 · 關燈前後各 20 秒 · 條紋方位 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/win-heading-on.svg">單亮條 · 關燈前後各 20 秒 · 虛擬航向 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/win-heading-off.svg">單亮條 · 關燈前後各 20 秒 · 虛擬航向 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/win-heading-curve.svg">單亮條 · 關燈前後各 20 秒 · 虛擬航向 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/full-bearing-on.svg">單亮條 · 各狀態全段 · 條紋方位 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/full-bearing-off.svg">單亮條 · 各狀態全段 · 條紋方位 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/full-bearing-curve.svg">單亮條 · 各狀態全段 · 條紋方位 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/full-heading-on.svg">單亮條 · 各狀態全段 · 虛擬航向 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/full-heading-off.svg">單亮條 · 各狀態全段 · 虛擬航向 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/light/full-heading-curve.svg">單亮條 · 各狀態全段 · 虛擬航向 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/win-bearing-on.svg">單暗條 · 關燈前後各 20 秒 · 條紋方位 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/win-bearing-off.svg">單暗條 · 關燈前後各 20 秒 · 條紋方位 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/win-bearing-curve.svg">單暗條 · 關燈前後各 20 秒 · 條紋方位 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/win-heading-on.svg">單暗條 · 關燈前後各 20 秒 · 虛擬航向 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/win-heading-off.svg">單暗條 · 關燈前後各 20 秒 · 虛擬航向 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/win-heading-curve.svg">單暗條 · 關燈前後各 20 秒 · 虛擬航向 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/full-bearing-on.svg">單暗條 · 各狀態全段 · 條紋方位 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/full-bearing-off.svg">單暗條 · 各狀態全段 · 條紋方位 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/full-bearing-curve.svg">單暗條 · 各狀態全段 · 條紋方位 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/full-heading-on.svg">單暗條 · 各狀態全段 · 虛擬航向 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/full-heading-off.svg">單暗條 · 各狀態全段 · 虛擬航向 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/dark/full-heading-curve.svg">單暗條 · 各狀態全段 · 虛擬航向 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/win-bearing-on.svg">隨機起始暗條 · 關燈前後各 20 秒 · 條紋方位 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/win-bearing-off.svg">隨機起始暗條 · 關燈前後各 20 秒 · 條紋方位 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/win-bearing-curve.svg">隨機起始暗條 · 關燈前後各 20 秒 · 條紋方位 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/win-heading-on.svg">隨機起始暗條 · 關燈前後各 20 秒 · 虛擬航向 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/win-heading-off.svg">隨機起始暗條 · 關燈前後各 20 秒 · 虛擬航向 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/win-heading-curve.svg">隨機起始暗條 · 關燈前後各 20 秒 · 虛擬航向 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/full-bearing-on.svg">隨機起始暗條 · 各狀態全段 · 條紋方位 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/full-bearing-off.svg">隨機起始暗條 · 各狀態全段 · 條紋方位 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/full-bearing-curve.svg">隨機起始暗條 · 各狀態全段 · 條紋方位 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/full-heading-on.svg">隨機起始暗條 · 各狀態全段 · 虛擬航向 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/full-heading-off.svg">隨機起始暗條 · 各狀態全段 · 虛擬航向 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/random/full-heading-curve.svg">隨機起始暗條 · 各狀態全段 · 虛擬航向 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/win-bearing-on.svg">行為攝影 · 關燈前後各 20 秒 · 條紋方位 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/win-bearing-off.svg">行為攝影 · 關燈前後各 20 秒 · 條紋方位 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/win-bearing-curve.svg">行為攝影 · 關燈前後各 20 秒 · 條紋方位 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/win-heading-on.svg">行為攝影 · 關燈前後各 20 秒 · 虛擬航向 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/win-heading-off.svg">行為攝影 · 關燈前後各 20 秒 · 虛擬航向 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/win-heading-curve.svg">行為攝影 · 關燈前後各 20 秒 · 虛擬航向 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/full-bearing-on.svg">行為攝影 · 各狀態全段 · 條紋方位 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/full-bearing-off.svg">行為攝影 · 各狀態全段 · 條紋方位 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/full-bearing-curve.svg">行為攝影 · 各狀態全段 · 條紋方位 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/full-heading-on.svg">行為攝影 · 各狀態全段 · 虛擬航向 · 刺激期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/full-heading-off.svg">行為攝影 · 各狀態全段 · 虛擬航向 · 全暗期</a></td><td>SVG</td></tr>
+<tr data-kind="角度與平移速度" data-sid=""><th scope="row">角度與平移速度</th><td>群體</td><td><a href="angle-speed/film/full-heading-curve.svg">行為攝影 · 各狀態全段 · 虛擬航向 · 平均速率</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/all-y-trials.svg">全部 trial · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/all-y-epochs.svg">全部 trial · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/all-delta-trials.svg">全部 trial · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/all-delta-epochs.svg">全部 trial · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/1-y-trials.svg">trial 01 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/1-y-epochs.svg">trial 01 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/1-delta-trials.svg">trial 01 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/1-delta-epochs.svg">trial 01 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/2-y-trials.svg">trial 02 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/2-y-epochs.svg">trial 02 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/2-delta-trials.svg">trial 02 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/2-delta-epochs.svg">trial 02 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/3-y-trials.svg">trial 03 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/3-y-epochs.svg">trial 03 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/3-delta-trials.svg">trial 03 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid=""><th scope="row">光柵速度相關</th><td>群體</td><td><a href="grating/all/correlation/3-delta-epochs.svg">trial 03 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/all-y-trials.svg">全部 trial · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/all-y-epochs.svg">全部 trial · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/all-delta-trials.svg">全部 trial · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/all-delta-epochs.svg">全部 trial · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/1-y-trials.svg">trial 01 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/1-y-epochs.svg">trial 01 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/1-delta-trials.svg">trial 01 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/1-delta-epochs.svg">trial 01 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/2-y-trials.svg">trial 02 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/2-y-epochs.svg">trial 02 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/2-delta-trials.svg">trial 02 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/2-delta-epochs.svg">trial 02 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/3-y-trials.svg">trial 03 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/3-y-epochs.svg">trial 03 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/3-delta-trials.svg">trial 03 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A02"><th scope="row">光柵速度相關</th><td>A02</td><td><a href="grating/A02/correlation/3-delta-epochs.svg">trial 03 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/all-y-trials.svg">全部 trial · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/all-y-epochs.svg">全部 trial · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/all-delta-trials.svg">全部 trial · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/all-delta-epochs.svg">全部 trial · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/1-y-trials.svg">trial 01 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/1-y-epochs.svg">trial 01 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/1-delta-trials.svg">trial 01 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/1-delta-epochs.svg">trial 01 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/2-y-trials.svg">trial 02 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/2-y-epochs.svg">trial 02 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/2-delta-trials.svg">trial 02 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/2-delta-epochs.svg">trial 02 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/3-y-trials.svg">trial 03 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/3-y-epochs.svg">trial 03 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/3-delta-trials.svg">trial 03 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="A03"><th scope="row">光柵速度相關</th><td>A03</td><td><a href="grating/A03/correlation/3-delta-epochs.svg">trial 03 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/all-y-trials.svg">全部 trial · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/all-y-epochs.svg">全部 trial · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/all-delta-trials.svg">全部 trial · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/all-delta-epochs.svg">全部 trial · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/1-y-trials.svg">trial 01 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/1-y-epochs.svg">trial 01 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/1-delta-trials.svg">trial 01 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/1-delta-epochs.svg">trial 01 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/2-y-trials.svg">trial 02 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/2-y-epochs.svg">trial 02 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/2-delta-trials.svg">trial 02 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/2-delta-epochs.svg">trial 02 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/3-y-trials.svg">trial 03 · 移動時轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/3-y-epochs.svg">trial 03 · 移動時轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/3-delta-trials.svg">trial 03 · 扣基線後轉速 · 每點一個 trial</a></td><td>SVG</td></tr>
+<tr data-kind="光柵速度相關" data-sid="B07"><th scope="row">光柵速度相關</th><td>B07</td><td><a href="grating/B07/correlation/3-delta-epochs.svg">trial 03 · 扣基線後轉速 · 每點一個刺激段</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-01.svg">trial 01 · 刺激 01</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-02.svg">trial 01 · 刺激 02</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-03.svg">trial 01 · 刺激 03</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-04.svg">trial 01 · 刺激 04</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-05.svg">trial 01 · 刺激 05</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-06.svg">trial 01 · 刺激 06</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-07.svg">trial 01 · 刺激 07</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-08.svg">trial 01 · 刺激 08</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-09.svg">trial 01 · 刺激 09</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-10.svg">trial 01 · 刺激 10</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-11.svg">trial 01 · 刺激 11</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-12.svg">trial 01 · 刺激 12</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-13.svg">trial 01 · 刺激 13</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-14.svg">trial 01 · 刺激 14</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-15.svg">trial 01 · 刺激 15</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-16.svg">trial 01 · 刺激 16</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-17.svg">trial 01 · 刺激 17</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-18.svg">trial 01 · 刺激 18</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-19.svg">trial 01 · 刺激 19</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-20.svg">trial 01 · 刺激 20</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-21.svg">trial 01 · 刺激 21</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-22.svg">trial 01 · 刺激 22</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-23.svg">trial 01 · 刺激 23</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-01-epoch-24.svg">trial 01 · 刺激 24</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-01.svg">trial 02 · 刺激 01</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-02.svg">trial 02 · 刺激 02</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-03.svg">trial 02 · 刺激 03</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-04.svg">trial 02 · 刺激 04</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-05.svg">trial 02 · 刺激 05</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-06.svg">trial 02 · 刺激 06</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-07.svg">trial 02 · 刺激 07</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-08.svg">trial 02 · 刺激 08</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-09.svg">trial 02 · 刺激 09</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-10.svg">trial 02 · 刺激 10</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-11.svg">trial 02 · 刺激 11</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-12.svg">trial 02 · 刺激 12</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-13.svg">trial 02 · 刺激 13</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-14.svg">trial 02 · 刺激 14</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-15.svg">trial 02 · 刺激 15</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-16.svg">trial 02 · 刺激 16</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-17.svg">trial 02 · 刺激 17</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-18.svg">trial 02 · 刺激 18</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-19.svg">trial 02 · 刺激 19</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-20.svg">trial 02 · 刺激 20</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-21.svg">trial 02 · 刺激 21</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-22.svg">trial 02 · 刺激 22</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-23.svg">trial 02 · 刺激 23</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-02-epoch-24.svg">trial 02 · 刺激 24</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-01.svg">trial 03 · 刺激 01</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-02.svg">trial 03 · 刺激 02</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-03.svg">trial 03 · 刺激 03</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-04.svg">trial 03 · 刺激 04</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-05.svg">trial 03 · 刺激 05</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-06.svg">trial 03 · 刺激 06</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-07.svg">trial 03 · 刺激 07</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-08.svg">trial 03 · 刺激 08</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-09.svg">trial 03 · 刺激 09</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-10.svg">trial 03 · 刺激 10</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-11.svg">trial 03 · 刺激 11</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-12.svg">trial 03 · 刺激 12</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-13.svg">trial 03 · 刺激 13</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-14.svg">trial 03 · 刺激 14</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-15.svg">trial 03 · 刺激 15</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-16.svg">trial 03 · 刺激 16</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-17.svg">trial 03 · 刺激 17</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-18.svg">trial 03 · 刺激 18</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-19.svg">trial 03 · 刺激 19</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-20.svg">trial 03 · 刺激 20</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-21.svg">trial 03 · 刺激 21</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-22.svg">trial 03 · 刺激 22</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-23.svg">trial 03 · 刺激 23</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A02"><th scope="row">逐段轉向時程</th><td>A02</td><td><a href="grating/A02/trace/trial-03-epoch-24.svg">trial 03 · 刺激 24</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-01.svg">trial 01 · 刺激 01</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-02.svg">trial 01 · 刺激 02</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-03.svg">trial 01 · 刺激 03</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-04.svg">trial 01 · 刺激 04</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-05.svg">trial 01 · 刺激 05</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-06.svg">trial 01 · 刺激 06</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-07.svg">trial 01 · 刺激 07</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-08.svg">trial 01 · 刺激 08</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-09.svg">trial 01 · 刺激 09</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-10.svg">trial 01 · 刺激 10</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-11.svg">trial 01 · 刺激 11</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-12.svg">trial 01 · 刺激 12</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-13.svg">trial 01 · 刺激 13</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-14.svg">trial 01 · 刺激 14</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-15.svg">trial 01 · 刺激 15</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-16.svg">trial 01 · 刺激 16</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-17.svg">trial 01 · 刺激 17</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-18.svg">trial 01 · 刺激 18</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-19.svg">trial 01 · 刺激 19</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-20.svg">trial 01 · 刺激 20</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-21.svg">trial 01 · 刺激 21</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-22.svg">trial 01 · 刺激 22</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-23.svg">trial 01 · 刺激 23</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-01-epoch-24.svg">trial 01 · 刺激 24</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-01.svg">trial 02 · 刺激 01</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-02.svg">trial 02 · 刺激 02</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-03.svg">trial 02 · 刺激 03</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-04.svg">trial 02 · 刺激 04</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-05.svg">trial 02 · 刺激 05</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-06.svg">trial 02 · 刺激 06</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-07.svg">trial 02 · 刺激 07</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-08.svg">trial 02 · 刺激 08</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-09.svg">trial 02 · 刺激 09</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-10.svg">trial 02 · 刺激 10</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-11.svg">trial 02 · 刺激 11</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-12.svg">trial 02 · 刺激 12</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-13.svg">trial 02 · 刺激 13</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-14.svg">trial 02 · 刺激 14</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-15.svg">trial 02 · 刺激 15</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-16.svg">trial 02 · 刺激 16</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-17.svg">trial 02 · 刺激 17</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-18.svg">trial 02 · 刺激 18</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-19.svg">trial 02 · 刺激 19</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-20.svg">trial 02 · 刺激 20</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-21.svg">trial 02 · 刺激 21</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-22.svg">trial 02 · 刺激 22</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-23.svg">trial 02 · 刺激 23</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-02-epoch-24.svg">trial 02 · 刺激 24</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-01.svg">trial 03 · 刺激 01</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-02.svg">trial 03 · 刺激 02</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-03.svg">trial 03 · 刺激 03</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-04.svg">trial 03 · 刺激 04</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-05.svg">trial 03 · 刺激 05</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-06.svg">trial 03 · 刺激 06</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-07.svg">trial 03 · 刺激 07</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-08.svg">trial 03 · 刺激 08</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-09.svg">trial 03 · 刺激 09</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-10.svg">trial 03 · 刺激 10</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-11.svg">trial 03 · 刺激 11</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-12.svg">trial 03 · 刺激 12</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-13.svg">trial 03 · 刺激 13</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-14.svg">trial 03 · 刺激 14</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-15.svg">trial 03 · 刺激 15</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-16.svg">trial 03 · 刺激 16</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-17.svg">trial 03 · 刺激 17</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-18.svg">trial 03 · 刺激 18</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-19.svg">trial 03 · 刺激 19</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-20.svg">trial 03 · 刺激 20</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-21.svg">trial 03 · 刺激 21</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-22.svg">trial 03 · 刺激 22</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-23.svg">trial 03 · 刺激 23</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="A03"><th scope="row">逐段轉向時程</th><td>A03</td><td><a href="grating/A03/trace/trial-03-epoch-24.svg">trial 03 · 刺激 24</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-01.svg">trial 01 · 刺激 01</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-02.svg">trial 01 · 刺激 02</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-03.svg">trial 01 · 刺激 03</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-04.svg">trial 01 · 刺激 04</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-05.svg">trial 01 · 刺激 05</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-06.svg">trial 01 · 刺激 06</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-07.svg">trial 01 · 刺激 07</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-08.svg">trial 01 · 刺激 08</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-09.svg">trial 01 · 刺激 09</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-10.svg">trial 01 · 刺激 10</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-11.svg">trial 01 · 刺激 11</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-12.svg">trial 01 · 刺激 12</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-13.svg">trial 01 · 刺激 13</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-14.svg">trial 01 · 刺激 14</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-15.svg">trial 01 · 刺激 15</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-16.svg">trial 01 · 刺激 16</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-17.svg">trial 01 · 刺激 17</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-18.svg">trial 01 · 刺激 18</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-19.svg">trial 01 · 刺激 19</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-20.svg">trial 01 · 刺激 20</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-21.svg">trial 01 · 刺激 21</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-22.svg">trial 01 · 刺激 22</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-23.svg">trial 01 · 刺激 23</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-01-epoch-24.svg">trial 01 · 刺激 24</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-01.svg">trial 02 · 刺激 01</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-02.svg">trial 02 · 刺激 02</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-03.svg">trial 02 · 刺激 03</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-04.svg">trial 02 · 刺激 04</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-05.svg">trial 02 · 刺激 05</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-06.svg">trial 02 · 刺激 06</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-07.svg">trial 02 · 刺激 07</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-08.svg">trial 02 · 刺激 08</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-09.svg">trial 02 · 刺激 09</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-10.svg">trial 02 · 刺激 10</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-11.svg">trial 02 · 刺激 11</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-12.svg">trial 02 · 刺激 12</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-13.svg">trial 02 · 刺激 13</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-14.svg">trial 02 · 刺激 14</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-15.svg">trial 02 · 刺激 15</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-16.svg">trial 02 · 刺激 16</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-17.svg">trial 02 · 刺激 17</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-18.svg">trial 02 · 刺激 18</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-19.svg">trial 02 · 刺激 19</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-20.svg">trial 02 · 刺激 20</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-21.svg">trial 02 · 刺激 21</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-22.svg">trial 02 · 刺激 22</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-23.svg">trial 02 · 刺激 23</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-02-epoch-24.svg">trial 02 · 刺激 24</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-01.svg">trial 03 · 刺激 01</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-02.svg">trial 03 · 刺激 02</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-03.svg">trial 03 · 刺激 03</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-04.svg">trial 03 · 刺激 04</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-05.svg">trial 03 · 刺激 05</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-06.svg">trial 03 · 刺激 06</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-07.svg">trial 03 · 刺激 07</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-08.svg">trial 03 · 刺激 08</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-09.svg">trial 03 · 刺激 09</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-10.svg">trial 03 · 刺激 10</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-11.svg">trial 03 · 刺激 11</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-12.svg">trial 03 · 刺激 12</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-13.svg">trial 03 · 刺激 13</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-14.svg">trial 03 · 刺激 14</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-15.svg">trial 03 · 刺激 15</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-16.svg">trial 03 · 刺激 16</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-17.svg">trial 03 · 刺激 17</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-18.svg">trial 03 · 刺激 18</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-19.svg">trial 03 · 刺激 19</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-20.svg">trial 03 · 刺激 20</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-21.svg">trial 03 · 刺激 21</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-22.svg">trial 03 · 刺激 22</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-23.svg">trial 03 · 刺激 23</a></td><td>SVG</td></tr>
+<tr data-kind="逐段轉向時程" data-sid="B07"><th scope="row">逐段轉向時程</th><td>B07</td><td><a href="grating/B07/trace/trial-03-epoch-24.svg">trial 03 · 刺激 24</a></td><td>SVG</td></tr>
+</tbody></table></div><script>
+const rows=Array.from(document.querySelectorAll('#list tbody tr'));
+const find=id=>document.getElementById(id);
+function filter(){const kind=find('family').value,sid=find('sample').value,words=find('query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;
+for(const row of rows){const ok=(!kind||kind===row.dataset.kind)&&(!sid||sid===row.dataset.sid)&&words.every(w=>row.textContent.toLowerCase().includes(w));row.hidden=!ok;if(ok)n++;}
+find('count').textContent=n+' / '+rows.length+' 張';}
+['family','sample'].forEach(id=>find(id).addEventListener('change',filter));find('query').addEventListener('input',filter);filter();</script></main></body></html>

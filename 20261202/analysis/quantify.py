@@ -1,0 +1,234 @@
+"""Recompute the report's fly-level tests from its published tables (Python 3 + NumPy)."""
+import csv
+from collections import defaultdict
+from itertools import combinations, islice, product
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+COLUMNS = ("mean", "top50", "top20")
+CONDITIONS = ("all", "bars", "bright", "dark", "grid")
+MODES = ("turn", "turnAll")
+
+
+def read_table(name):
+    with (DATA / name).open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def write_table(name, rows):
+    with (DATA / name).open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def holm(p_values):
+    p = np.asarray(p_values)
+    order = np.argsort(p)
+    result = np.empty_like(p)
+    result[order] = np.minimum(1, np.maximum.accumulate(p[order] * np.arange(len(p), 0, -1)))
+    return result.tolist()
+
+
+def exact_group_test(new, old):
+    """Two-sided permutation p = fraction with |mean difference| >= observed."""
+    data = np.concatenate((new, old))
+    n, m = len(new), len(old)
+    observed = new.mean(axis=0) - old.mean(axis=0)
+    small = min(n, m)
+    grand = data.sum(axis=0)
+    threshold = np.abs(observed) - np.maximum(1.0, np.abs(observed)) * 1e-12
+    counts = np.zeros(data.shape[1], dtype=np.int64)
+    sequence = combinations(range(n+m), small)
+    assignments = 0
+    while batch := list(islice(sequence, 16384)):
+        group_sum = data[np.asarray(batch)].sum(axis=1)
+        difference = group_sum/small - (grand-group_sum)/(n+m-small)
+        counts += (np.abs(difference) >= threshold).sum(axis=0)
+        assignments += len(batch)
+    assert assignments == math.comb(n+m, small)
+    return counts / assignments, assignments
+
+
+def subset(fly, stimulus):
+    if stimulus == "all" or (stimulus == "bars" and "grid" not in fly["byCond"]):
+        return fly["all"]
+    if stimulus == "bars":
+        return fly["byCond"].get("bright") or fly["byCond"].get("dark")
+    return fly["byCond"].get(stimulus)
+
+
+def holder_tests():
+    lines = (ROOT/"assets/analysis-data.js").read_text(encoding="utf8").splitlines()
+    payload = json.loads(next(line for line in lines if line.startswith("const FEData="))[13:-1])
+    flies = payload["holder-data"]["flies"]
+    catalog = payload["sample-catalog"]["flies"]
+    records, inputs = [], []
+    rng = np.random.default_rng(1201)
+    for condition in CONDITIONS:
+        groups = {"new": [], "old": []}
+        for fly in flies:
+            values = subset(fly, condition)
+            if values is None:
+                continue
+            row = [x for mode in MODES for x in values[mode]]
+            assert np.isfinite(row).all()
+            group = fly["holder"]
+            groups[group].append(row)
+            item = {"condition": condition, "sample":catalog[f"{fly['date']}-{fly['sid']}"], "holder":group}
+            item.update({f"{mode}_{col}":v for (mode,col),v in zip(product(MODES,COLUMNS),row)})
+            inputs.append(item)
+        new, old = [np.asarray(groups[g], dtype=float) for g in ("new", "old")]
+        for group, values in [("new",new),("old",old)]:
+            for j, mode in enumerate(MODES):
+                plotted = payload["figure-data"][condition+"-"+mode]["stats"][group]
+                assert plotted["n"] == len(values)
+                if len(values):
+                    assert np.allclose(values[:,3*j:3*j+3].mean(axis=0),plotted["mean"])
+        if len(new) and len(old):
+            p, permutations = exact_group_test(new, old)
+            # Resample independent flies within holder, preserving the six values per fly.
+            bnew = new[rng.integers(len(new),size=(20000,len(new)))].mean(axis=1)
+            bold = old[rng.integers(len(old),size=(20000,len(old)))].mean(axis=1)
+            lo, hi = np.percentile(bnew-bold, [2.5,97.5], axis=0)
+        for i,(mode,col) in enumerate(product(MODES,COLUMNS)):
+            comparable = bool(len(new) and len(old))
+            records.append(dict(condition=condition,window=mode,metric=col,n_new=len(new),n_old=len(old),
+                    new_mean_deg_s=float(new[:,i].mean()) if len(new) else None,
+                    old_mean_deg_s=float(old[:,i].mean()) if len(old) else None,
+                    delta_new_minus_old_deg_s=float(new[:,i].mean()-old[:,i].mean()) if comparable else None,
+                    ci95_low_deg_s=float(lo[i]) if comparable else None,ci95_high_deg_s=float(hi[i]) if comparable else None,
+                    raw_p=float(p[i]) if comparable else None,holm_p=None,assignments=permutations if comparable else 0,
+                    marker="NA"))
+    tested=[r for r in records if r["raw_p"] is not None]
+    assert len(tested)==24
+    for r,adj in zip(tested,holm([r["raw_p"] for r in tested])):
+        r["holm_p"]=adj
+        r["marker"]="***" if adj<.001 else "**" if adj<.01 else "*" if adj<.05 else "ns"
+    write_table("holder_turning_tests.csv",records)
+    write_table("holder_turning_inputs.csv",inputs)
+    return records
+
+
+def positive_effect_test(effects):
+    """Exact one-sided sign flip of the fly effects (symmetric zero null)."""
+    x = np.asarray(effects)
+    signs = np.asarray(list(product([-1,1], repeat=len(x))))
+    return float(np.mean((signs*x).mean(axis=1) >= x.mean()-1e-12))
+
+
+def behavior_tests():
+    sessions = read_table("sessions.csv")
+    activity = {(r["sample"],r["test"]):r["activity"] for r in sessions}
+    kinds = {(r["sample"],r["test"]):r["condition"] for r in sessions}
+    fixation = read_table("fixation.csv")
+    front=[]
+    for row in fixation:
+        obs,expected,p = map(float,(row["observed_pct"],row["null_mean_pct"],row["p_BH"]))
+        front.append(dict(sample=row["sample"],test=row["test"],kind=kinds[row["sample"],row["test"]],
+                    observed=obs,expected=expected,effect=obs-expected,raw_p=float(row["p_one_tailed"]),adjusted_p=p,
+                    supported=bool(obs>expected and p<.05)))
+    readouts = defaultdict(dict)
+    for r in read_table("bar_states.csv"):
+        if r["condition"]!="light" or r["window"]!="win": continue
+        readouts[r["sample"],r["test"],r["trial"]][r["state"]] = r
+    r_pairs=[]
+    for (fly,test,trial),states in readouts.items():
+        if set(states)!={"on","off"}:continue
+        on,off = (states[state] for state in ("on","off"))
+        if not all(r["walking_R1"] and float(r["valid_s"])>=18 and float(r["valid_s"])*float(r["walking_pct"])/100>=3 for r in (on,off)):continue
+        x,y = float(on["walking_R1"]),float(off["walking_R1"])
+        r_pairs.append(dict(sample=fly,test=test,trial=int(trial),r1_on=x,r1_off=y,delta_on_minus_off=x-y))
+    write_table("light_bar_r1_pairs.csv",r_pairs)
+    light=[]
+    for fly,test in sorted({(k["sample"],k["test"]) for k in r_pairs}):
+        pairs=[k for k in r_pairs if k["sample"]==fly and k["test"]==test]
+        x=np.array([k["r1_on"] for k in pairs]);y=np.array([k["r1_off"] for k in pairs])
+        light.append(dict(sample=fly,n_pairs=len(x),n_positive=int((x>y).sum()),on=float(x.mean()),off=float(y.mean()),effect=float((x-y).mean())))
+    epochs=read_table("grating_epochs.csv")
+    grouped=defaultdict(list)
+    for r in epochs:
+        assert float(r["motion_valid_s"])>0 and float(r["pre_valid_s"])>0
+        grouped[r["sample"],int(r["trial"])].append(r)
+    trial_grid=[]
+    for (fly,trial),rows in sorted(grouped.items()):
+        assert len(rows)==24
+        aligned=[];same=0
+        for e in rows:
+            stim,raw,before=map(float,[e["grating_deg_s"],e["fly_deg_s"],e["pre_deg_s"]])
+            assert stim!=0
+            same+=raw*stim>0
+            delta=np.sign(stim)*(raw-before)
+            assert np.isclose(delta,float(e["aligned_delta_deg_s"]))
+            aligned.append(delta)
+        trial_grid.append(dict(sample=fly,trial=trial,n_epochs=len(rows),same_direction=same,
+                same_direction_pct=100*same/len(rows),aligned_delta_deg_s=float(np.mean(aligned))))
+    write_table("grating_by_trial.csv",trial_grid)
+    grating=[]
+    for fly in sorted({i["sample"] for i in trial_grid}):
+        trials=[i for i in trial_grid if i["sample"]==fly]
+        n=sum(i["n_epochs"] for i in trials);same=sum(i["same_direction"] for i in trials)
+        test=next(r["test"] for r in sessions if r["sample"]==fly and r["condition"]=="grid")
+        grating.append(dict(sample=fly,activity=activity[fly,test],n_trials=len(trials),same=same,n=n,
+                            pct=100*same/n,pass80=bool(same>=.8*n),aligned=float(np.mean([i["aligned_delta_deg_s"] for i in trials]))))
+    summaries=[]
+    for name,units,effects in [("light_R1_on_minus_off","R1",[i["effect"] for i in light]),
+                               ("grating_aligned_baseline_response","deg/s",[i["aligned"] for i in grating])]:
+        summaries.append(dict(outcome=name,unit=units,n_flies=len(effects),positive_flies=sum(e>0 for e in effects),
+                              mean_fly_effect=float(np.mean(effects)),raw_p=positive_effect_test(effects),holm_p=None))
+    for row,adj in zip(summaries,holm([r["raw_p"] for r in summaries])):row["holm_p"]=adj
+    write_table("behavior_group_tests.csv",summaries)
+    return dict(fixation=front, light=light, grating=grating, group=summaries)
+
+
+def render_turning_figures(records):
+    """Annotate the existing SVG without changing its plotted coordinates."""
+    import re
+    from xml.etree import ElementTree
+    from xml.sax.saxutils import escape
+
+    def p_text(value):
+        return f"{value:.4f}" if value < .1 else f"{value:.3f}"
+
+    def marker(value):
+        return "***" if value<.001 else "**" if value<.01 else "*" if value<.05 else "ns"
+
+    for condition,mode in product(CONDITIONS,MODES):
+        file=ROOT/"figures"/"holder"/f"{condition}-{mode}.svg"
+        text=file.read_text(encoding="utf8")
+        text=re.sub(r"<!--inference-start-->.*?<!--inference-end-->", "", text, flags=re.S)
+        svg=ElementTree.fromstring(text)
+        labels={e.text:float(e.attrib["x"]) for e in svg.iter("{http://www.w3.org/2000/svg}text")
+                if e.text in ("平均","最快 50%","最快 20%")}
+        assert len(labels)==3
+        view='height="248.4pt" viewBox="0 0 360 248.4"'
+        padded='height="283.4pt" viewBox="0 -35 360 283.4"'
+        assert view in text or padded in text
+        text=text.replace(view,padded,1)
+        parts=['<!--inference-start--><g id="holder-inference" font-family="Arial,Microsoft JhengHei,sans-serif" text-anchor="middle">',
+               '<rect x="0" y="-35" width="360" height="35" fill="white"/>']
+        rows=[r for r in records if r["condition"]==condition and r["window"]==mode]
+        if rows[0]["holm_p"] is None:
+            parts.append('<text x="180" y="-11" font-size="10" fill="#41514b">僅新 holder 有光柵資料，無法比較兩組。</text>')
+        else:
+            for label,r in zip(("平均","最快 50%","最快 20%"),rows):
+                x=labels[label]
+                primary=f'Holm {r["marker"]} · p={p_text(r["holm_p"])}'
+                secondary=f'原始 {marker(r["raw_p"])} · p={p_text(r["raw_p"])}'
+                parts += [f'<text x="{x}" y="-22" font-size="8.3" font-weight="bold" fill="#193e35">{escape(primary)}</text>',
+                          f'<text x="{x}" y="-10" font-size="7.3" fill="#465855">{escape(secondary)}</text>',
+                          f'<path d="M {x-14} -0.5 v -3.5 h 28 v 3.5" fill="none" stroke="#667970" stroke-width=".8"/>']
+        parts.append('</g><!--inference-end-->')
+        file.write_text(text.replace("</svg>","".join(parts)+"</svg>",1),encoding="utf8")
+
+
+if __name__=="__main__":
+    results={"holder":holder_tests(),"behavior":behavior_tests()}
+    render_turning_figures(results["holder"])
+    (ROOT/"assets/quantitative-results.js").write_text("const FEInference="+json.dumps(results,ensure_ascii=False,allow_nan=False,separators=(",",":"))+";\n",encoding="utf8")
+

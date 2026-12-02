@@ -1,0 +1,81 @@
+'use strict';
+(function(){
+  const db=FEData["holder-data"];
+  const figureData=FEData["figure-data"];
+  const read=id=>document.getElementById(id);
+  const rateName={walk:'行走速度',turn:'轉向速度',turnAll:'全程轉向速度',speed:'全程平移速度'};
+  const condName={all:'全部刺激',bars:'單條合計',bright:'單亮條',dark:'單暗條',grid:'光柵'};
+  const holderName={new:'新 holder',old:'舊 holder'};
+
+  const num=(v,d=2)=>Number.isFinite(v)?v.toFixed(d).replace('-','−'):'—';
+  const code=t=>t.slice(t.lastIndexOf('_')+1);
+  const avg=vs=>vs.reduce((a,b)=>a+b,0)/vs.length;
+  const sortedSessions=[...db.sessions].sort((a,b)=>specimenId(a.date,a.sid).localeCompare(specimenId(b.date,b.sid))||a.test.localeCompare(b.test));
+  function table(dest,heads,rows){
+    const box=read(dest);box.replaceChildren();
+    const t=document.createElement('table');t.className='data-table';
+    const hr=t.createTHead().insertRow();
+    heads.forEach(h=>{const e=document.createElement('th');e.scope='col';e.textContent=h;hr.append(e);});
+    const body=t.createTBody();
+    rows.forEach(row=>{const r=body.insertRow();row.forEach((v,i)=>{
+      const e=document.createElement(i?'td':'th');if(!i)e.scope='row';
+      if(v instanceof Node)e.append(v);else e.textContent=v;r.append(e);
+    });});
+    box.append(t);
+  }
+  function holder(){
+    const cond=read('hold-cond').value,turn=read('turn-denominator').value;
+    const sets=[], rows=[],head=['holder 與指標','果蠅數','平均 ± SEM','最快 50% ± SEM','最快 20% ± SEM'];
+    for(const [id,m] of [['walk', 'walk'],['turn',turn]]){
+      const key=cond+'-'+m,obj=figureData[key]; sets.push(obj.stats);
+      const url=obj.path;
+      read('figure-'+id).src=url;read('figure-'+id).alt=condName[cond]+'的'+rateName[m]+'個體線與平均 ± SEM';
+      const download=read('download-'+id);download.href=url;download.download='holder_'+key+'.svg';
+      for(const g of ['new','old']){
+        const st=obj.stats[g];const val=st.mean?st.mean.map((x,i)=>num(x,m==='walk'?2:1)+' ± '+num(st.sem?.[i],m==='walk'?2:1)):['—','—','—'];
+        rows.push([holderName[g]+' · '+rateName[m],st.n,...val]);
+      }
+    }
+    table('hold-summary',head,rows);
+    let note=condName[cond]+'，新 holder '+sets[0].new.n+' 隻、舊 holder '+sets[0].old.n+' 隻。';
+    if(cond==='grid'){note+=' 這批可比較的光柵只涵蓋新 holder。';}
+    read('holder-size').textContent=note;
+    read('turn-caption').textContent=turn==='turn'?'取轉向段內的 |角速度|，單位 °/s。':'取刺激呈現期間全部有效時間的 |角速度|，含停轉，單位 °/s。';
+    const pick=f=>cond==='all'?f.all:cond==='bars'?(f.byCond.grid?(f.byCond.bright||f.byCond.dark):f.all):f.byCond[cond];
+    const v=db.flies.filter(f=>pick(f)).sort((a,b)=>a.holder.localeCompare(b.holder)||specimenId(a.date,a.sid).localeCompare(specimenId(b.date,b.sid),undefined,{numeric:true}));
+    const individualRows=v.map(f=>{const x=pick(f);return [specimenLabel(f.date, f.sid),holderName[f.holder],...(x.walk||[null,null,null]).map(n=>num(n)),...(x[turn]||[null,null,null]).map(n=>num(n,1))];});
+    table('hold-indiv',['樣本編號','holder','走速平均','走速前 50%','走速前 20%','轉速平均','轉速前 50%','轉速前 20%'],individualRows);
+  }
+  ['hold-cond','turn-denominator'].forEach(id=>read(id).addEventListener('change',holder));
+  const sameSession=(t,s)=>t.id===s.id&&t.test===s.test;
+  function inspection(s){
+    const metric=read('session-rate').value, rows=db.trials.filter(t=>sameSession(t,s)).sort((a,b)=>a.trial-b.trial);
+    read('trial-session').textContent=sessionLabelFor(s)+' · '+(s.description.toLowerCase().includes('film')?'行為攝影':condName[s.cond])+' · test '+code(s.test);
+    const bar=s.cond!=='grid',header=['trial','有效秒數','行走占比','轉向占比',rateName[metric]+'平均','最快 50%','最快 20%',...(bar?['起始角（°）','航向 R₁','平均有號轉速（°/s）']:[])];
+    table('trial-details',header,rows.map(t=>[String(t.trial).padStart(2,'0'),num(t.valid,1),num(100*t.walkS/t.valid,1)+'%',num(100*t.turnS/t.valid,1)+'%',...(t[metric]||[null,null,null]).map(v=>num(v,metric==='turn'?1:2)),...(bar?[num(t.init,1),num(t.R,2),num(t.net/60,1)]:[])]));
+    let info='每份光柵 trial 含 24 個移動段。移動方向與果蠅轉速可在光柵散點圖逐段檢視。';
+    if(bar){
+      const paired=rows.filter(t=>t.paired);
+      info=paired.length?'配對時間窗共 '+paired.length+' 個 trial。刺激末 20 秒／暗期首 20 秒的行走時間占比為 '+num(100*avg(paired.map(t=>t.on.walk)),1)+'%／'+num(100*avg(paired.map(t=>t.off.walk)),1)+'%，方向集中度 R₁ 為 '+num(avg(paired.map(t=>t.on.angle)))+'／'+num(avg(paired.map(t=>t.off.angle)))+'。':'沒有同時滿足兩個 20 秒時間窗的 trial。';
+    }
+    read('trial-extra').textContent=info;
+  }
+  function sessionTable(){
+    const selectedFly=read('session-fly').value,metric=read('session-rate').value;
+    const sessions=sortedSessions.filter(s=>s.holder==='new'&&(selectedFly==='all'||specimenId(s.date,s.sid)===selectedFly));
+    const unit=metric.startsWith('turn')?'°/s':'mm/s';
+    const records=sessions.map(s=>{
+      const b=document.createElement('button');b.type='button';b.className='row-link';
+      const description=s.description.toLowerCase();
+      const label=description.includes('film')?'行為錄影':description.includes('random jump')?'暗條隨機起始':condName[s.cond];
+      b.textContent=sessionLabelFor(s)+' · '+label+' · test '+code(s.test);
+      b.addEventListener('click',()=>{inspection(s);read('trial-disclosure').open=true;read('trial-disclosure').scrollIntoView({block:'nearest'});});
+      return [b,s.n,num(100*s.walkS/s.valid,1)+'%',num(100*s.turnS/s.valid,1)+'%',...(s[metric]||[null,null,null]).map(v=>num(v,metric.startsWith('turn')?1:2))];
+    });
+    table('session-rows',['樣本・刺激・test','trial 數','行走占比','轉向占比','平均（'+unit+'）','最快 50%','最快 20%'],records);
+    read('trial-disclosure').open=false;
+    if(sessions.length)inspection(sessions[0]);
+  }
+  ['session-fly','session-rate'].forEach(id=>read(id).addEventListener('change',sessionTable));
+  holder();sessionTable();
+})();

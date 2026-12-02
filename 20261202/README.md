@@ -1,0 +1,23 @@
+# 果蠅浮球行為與治具設計
+
+本機開啟 [index.html](index.html)。報告最前面是新舊 holder 的速度比較與 B01 的雙鏡頭影片。
+
+| 入口 | 內容 |
+| --- | --- |
+| [互動報告](index.html) | 行走與轉向速度、樣本判讀、單條 ON/OFF、光柵跟隨、治具設計 |
+| [預期與實測](index.html#evidence) | 暗條前方停留、亮條熄滅與光柵跟隨。列出效應大小、逐隻結果和檢定 |
+| [分析圖庫](figures/index.html) | 822 張 PNG／SVG。可依圖別、樣本或 trial 篩選 |
+| [分析數據表](data/index.html) | 逐隻、逐 trial、逐刺激段及雙鏡頭畫格對照 CSV |
+| [實驗分析交接](HANDOFF.md) | 樣本對照、統計單位、時間窗、打亂檢定、檔案位置 |
+| [治具設計與列印](designs/index.html) | 冷台、MC-35A 與 AP90 的組裝圖、列印件與數量 |
+| [MC-35A 設計檔](designs/mc35a/index.html) | 40° 工位七頁工程圖、GLB、CAD、STL 與搭配的槽口細圖 |
+| [Rev D 冷卻座](designs/revd/print-guide.pdf) | 原版冷台的列印、灌注與密封說明 |
+
+## 在 GitHub Pages 開啟
+
+1. 將這個資料夾的**內容**放入 repository 根目錄。保留子目錄結構。可以用 GitHub Desktop 一次提交。
+2. 到 **Settings → Pages → Build and deployment**，選 **Deploy from a branch**。
+3. 選擇放置報告的分支（例如 `main`）與 **/(root)**，再按 **Save**。
+4. 部署完成後，在 Pages 設定頁點 **Visit site**。此網址即可直接開啟互動報告。
+
+[GitHub Pages 發布來源設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

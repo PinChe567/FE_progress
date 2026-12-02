@@ -1,0 +1,823 @@
+﻿path_from_repository_root,figure_type,sample,test,figure
+figures/grating/A02/directions-01.png,光柵方向矩陣,A02,,trial 01
+figures/grating/A02/directions-02.png,光柵方向矩陣,A02,,trial 02
+figures/grating/A02/directions-03.png,光柵方向矩陣,A02,,trial 03
+figures/grating/A02/directions-all.png,光柵方向矩陣,A02,,三個 trial 合併
+figures/grating/A03/directions-01.png,光柵方向矩陣,A03,,trial 01
+figures/grating/A03/directions-02.png,光柵方向矩陣,A03,,trial 02
+figures/grating/A03/directions-03.png,光柵方向矩陣,A03,,trial 03
+figures/grating/A03/directions-all.png,光柵方向矩陣,A03,,三個 trial 合併
+figures/grating/B07/directions-01.png,光柵方向矩陣,B07,,trial 01
+figures/grating/B07/directions-02.png,光柵方向矩陣,B07,,trial 02
+figures/grating/B07/directions-03.png,光柵方向矩陣,B07,,trial 03
+figures/grating/B07/directions-all.png,光柵方向矩陣,B07,,三個 trial 合併
+figures/comparisons/fixation.png,單條群體比較,,,前方停留與打亂對照
+figures/comparisons/heading-dark-active.png,單條群體比較,,,偏好角與 R₁ · 固定起始暗條與單亮條 · 活動達標
+figures/comparisons/heading-dark-all.png,單條群體比較,,,偏好角與 R₁ · 固定起始暗條與單亮條 · 全部樣本
+figures/comparisons/heading-random-active.png,單條群體比較,,,偏好角與 R₁ · 隨機起始暗條與單亮條 · 活動達標
+figures/comparisons/heading-random-all.png,單條群體比較,,,偏好角與 R₁ · 隨機起始暗條與單亮條 · 全部樣本
+figures/comparisons/pairs-dark-active.png,單條群體比較,,,ON/OFF 配對 · 固定起始暗條與單亮條 · 活動達標
+figures/comparisons/pairs-dark-all.png,單條群體比較,,,ON/OFF 配對 · 固定起始暗條與單亮條 · 全部樣本
+figures/comparisons/pairs-random-active.png,單條群體比較,,,ON/OFF 配對 · 隨機起始暗條與單亮條 · 活動達標
+figures/comparisons/pairs-random-all.png,單條群體比較,,,ON/OFF 配對 · 隨機起始暗條與單亮條 · 全部樣本
+figures/comparisons/random-1.png,單條群體比較,B01,,隨機起始角與末段方位
+figures/comparisons/random-4.png,單條群體比較,B04,,隨機起始角與末段方位
+figures/landmark/A01/test-00/heat/speed_deg_s-off.png,速度機率熱圖,A01,test 00,行為攝影 · 轉向速率 · OFF
+figures/landmark/A01/test-00/heat/speed_deg_s-on.png,速度機率熱圖,A01,test 00,行為攝影 · 轉向速率 · ON
+figures/landmark/A01/test-00/heat/speed_mm_s-off.png,速度機率熱圖,A01,test 00,行為攝影 · 行走速率 · OFF
+figures/landmark/A01/test-00/heat/speed_mm_s-on.png,速度機率熱圖,A01,test 00,行為攝影 · 行走速率 · ON
+figures/landmark/A01/test-00/heat/speed_ratio-off.png,速度機率熱圖,A01,test 00,行為攝影 · 行走／轉向 · OFF
+figures/landmark/A01/test-00/heat/speed_ratio-on.png,速度機率熱圖,A01,test 00,行為攝影 · 行走／轉向 · ON
+figures/landmark/B01/test-00/heat/speed_deg_s-off.png,速度機率熱圖,B01,test 00,行為攝影 · 轉向速率 · OFF
+figures/landmark/B01/test-00/heat/speed_deg_s-on.png,速度機率熱圖,B01,test 00,行為攝影 · 轉向速率 · ON
+figures/landmark/B01/test-00/heat/speed_mm_s-off.png,速度機率熱圖,B01,test 00,行為攝影 · 行走速率 · OFF
+figures/landmark/B01/test-00/heat/speed_mm_s-on.png,速度機率熱圖,B01,test 00,行為攝影 · 行走速率 · ON
+figures/landmark/B01/test-00/heat/speed_ratio-off.png,速度機率熱圖,B01,test 00,行為攝影 · 行走／轉向 · OFF
+figures/landmark/B01/test-00/heat/speed_ratio-on.png,速度機率熱圖,B01,test 00,行為攝影 · 行走／轉向 · ON
+figures/landmark/B01/test-01/heat/speed_deg_s-off.png,速度機率熱圖,B01,test 01,隨機起始暗條 · 轉向速率 · OFF
+figures/landmark/B01/test-01/heat/speed_deg_s-on.png,速度機率熱圖,B01,test 01,隨機起始暗條 · 轉向速率 · ON
+figures/landmark/B01/test-01/heat/speed_mm_s-off.png,速度機率熱圖,B01,test 01,隨機起始暗條 · 行走速率 · OFF
+figures/landmark/B01/test-01/heat/speed_mm_s-on.png,速度機率熱圖,B01,test 01,隨機起始暗條 · 行走速率 · ON
+figures/landmark/B01/test-01/heat/speed_ratio-off.png,速度機率熱圖,B01,test 01,隨機起始暗條 · 行走／轉向 · OFF
+figures/landmark/B01/test-01/heat/speed_ratio-on.png,速度機率熱圖,B01,test 01,隨機起始暗條 · 行走／轉向 · ON
+figures/landmark/B02/test-02/heat/speed_deg_s-off.png,速度機率熱圖,B02,test 02,單暗條 · 轉向速率 · OFF
+figures/landmark/B02/test-02/heat/speed_deg_s-on.png,速度機率熱圖,B02,test 02,單暗條 · 轉向速率 · ON
+figures/landmark/B02/test-02/heat/speed_mm_s-off.png,速度機率熱圖,B02,test 02,單暗條 · 行走速率 · OFF
+figures/landmark/B02/test-02/heat/speed_mm_s-on.png,速度機率熱圖,B02,test 02,單暗條 · 行走速率 · ON
+figures/landmark/B02/test-02/heat/speed_ratio-off.png,速度機率熱圖,B02,test 02,單暗條 · 行走／轉向 · OFF
+figures/landmark/B02/test-02/heat/speed_ratio-on.png,速度機率熱圖,B02,test 02,單暗條 · 行走／轉向 · ON
+figures/landmark/B03/test-03/heat/speed_deg_s-off.png,速度機率熱圖,B03,test 03,單亮條 · 轉向速率 · OFF
+figures/landmark/B03/test-03/heat/speed_deg_s-on.png,速度機率熱圖,B03,test 03,單亮條 · 轉向速率 · ON
+figures/landmark/B03/test-03/heat/speed_mm_s-off.png,速度機率熱圖,B03,test 03,單亮條 · 行走速率 · OFF
+figures/landmark/B03/test-03/heat/speed_mm_s-on.png,速度機率熱圖,B03,test 03,單亮條 · 行走速率 · ON
+figures/landmark/B03/test-03/heat/speed_ratio-off.png,速度機率熱圖,B03,test 03,單亮條 · 行走／轉向 · OFF
+figures/landmark/B03/test-03/heat/speed_ratio-on.png,速度機率熱圖,B03,test 03,單亮條 · 行走／轉向 · ON
+figures/landmark/B04/test-04/heat/speed_deg_s-off.png,速度機率熱圖,B04,test 04,隨機起始暗條 · 轉向速率 · OFF
+figures/landmark/B04/test-04/heat/speed_deg_s-on.png,速度機率熱圖,B04,test 04,隨機起始暗條 · 轉向速率 · ON
+figures/landmark/B04/test-04/heat/speed_mm_s-off.png,速度機率熱圖,B04,test 04,隨機起始暗條 · 行走速率 · OFF
+figures/landmark/B04/test-04/heat/speed_mm_s-on.png,速度機率熱圖,B04,test 04,隨機起始暗條 · 行走速率 · ON
+figures/landmark/B04/test-04/heat/speed_ratio-off.png,速度機率熱圖,B04,test 04,隨機起始暗條 · 行走／轉向 · OFF
+figures/landmark/B04/test-04/heat/speed_ratio-on.png,速度機率熱圖,B04,test 04,隨機起始暗條 · 行走／轉向 · ON
+figures/landmark/B05/test-05/heat/speed_deg_s-off.png,速度機率熱圖,B05,test 05,單暗條 · 轉向速率 · OFF
+figures/landmark/B05/test-05/heat/speed_deg_s-on.png,速度機率熱圖,B05,test 05,單暗條 · 轉向速率 · ON
+figures/landmark/B05/test-05/heat/speed_mm_s-off.png,速度機率熱圖,B05,test 05,單暗條 · 行走速率 · OFF
+figures/landmark/B05/test-05/heat/speed_mm_s-on.png,速度機率熱圖,B05,test 05,單暗條 · 行走速率 · ON
+figures/landmark/B05/test-05/heat/speed_ratio-off.png,速度機率熱圖,B05,test 05,單暗條 · 行走／轉向 · OFF
+figures/landmark/B05/test-05/heat/speed_ratio-on.png,速度機率熱圖,B05,test 05,單暗條 · 行走／轉向 · ON
+figures/landmark/B06/test-06/heat/speed_deg_s-off.png,速度機率熱圖,B06,test 06,單亮條 · 轉向速率 · OFF
+figures/landmark/B06/test-06/heat/speed_deg_s-on.png,速度機率熱圖,B06,test 06,單亮條 · 轉向速率 · ON
+figures/landmark/B06/test-06/heat/speed_mm_s-off.png,速度機率熱圖,B06,test 06,單亮條 · 行走速率 · OFF
+figures/landmark/B06/test-06/heat/speed_mm_s-on.png,速度機率熱圖,B06,test 06,單亮條 · 行走速率 · ON
+figures/landmark/B06/test-06/heat/speed_ratio-off.png,速度機率熱圖,B06,test 06,單亮條 · 行走／轉向 · OFF
+figures/landmark/B06/test-06/heat/speed_ratio-on.png,速度機率熱圖,B06,test 06,單亮條 · 行走／轉向 · ON
+figures/landmark/A01/test-00/on-off.png,單隻 ON/OFF,A01,test 00,行為攝影 · 海報 A–E
+figures/landmark/B01/test-00/on-off.png,單隻 ON/OFF,B01,test 00,行為攝影 · 海報 A–E
+figures/landmark/B01/test-01/on-off.png,單隻 ON/OFF,B01,test 01,隨機起始暗條 · 海報 A–E
+figures/landmark/B02/test-02/on-off.png,單隻 ON/OFF,B02,test 02,單暗條 · 海報 A–E
+figures/landmark/B03/test-03/on-off.png,單隻 ON/OFF,B03,test 03,單亮條 · 海報 A–E
+figures/landmark/B04/test-04/on-off.png,單隻 ON/OFF,B04,test 04,隨機起始暗條 · 海報 A–E
+figures/landmark/B05/test-05/on-off.png,單隻 ON/OFF,B05,test 05,單暗條 · 海報 A–E
+figures/landmark/B06/test-06/on-off.png,單隻 ON/OFF,B06,test 06,單亮條 · 海報 A–E
+figures/landmark/A01/test-00/radar/trial-01-off.png,雷達與軌跡,A01,test 00,行為攝影 · trial 01 · OFF
+figures/landmark/A01/test-00/radar/trial-01-on.png,雷達與軌跡,A01,test 00,行為攝影 · trial 01 · ON
+figures/landmark/A01/test-00/radar/trial-02-off.png,雷達與軌跡,A01,test 00,行為攝影 · trial 02 · OFF
+figures/landmark/A01/test-00/radar/trial-02-on.png,雷達與軌跡,A01,test 00,行為攝影 · trial 02 · ON
+figures/landmark/A01/test-00/radar/trial-03-off.png,雷達與軌跡,A01,test 00,行為攝影 · trial 03 · OFF
+figures/landmark/A01/test-00/radar/trial-03-on.png,雷達與軌跡,A01,test 00,行為攝影 · trial 03 · ON
+figures/landmark/A01/test-00/radar/trial-04-off.png,雷達與軌跡,A01,test 00,行為攝影 · trial 04 · OFF
+figures/landmark/A01/test-00/radar/trial-04-on.png,雷達與軌跡,A01,test 00,行為攝影 · trial 04 · ON
+figures/landmark/A01/test-00/radar/trial-05-off.png,雷達與軌跡,A01,test 00,行為攝影 · trial 05 · OFF
+figures/landmark/A01/test-00/radar/trial-05-on.png,雷達與軌跡,A01,test 00,行為攝影 · trial 05 · ON
+figures/landmark/A01/test-00/radar/trial-06-off.png,雷達與軌跡,A01,test 00,行為攝影 · trial 06 · OFF
+figures/landmark/A01/test-00/radar/trial-06-on.png,雷達與軌跡,A01,test 00,行為攝影 · trial 06 · ON
+figures/landmark/A01/test-00/radar/trial-07-off.png,雷達與軌跡,A01,test 00,行為攝影 · trial 07 · OFF
+figures/landmark/A01/test-00/radar/trial-07-on.png,雷達與軌跡,A01,test 00,行為攝影 · trial 07 · ON
+figures/landmark/A01/test-00/radar/trial-08-off.png,雷達與軌跡,A01,test 00,行為攝影 · trial 08 · OFF
+figures/landmark/A01/test-00/radar/trial-08-on.png,雷達與軌跡,A01,test 00,行為攝影 · trial 08 · ON
+figures/landmark/A01/test-00/radar/trial-09-off.png,雷達與軌跡,A01,test 00,行為攝影 · trial 09 · OFF
+figures/landmark/A01/test-00/radar/trial-09-on.png,雷達與軌跡,A01,test 00,行為攝影 · trial 09 · ON
+figures/landmark/A01/test-00/radar/trial-10-off.png,雷達與軌跡,A01,test 00,行為攝影 · trial 10 · OFF
+figures/landmark/A01/test-00/radar/trial-10-on.png,雷達與軌跡,A01,test 00,行為攝影 · trial 10 · ON
+figures/landmark/B01/test-00/radar/trial-01-off.png,雷達與軌跡,B01,test 00,行為攝影 · trial 01 · OFF
+figures/landmark/B01/test-00/radar/trial-01-on.png,雷達與軌跡,B01,test 00,行為攝影 · trial 01 · ON
+figures/landmark/B01/test-00/radar/trial-02-off.png,雷達與軌跡,B01,test 00,行為攝影 · trial 02 · OFF
+figures/landmark/B01/test-00/radar/trial-02-on.png,雷達與軌跡,B01,test 00,行為攝影 · trial 02 · ON
+figures/landmark/B01/test-00/radar/trial-03-off.png,雷達與軌跡,B01,test 00,行為攝影 · trial 03 · OFF
+figures/landmark/B01/test-00/radar/trial-03-on.png,雷達與軌跡,B01,test 00,行為攝影 · trial 03 · ON
+figures/landmark/B01/test-00/radar/trial-04-off.png,雷達與軌跡,B01,test 00,行為攝影 · trial 04 · OFF
+figures/landmark/B01/test-00/radar/trial-04-on.png,雷達與軌跡,B01,test 00,行為攝影 · trial 04 · ON
+figures/landmark/B01/test-00/radar/trial-05-off.png,雷達與軌跡,B01,test 00,行為攝影 · trial 05 · OFF
+figures/landmark/B01/test-00/radar/trial-05-on.png,雷達與軌跡,B01,test 00,行為攝影 · trial 05 · ON
+figures/landmark/B01/test-00/radar/trial-06-off.png,雷達與軌跡,B01,test 00,行為攝影 · trial 06 · OFF
+figures/landmark/B01/test-00/radar/trial-06-on.png,雷達與軌跡,B01,test 00,行為攝影 · trial 06 · ON
+figures/landmark/B01/test-00/radar/trial-07-off.png,雷達與軌跡,B01,test 00,行為攝影 · trial 07 · OFF
+figures/landmark/B01/test-00/radar/trial-07-on.png,雷達與軌跡,B01,test 00,行為攝影 · trial 07 · ON
+figures/landmark/B01/test-00/radar/trial-08-off.png,雷達與軌跡,B01,test 00,行為攝影 · trial 08 · OFF
+figures/landmark/B01/test-00/radar/trial-08-on.png,雷達與軌跡,B01,test 00,行為攝影 · trial 08 · ON
+figures/landmark/B01/test-00/radar/trial-09-off.png,雷達與軌跡,B01,test 00,行為攝影 · trial 09 · OFF
+figures/landmark/B01/test-00/radar/trial-09-on.png,雷達與軌跡,B01,test 00,行為攝影 · trial 09 · ON
+figures/landmark/B01/test-00/radar/trial-10-off.png,雷達與軌跡,B01,test 00,行為攝影 · trial 10 · OFF
+figures/landmark/B01/test-00/radar/trial-10-on.png,雷達與軌跡,B01,test 00,行為攝影 · trial 10 · ON
+figures/landmark/B01/test-01/radar/trial-01-off.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 01 · OFF
+figures/landmark/B01/test-01/radar/trial-01-on.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 01 · ON
+figures/landmark/B01/test-01/radar/trial-02-off.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 02 · OFF
+figures/landmark/B01/test-01/radar/trial-02-on.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 02 · ON
+figures/landmark/B01/test-01/radar/trial-03-off.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 03 · OFF
+figures/landmark/B01/test-01/radar/trial-03-on.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 03 · ON
+figures/landmark/B01/test-01/radar/trial-04-off.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 04 · OFF
+figures/landmark/B01/test-01/radar/trial-04-on.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 04 · ON
+figures/landmark/B01/test-01/radar/trial-05-off.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 05 · OFF
+figures/landmark/B01/test-01/radar/trial-05-on.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 05 · ON
+figures/landmark/B01/test-01/radar/trial-06-off.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 06 · OFF
+figures/landmark/B01/test-01/radar/trial-06-on.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 06 · ON
+figures/landmark/B01/test-01/radar/trial-07-off.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 07 · OFF
+figures/landmark/B01/test-01/radar/trial-07-on.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 07 · ON
+figures/landmark/B01/test-01/radar/trial-08-off.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 08 · OFF
+figures/landmark/B01/test-01/radar/trial-08-on.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 08 · ON
+figures/landmark/B01/test-01/radar/trial-09-off.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 09 · OFF
+figures/landmark/B01/test-01/radar/trial-09-on.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 09 · ON
+figures/landmark/B01/test-01/radar/trial-10-off.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 10 · OFF
+figures/landmark/B01/test-01/radar/trial-10-on.png,雷達與軌跡,B01,test 01,隨機起始暗條 · trial 10 · ON
+figures/landmark/B02/test-02/radar/trial-01-off.png,雷達與軌跡,B02,test 02,單暗條 · trial 01 · OFF
+figures/landmark/B02/test-02/radar/trial-01-on.png,雷達與軌跡,B02,test 02,單暗條 · trial 01 · ON
+figures/landmark/B02/test-02/radar/trial-02-off.png,雷達與軌跡,B02,test 02,單暗條 · trial 02 · OFF
+figures/landmark/B02/test-02/radar/trial-02-on.png,雷達與軌跡,B02,test 02,單暗條 · trial 02 · ON
+figures/landmark/B02/test-02/radar/trial-03-off.png,雷達與軌跡,B02,test 02,單暗條 · trial 03 · OFF
+figures/landmark/B02/test-02/radar/trial-03-on.png,雷達與軌跡,B02,test 02,單暗條 · trial 03 · ON
+figures/landmark/B02/test-02/radar/trial-04-off.png,雷達與軌跡,B02,test 02,單暗條 · trial 04 · OFF
+figures/landmark/B02/test-02/radar/trial-04-on.png,雷達與軌跡,B02,test 02,單暗條 · trial 04 · ON
+figures/landmark/B02/test-02/radar/trial-05-off.png,雷達與軌跡,B02,test 02,單暗條 · trial 05 · OFF
+figures/landmark/B02/test-02/radar/trial-05-on.png,雷達與軌跡,B02,test 02,單暗條 · trial 05 · ON
+figures/landmark/B02/test-02/radar/trial-06-off.png,雷達與軌跡,B02,test 02,單暗條 · trial 06 · OFF
+figures/landmark/B02/test-02/radar/trial-06-on.png,雷達與軌跡,B02,test 02,單暗條 · trial 06 · ON
+figures/landmark/B02/test-02/radar/trial-07-off.png,雷達與軌跡,B02,test 02,單暗條 · trial 07 · OFF
+figures/landmark/B02/test-02/radar/trial-07-on.png,雷達與軌跡,B02,test 02,單暗條 · trial 07 · ON
+figures/landmark/B02/test-02/radar/trial-08-off.png,雷達與軌跡,B02,test 02,單暗條 · trial 08 · OFF
+figures/landmark/B02/test-02/radar/trial-08-on.png,雷達與軌跡,B02,test 02,單暗條 · trial 08 · ON
+figures/landmark/B02/test-02/radar/trial-09-off.png,雷達與軌跡,B02,test 02,單暗條 · trial 09 · OFF
+figures/landmark/B02/test-02/radar/trial-09-on.png,雷達與軌跡,B02,test 02,單暗條 · trial 09 · ON
+figures/landmark/B02/test-02/radar/trial-10-off.png,雷達與軌跡,B02,test 02,單暗條 · trial 10 · OFF
+figures/landmark/B02/test-02/radar/trial-10-on.png,雷達與軌跡,B02,test 02,單暗條 · trial 10 · ON
+figures/landmark/B03/test-03/radar/trial-01-off.png,雷達與軌跡,B03,test 03,單亮條 · trial 01 · OFF
+figures/landmark/B03/test-03/radar/trial-01-on.png,雷達與軌跡,B03,test 03,單亮條 · trial 01 · ON
+figures/landmark/B03/test-03/radar/trial-02-off.png,雷達與軌跡,B03,test 03,單亮條 · trial 02 · OFF
+figures/landmark/B03/test-03/radar/trial-02-on.png,雷達與軌跡,B03,test 03,單亮條 · trial 02 · ON
+figures/landmark/B03/test-03/radar/trial-03-off.png,雷達與軌跡,B03,test 03,單亮條 · trial 03 · OFF
+figures/landmark/B03/test-03/radar/trial-03-on.png,雷達與軌跡,B03,test 03,單亮條 · trial 03 · ON
+figures/landmark/B03/test-03/radar/trial-04-off.png,雷達與軌跡,B03,test 03,單亮條 · trial 04 · OFF
+figures/landmark/B03/test-03/radar/trial-04-on.png,雷達與軌跡,B03,test 03,單亮條 · trial 04 · ON
+figures/landmark/B03/test-03/radar/trial-05-off.png,雷達與軌跡,B03,test 03,單亮條 · trial 05 · OFF
+figures/landmark/B03/test-03/radar/trial-05-on.png,雷達與軌跡,B03,test 03,單亮條 · trial 05 · ON
+figures/landmark/B03/test-03/radar/trial-06-off.png,雷達與軌跡,B03,test 03,單亮條 · trial 06 · OFF
+figures/landmark/B03/test-03/radar/trial-06-on.png,雷達與軌跡,B03,test 03,單亮條 · trial 06 · ON
+figures/landmark/B03/test-03/radar/trial-07-off.png,雷達與軌跡,B03,test 03,單亮條 · trial 07 · OFF
+figures/landmark/B03/test-03/radar/trial-07-on.png,雷達與軌跡,B03,test 03,單亮條 · trial 07 · ON
+figures/landmark/B03/test-03/radar/trial-08-off.png,雷達與軌跡,B03,test 03,單亮條 · trial 08 · OFF
+figures/landmark/B03/test-03/radar/trial-08-on.png,雷達與軌跡,B03,test 03,單亮條 · trial 08 · ON
+figures/landmark/B03/test-03/radar/trial-09-off.png,雷達與軌跡,B03,test 03,單亮條 · trial 09 · OFF
+figures/landmark/B03/test-03/radar/trial-09-on.png,雷達與軌跡,B03,test 03,單亮條 · trial 09 · ON
+figures/landmark/B03/test-03/radar/trial-10-off.png,雷達與軌跡,B03,test 03,單亮條 · trial 10 · OFF
+figures/landmark/B03/test-03/radar/trial-10-on.png,雷達與軌跡,B03,test 03,單亮條 · trial 10 · ON
+figures/landmark/B04/test-04/radar/trial-01-off.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 01 · OFF
+figures/landmark/B04/test-04/radar/trial-01-on.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 01 · ON
+figures/landmark/B04/test-04/radar/trial-02-off.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 02 · OFF
+figures/landmark/B04/test-04/radar/trial-02-on.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 02 · ON
+figures/landmark/B04/test-04/radar/trial-03-off.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 03 · OFF
+figures/landmark/B04/test-04/radar/trial-03-on.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 03 · ON
+figures/landmark/B04/test-04/radar/trial-04-off.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 04 · OFF
+figures/landmark/B04/test-04/radar/trial-04-on.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 04 · ON
+figures/landmark/B04/test-04/radar/trial-05-off.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 05 · OFF
+figures/landmark/B04/test-04/radar/trial-05-on.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 05 · ON
+figures/landmark/B04/test-04/radar/trial-06-off.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 06 · OFF
+figures/landmark/B04/test-04/radar/trial-06-on.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 06 · ON
+figures/landmark/B04/test-04/radar/trial-07-off.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 07 · OFF
+figures/landmark/B04/test-04/radar/trial-07-on.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 07 · ON
+figures/landmark/B04/test-04/radar/trial-08-off.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 08 · OFF
+figures/landmark/B04/test-04/radar/trial-08-on.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 08 · ON
+figures/landmark/B04/test-04/radar/trial-09-off.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 09 · OFF
+figures/landmark/B04/test-04/radar/trial-09-on.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 09 · ON
+figures/landmark/B04/test-04/radar/trial-10-off.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 10 · OFF
+figures/landmark/B04/test-04/radar/trial-10-on.png,雷達與軌跡,B04,test 04,隨機起始暗條 · trial 10 · ON
+figures/landmark/B05/test-05/radar/trial-01-off.png,雷達與軌跡,B05,test 05,單暗條 · trial 01 · OFF
+figures/landmark/B05/test-05/radar/trial-01-on.png,雷達與軌跡,B05,test 05,單暗條 · trial 01 · ON
+figures/landmark/B05/test-05/radar/trial-02-off.png,雷達與軌跡,B05,test 05,單暗條 · trial 02 · OFF
+figures/landmark/B05/test-05/radar/trial-02-on.png,雷達與軌跡,B05,test 05,單暗條 · trial 02 · ON
+figures/landmark/B05/test-05/radar/trial-03-off.png,雷達與軌跡,B05,test 05,單暗條 · trial 03 · OFF
+figures/landmark/B05/test-05/radar/trial-03-on.png,雷達與軌跡,B05,test 05,單暗條 · trial 03 · ON
+figures/landmark/B05/test-05/radar/trial-04-off.png,雷達與軌跡,B05,test 05,單暗條 · trial 04 · OFF
+figures/landmark/B05/test-05/radar/trial-04-on.png,雷達與軌跡,B05,test 05,單暗條 · trial 04 · ON
+figures/landmark/B05/test-05/radar/trial-05-off.png,雷達與軌跡,B05,test 05,單暗條 · trial 05 · OFF
+figures/landmark/B05/test-05/radar/trial-05-on.png,雷達與軌跡,B05,test 05,單暗條 · trial 05 · ON
+figures/landmark/B05/test-05/radar/trial-06-off.png,雷達與軌跡,B05,test 05,單暗條 · trial 06 · OFF
+figures/landmark/B05/test-05/radar/trial-06-on.png,雷達與軌跡,B05,test 05,單暗條 · trial 06 · ON
+figures/landmark/B05/test-05/radar/trial-07-off.png,雷達與軌跡,B05,test 05,單暗條 · trial 07 · OFF
+figures/landmark/B05/test-05/radar/trial-07-on.png,雷達與軌跡,B05,test 05,單暗條 · trial 07 · ON
+figures/landmark/B05/test-05/radar/trial-08-off.png,雷達與軌跡,B05,test 05,單暗條 · trial 08 · OFF
+figures/landmark/B05/test-05/radar/trial-08-on.png,雷達與軌跡,B05,test 05,單暗條 · trial 08 · ON
+figures/landmark/B05/test-05/radar/trial-09-off.png,雷達與軌跡,B05,test 05,單暗條 · trial 09 · OFF
+figures/landmark/B05/test-05/radar/trial-09-on.png,雷達與軌跡,B05,test 05,單暗條 · trial 09 · ON
+figures/landmark/B05/test-05/radar/trial-10-off.png,雷達與軌跡,B05,test 05,單暗條 · trial 10 · OFF
+figures/landmark/B05/test-05/radar/trial-10-on.png,雷達與軌跡,B05,test 05,單暗條 · trial 10 · ON
+figures/landmark/B06/test-06/radar/trial-01-off.png,雷達與軌跡,B06,test 06,單亮條 · trial 01 · OFF
+figures/landmark/B06/test-06/radar/trial-01-on.png,雷達與軌跡,B06,test 06,單亮條 · trial 01 · ON
+figures/landmark/B06/test-06/radar/trial-02-off.png,雷達與軌跡,B06,test 06,單亮條 · trial 02 · OFF
+figures/landmark/B06/test-06/radar/trial-02-on.png,雷達與軌跡,B06,test 06,單亮條 · trial 02 · ON
+figures/landmark/B06/test-06/radar/trial-03-off.png,雷達與軌跡,B06,test 06,單亮條 · trial 03 · OFF
+figures/landmark/B06/test-06/radar/trial-03-on.png,雷達與軌跡,B06,test 06,單亮條 · trial 03 · ON
+figures/landmark/B06/test-06/radar/trial-04-off.png,雷達與軌跡,B06,test 06,單亮條 · trial 04 · OFF
+figures/landmark/B06/test-06/radar/trial-04-on.png,雷達與軌跡,B06,test 06,單亮條 · trial 04 · ON
+figures/landmark/B06/test-06/radar/trial-05-off.png,雷達與軌跡,B06,test 06,單亮條 · trial 05 · OFF
+figures/landmark/B06/test-06/radar/trial-05-on.png,雷達與軌跡,B06,test 06,單亮條 · trial 05 · ON
+figures/landmark/B06/test-06/radar/trial-06-off.png,雷達與軌跡,B06,test 06,單亮條 · trial 06 · OFF
+figures/landmark/B06/test-06/radar/trial-06-on.png,雷達與軌跡,B06,test 06,單亮條 · trial 06 · ON
+figures/landmark/B06/test-06/radar/trial-07-off.png,雷達與軌跡,B06,test 06,單亮條 · trial 07 · OFF
+figures/landmark/B06/test-06/radar/trial-07-on.png,雷達與軌跡,B06,test 06,單亮條 · trial 07 · ON
+figures/landmark/B06/test-06/radar/trial-08-off.png,雷達與軌跡,B06,test 06,單亮條 · trial 08 · OFF
+figures/landmark/B06/test-06/radar/trial-08-on.png,雷達與軌跡,B06,test 06,單亮條 · trial 08 · ON
+figures/landmark/B06/test-06/radar/trial-09-off.png,雷達與軌跡,B06,test 06,單亮條 · trial 09 · OFF
+figures/landmark/B06/test-06/radar/trial-09-on.png,雷達與軌跡,B06,test 06,單亮條 · trial 09 · ON
+figures/landmark/B06/test-06/radar/trial-10-off.png,雷達與軌跡,B06,test 06,單亮條 · trial 10 · OFF
+figures/landmark/B06/test-06/radar/trial-10-on.png,雷達與軌跡,B06,test 06,單亮條 · trial 10 · ON
+figures/holder/all-walk.svg,Holder 速度,,,全部刺激 · 行走
+figures/holder/all-turn.svg,Holder 速度,,,全部刺激 · 轉向段
+figures/holder/all-turnAll.svg,Holder 速度,,,全部刺激 · 全程轉向
+figures/holder/bars-walk.svg,Holder 速度,,,全部單條 · 行走
+figures/holder/bars-turn.svg,Holder 速度,,,全部單條 · 轉向段
+figures/holder/bars-turnAll.svg,Holder 速度,,,全部單條 · 全程轉向
+figures/holder/bright-walk.svg,Holder 速度,,,單亮條 · 行走
+figures/holder/bright-turn.svg,Holder 速度,,,單亮條 · 轉向段
+figures/holder/bright-turnAll.svg,Holder 速度,,,單亮條 · 全程轉向
+figures/holder/dark-walk.svg,Holder 速度,,,單暗條 · 行走
+figures/holder/dark-turn.svg,Holder 速度,,,單暗條 · 轉向段
+figures/holder/dark-turnAll.svg,Holder 速度,,,單暗條 · 全程轉向
+figures/holder/grid-walk.svg,Holder 速度,,,光柵 · 行走
+figures/holder/grid-turn.svg,Holder 速度,,,光柵 · 轉向段
+figures/holder/grid-turnAll.svg,Holder 速度,,,光柵 · 全程轉向
+figures/landmark/A01/test-00/detail/trial-01-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 01 · 刺激期軌跡
+figures/landmark/A01/test-00/detail/trial-01-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 01 · 全暗期軌跡
+figures/landmark/A01/test-00/detail/trial-01-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 01 · 條紋方位時程
+figures/landmark/A01/test-00/detail/trial-02-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 02 · 刺激期軌跡
+figures/landmark/A01/test-00/detail/trial-02-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 02 · 全暗期軌跡
+figures/landmark/A01/test-00/detail/trial-02-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 02 · 條紋方位時程
+figures/landmark/A01/test-00/detail/trial-03-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 03 · 刺激期軌跡
+figures/landmark/A01/test-00/detail/trial-03-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 03 · 全暗期軌跡
+figures/landmark/A01/test-00/detail/trial-03-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 03 · 條紋方位時程
+figures/landmark/A01/test-00/detail/trial-04-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 04 · 刺激期軌跡
+figures/landmark/A01/test-00/detail/trial-04-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 04 · 全暗期軌跡
+figures/landmark/A01/test-00/detail/trial-04-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 04 · 條紋方位時程
+figures/landmark/A01/test-00/detail/trial-05-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 05 · 刺激期軌跡
+figures/landmark/A01/test-00/detail/trial-05-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 05 · 全暗期軌跡
+figures/landmark/A01/test-00/detail/trial-05-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 05 · 條紋方位時程
+figures/landmark/A01/test-00/detail/trial-06-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 06 · 刺激期軌跡
+figures/landmark/A01/test-00/detail/trial-06-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 06 · 全暗期軌跡
+figures/landmark/A01/test-00/detail/trial-06-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 06 · 條紋方位時程
+figures/landmark/A01/test-00/detail/trial-07-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 07 · 刺激期軌跡
+figures/landmark/A01/test-00/detail/trial-07-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 07 · 全暗期軌跡
+figures/landmark/A01/test-00/detail/trial-07-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 07 · 條紋方位時程
+figures/landmark/A01/test-00/detail/trial-08-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 08 · 刺激期軌跡
+figures/landmark/A01/test-00/detail/trial-08-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 08 · 全暗期軌跡
+figures/landmark/A01/test-00/detail/trial-08-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 08 · 條紋方位時程
+figures/landmark/A01/test-00/detail/trial-09-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 09 · 刺激期軌跡
+figures/landmark/A01/test-00/detail/trial-09-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 09 · 全暗期軌跡
+figures/landmark/A01/test-00/detail/trial-09-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 09 · 條紋方位時程
+figures/landmark/A01/test-00/detail/trial-10-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 10 · 刺激期軌跡
+figures/landmark/A01/test-00/detail/trial-10-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 10 · 全暗期軌跡
+figures/landmark/A01/test-00/detail/trial-10-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 10 · 條紋方位時程
+figures/landmark/B01/test-00/detail/trial-01-path-on.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 01 · 刺激期軌跡
+figures/landmark/B01/test-00/detail/trial-01-path-off.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 01 · 全暗期軌跡
+figures/landmark/B01/test-00/detail/trial-01-bearing-time.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 01 · 條紋方位時程
+figures/landmark/B01/test-00/detail/trial-02-path-on.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 02 · 刺激期軌跡
+figures/landmark/B01/test-00/detail/trial-02-path-off.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 02 · 全暗期軌跡
+figures/landmark/B01/test-00/detail/trial-02-bearing-time.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 02 · 條紋方位時程
+figures/landmark/B01/test-00/detail/trial-03-path-on.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 03 · 刺激期軌跡
+figures/landmark/B01/test-00/detail/trial-03-path-off.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 03 · 全暗期軌跡
+figures/landmark/B01/test-00/detail/trial-03-bearing-time.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 03 · 條紋方位時程
+figures/landmark/B01/test-00/detail/trial-04-path-on.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 04 · 刺激期軌跡
+figures/landmark/B01/test-00/detail/trial-04-path-off.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 04 · 全暗期軌跡
+figures/landmark/B01/test-00/detail/trial-04-bearing-time.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 04 · 條紋方位時程
+figures/landmark/B01/test-00/detail/trial-05-path-on.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 05 · 刺激期軌跡
+figures/landmark/B01/test-00/detail/trial-05-path-off.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 05 · 全暗期軌跡
+figures/landmark/B01/test-00/detail/trial-05-bearing-time.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 05 · 條紋方位時程
+figures/landmark/B01/test-00/detail/trial-06-path-on.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 06 · 刺激期軌跡
+figures/landmark/B01/test-00/detail/trial-06-path-off.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 06 · 全暗期軌跡
+figures/landmark/B01/test-00/detail/trial-06-bearing-time.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 06 · 條紋方位時程
+figures/landmark/B01/test-00/detail/trial-07-path-on.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 07 · 刺激期軌跡
+figures/landmark/B01/test-00/detail/trial-07-path-off.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 07 · 全暗期軌跡
+figures/landmark/B01/test-00/detail/trial-07-bearing-time.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 07 · 條紋方位時程
+figures/landmark/B01/test-00/detail/trial-08-path-on.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 08 · 刺激期軌跡
+figures/landmark/B01/test-00/detail/trial-08-path-off.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 08 · 全暗期軌跡
+figures/landmark/B01/test-00/detail/trial-08-bearing-time.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 08 · 條紋方位時程
+figures/landmark/B01/test-00/detail/trial-09-path-on.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 09 · 刺激期軌跡
+figures/landmark/B01/test-00/detail/trial-09-path-off.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 09 · 全暗期軌跡
+figures/landmark/B01/test-00/detail/trial-09-bearing-time.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 09 · 條紋方位時程
+figures/landmark/B01/test-00/detail/trial-10-path-on.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 10 · 刺激期軌跡
+figures/landmark/B01/test-00/detail/trial-10-path-off.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 10 · 全暗期軌跡
+figures/landmark/B01/test-00/detail/trial-10-bearing-time.svg,同尺度軌跡與時程,B01,test 00,行為攝影 · trial 10 · 條紋方位時程
+figures/landmark/B01/test-01/detail/trial-01-path-on.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 01 · 刺激期軌跡
+figures/landmark/B01/test-01/detail/trial-01-path-off.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 01 · 全暗期軌跡
+figures/landmark/B01/test-01/detail/trial-01-bearing-time.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 01 · 條紋方位時程
+figures/landmark/B01/test-01/detail/trial-02-path-on.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 02 · 刺激期軌跡
+figures/landmark/B01/test-01/detail/trial-02-path-off.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 02 · 全暗期軌跡
+figures/landmark/B01/test-01/detail/trial-02-bearing-time.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 02 · 條紋方位時程
+figures/landmark/B01/test-01/detail/trial-03-path-on.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 03 · 刺激期軌跡
+figures/landmark/B01/test-01/detail/trial-03-path-off.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 03 · 全暗期軌跡
+figures/landmark/B01/test-01/detail/trial-03-bearing-time.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 03 · 條紋方位時程
+figures/landmark/B01/test-01/detail/trial-04-path-on.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 04 · 刺激期軌跡
+figures/landmark/B01/test-01/detail/trial-04-path-off.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 04 · 全暗期軌跡
+figures/landmark/B01/test-01/detail/trial-04-bearing-time.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 04 · 條紋方位時程
+figures/landmark/B01/test-01/detail/trial-05-path-on.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 05 · 刺激期軌跡
+figures/landmark/B01/test-01/detail/trial-05-path-off.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 05 · 全暗期軌跡
+figures/landmark/B01/test-01/detail/trial-05-bearing-time.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 05 · 條紋方位時程
+figures/landmark/B01/test-01/detail/trial-06-path-on.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 06 · 刺激期軌跡
+figures/landmark/B01/test-01/detail/trial-06-path-off.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 06 · 全暗期軌跡
+figures/landmark/B01/test-01/detail/trial-06-bearing-time.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 06 · 條紋方位時程
+figures/landmark/B01/test-01/detail/trial-07-path-on.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 07 · 刺激期軌跡
+figures/landmark/B01/test-01/detail/trial-07-path-off.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 07 · 全暗期軌跡
+figures/landmark/B01/test-01/detail/trial-07-bearing-time.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 07 · 條紋方位時程
+figures/landmark/B01/test-01/detail/trial-08-path-on.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 08 · 刺激期軌跡
+figures/landmark/B01/test-01/detail/trial-08-path-off.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 08 · 全暗期軌跡
+figures/landmark/B01/test-01/detail/trial-08-bearing-time.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 08 · 條紋方位時程
+figures/landmark/B01/test-01/detail/trial-09-path-on.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 09 · 刺激期軌跡
+figures/landmark/B01/test-01/detail/trial-09-path-off.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 09 · 全暗期軌跡
+figures/landmark/B01/test-01/detail/trial-09-bearing-time.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 09 · 條紋方位時程
+figures/landmark/B01/test-01/detail/trial-10-path-on.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 10 · 刺激期軌跡
+figures/landmark/B01/test-01/detail/trial-10-path-off.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 10 · 全暗期軌跡
+figures/landmark/B01/test-01/detail/trial-10-bearing-time.svg,同尺度軌跡與時程,B01,test 01,隨機起始暗條 · trial 10 · 條紋方位時程
+figures/landmark/B02/test-02/detail/trial-01-path-on.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 01 · 刺激期軌跡
+figures/landmark/B02/test-02/detail/trial-01-path-off.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 01 · 全暗期軌跡
+figures/landmark/B02/test-02/detail/trial-01-bearing-time.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 01 · 條紋方位時程
+figures/landmark/B02/test-02/detail/trial-02-path-on.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 02 · 刺激期軌跡
+figures/landmark/B02/test-02/detail/trial-02-path-off.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 02 · 全暗期軌跡
+figures/landmark/B02/test-02/detail/trial-02-bearing-time.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 02 · 條紋方位時程
+figures/landmark/B02/test-02/detail/trial-03-path-on.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 03 · 刺激期軌跡
+figures/landmark/B02/test-02/detail/trial-03-path-off.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 03 · 全暗期軌跡
+figures/landmark/B02/test-02/detail/trial-03-bearing-time.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 03 · 條紋方位時程
+figures/landmark/B02/test-02/detail/trial-04-path-on.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 04 · 刺激期軌跡
+figures/landmark/B02/test-02/detail/trial-04-path-off.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 04 · 全暗期軌跡
+figures/landmark/B02/test-02/detail/trial-04-bearing-time.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 04 · 條紋方位時程
+figures/landmark/B02/test-02/detail/trial-05-path-on.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 05 · 刺激期軌跡
+figures/landmark/B02/test-02/detail/trial-05-path-off.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 05 · 全暗期軌跡
+figures/landmark/B02/test-02/detail/trial-05-bearing-time.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 05 · 條紋方位時程
+figures/landmark/B02/test-02/detail/trial-06-path-on.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 06 · 刺激期軌跡
+figures/landmark/B02/test-02/detail/trial-06-path-off.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 06 · 全暗期軌跡
+figures/landmark/B02/test-02/detail/trial-06-bearing-time.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 06 · 條紋方位時程
+figures/landmark/B02/test-02/detail/trial-07-path-on.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 07 · 刺激期軌跡
+figures/landmark/B02/test-02/detail/trial-07-path-off.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 07 · 全暗期軌跡
+figures/landmark/B02/test-02/detail/trial-07-bearing-time.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 07 · 條紋方位時程
+figures/landmark/B02/test-02/detail/trial-08-path-on.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 08 · 刺激期軌跡
+figures/landmark/B02/test-02/detail/trial-08-path-off.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 08 · 全暗期軌跡
+figures/landmark/B02/test-02/detail/trial-08-bearing-time.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 08 · 條紋方位時程
+figures/landmark/B02/test-02/detail/trial-09-path-on.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 09 · 刺激期軌跡
+figures/landmark/B02/test-02/detail/trial-09-path-off.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 09 · 全暗期軌跡
+figures/landmark/B02/test-02/detail/trial-09-bearing-time.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 09 · 條紋方位時程
+figures/landmark/B02/test-02/detail/trial-10-path-on.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 10 · 刺激期軌跡
+figures/landmark/B02/test-02/detail/trial-10-path-off.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 10 · 全暗期軌跡
+figures/landmark/B02/test-02/detail/trial-10-bearing-time.svg,同尺度軌跡與時程,B02,test 02,單暗條 · trial 10 · 條紋方位時程
+figures/landmark/B03/test-03/detail/trial-01-path-on.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 01 · 刺激期軌跡
+figures/landmark/B03/test-03/detail/trial-01-path-off.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 01 · 全暗期軌跡
+figures/landmark/B03/test-03/detail/trial-01-bearing-time.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 01 · 條紋方位時程
+figures/landmark/B03/test-03/detail/trial-02-path-on.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 02 · 刺激期軌跡
+figures/landmark/B03/test-03/detail/trial-02-path-off.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 02 · 全暗期軌跡
+figures/landmark/B03/test-03/detail/trial-02-bearing-time.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 02 · 條紋方位時程
+figures/landmark/B03/test-03/detail/trial-03-path-on.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 03 · 刺激期軌跡
+figures/landmark/B03/test-03/detail/trial-03-path-off.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 03 · 全暗期軌跡
+figures/landmark/B03/test-03/detail/trial-03-bearing-time.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 03 · 條紋方位時程
+figures/landmark/B03/test-03/detail/trial-04-path-on.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 04 · 刺激期軌跡
+figures/landmark/B03/test-03/detail/trial-04-path-off.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 04 · 全暗期軌跡
+figures/landmark/B03/test-03/detail/trial-04-bearing-time.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 04 · 條紋方位時程
+figures/landmark/B03/test-03/detail/trial-05-path-on.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 05 · 刺激期軌跡
+figures/landmark/B03/test-03/detail/trial-05-path-off.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 05 · 全暗期軌跡
+figures/landmark/B03/test-03/detail/trial-05-bearing-time.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 05 · 條紋方位時程
+figures/landmark/B03/test-03/detail/trial-06-path-on.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 06 · 刺激期軌跡
+figures/landmark/B03/test-03/detail/trial-06-path-off.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 06 · 全暗期軌跡
+figures/landmark/B03/test-03/detail/trial-06-bearing-time.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 06 · 條紋方位時程
+figures/landmark/B03/test-03/detail/trial-07-path-on.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 07 · 刺激期軌跡
+figures/landmark/B03/test-03/detail/trial-07-path-off.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 07 · 全暗期軌跡
+figures/landmark/B03/test-03/detail/trial-07-bearing-time.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 07 · 條紋方位時程
+figures/landmark/B03/test-03/detail/trial-08-path-on.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 08 · 刺激期軌跡
+figures/landmark/B03/test-03/detail/trial-08-path-off.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 08 · 全暗期軌跡
+figures/landmark/B03/test-03/detail/trial-08-bearing-time.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 08 · 條紋方位時程
+figures/landmark/B03/test-03/detail/trial-09-path-on.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 09 · 刺激期軌跡
+figures/landmark/B03/test-03/detail/trial-09-path-off.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 09 · 全暗期軌跡
+figures/landmark/B03/test-03/detail/trial-09-bearing-time.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 09 · 條紋方位時程
+figures/landmark/B03/test-03/detail/trial-10-path-on.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 10 · 刺激期軌跡
+figures/landmark/B03/test-03/detail/trial-10-path-off.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 10 · 全暗期軌跡
+figures/landmark/B03/test-03/detail/trial-10-bearing-time.svg,同尺度軌跡與時程,B03,test 03,單亮條 · trial 10 · 條紋方位時程
+figures/landmark/B04/test-04/detail/trial-01-path-on.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 01 · 刺激期軌跡
+figures/landmark/B04/test-04/detail/trial-01-path-off.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 01 · 全暗期軌跡
+figures/landmark/B04/test-04/detail/trial-01-bearing-time.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 01 · 條紋方位時程
+figures/landmark/B04/test-04/detail/trial-02-path-on.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 02 · 刺激期軌跡
+figures/landmark/B04/test-04/detail/trial-02-path-off.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 02 · 全暗期軌跡
+figures/landmark/B04/test-04/detail/trial-02-bearing-time.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 02 · 條紋方位時程
+figures/landmark/B04/test-04/detail/trial-03-path-on.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 03 · 刺激期軌跡
+figures/landmark/B04/test-04/detail/trial-03-path-off.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 03 · 全暗期軌跡
+figures/landmark/B04/test-04/detail/trial-03-bearing-time.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 03 · 條紋方位時程
+figures/landmark/B04/test-04/detail/trial-04-path-on.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 04 · 刺激期軌跡
+figures/landmark/B04/test-04/detail/trial-04-path-off.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 04 · 全暗期軌跡
+figures/landmark/B04/test-04/detail/trial-04-bearing-time.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 04 · 條紋方位時程
+figures/landmark/B04/test-04/detail/trial-05-path-on.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 05 · 刺激期軌跡
+figures/landmark/B04/test-04/detail/trial-05-path-off.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 05 · 全暗期軌跡
+figures/landmark/B04/test-04/detail/trial-05-bearing-time.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 05 · 條紋方位時程
+figures/landmark/B04/test-04/detail/trial-06-path-on.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 06 · 刺激期軌跡
+figures/landmark/B04/test-04/detail/trial-06-path-off.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 06 · 全暗期軌跡
+figures/landmark/B04/test-04/detail/trial-06-bearing-time.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 06 · 條紋方位時程
+figures/landmark/B04/test-04/detail/trial-07-path-on.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 07 · 刺激期軌跡
+figures/landmark/B04/test-04/detail/trial-07-path-off.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 07 · 全暗期軌跡
+figures/landmark/B04/test-04/detail/trial-07-bearing-time.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 07 · 條紋方位時程
+figures/landmark/B04/test-04/detail/trial-08-path-on.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 08 · 刺激期軌跡
+figures/landmark/B04/test-04/detail/trial-08-path-off.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 08 · 全暗期軌跡
+figures/landmark/B04/test-04/detail/trial-08-bearing-time.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 08 · 條紋方位時程
+figures/landmark/B04/test-04/detail/trial-09-path-on.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 09 · 刺激期軌跡
+figures/landmark/B04/test-04/detail/trial-09-path-off.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 09 · 全暗期軌跡
+figures/landmark/B04/test-04/detail/trial-09-bearing-time.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 09 · 條紋方位時程
+figures/landmark/B04/test-04/detail/trial-10-path-on.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 10 · 刺激期軌跡
+figures/landmark/B04/test-04/detail/trial-10-path-off.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 10 · 全暗期軌跡
+figures/landmark/B04/test-04/detail/trial-10-bearing-time.svg,同尺度軌跡與時程,B04,test 04,隨機起始暗條 · trial 10 · 條紋方位時程
+figures/landmark/B05/test-05/detail/trial-01-path-on.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 01 · 刺激期軌跡
+figures/landmark/B05/test-05/detail/trial-01-path-off.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 01 · 全暗期軌跡
+figures/landmark/B05/test-05/detail/trial-01-bearing-time.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 01 · 條紋方位時程
+figures/landmark/B05/test-05/detail/trial-02-path-on.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 02 · 刺激期軌跡
+figures/landmark/B05/test-05/detail/trial-02-path-off.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 02 · 全暗期軌跡
+figures/landmark/B05/test-05/detail/trial-02-bearing-time.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 02 · 條紋方位時程
+figures/landmark/B05/test-05/detail/trial-03-path-on.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 03 · 刺激期軌跡
+figures/landmark/B05/test-05/detail/trial-03-path-off.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 03 · 全暗期軌跡
+figures/landmark/B05/test-05/detail/trial-03-bearing-time.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 03 · 條紋方位時程
+figures/landmark/B05/test-05/detail/trial-04-path-on.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 04 · 刺激期軌跡
+figures/landmark/B05/test-05/detail/trial-04-path-off.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 04 · 全暗期軌跡
+figures/landmark/B05/test-05/detail/trial-04-bearing-time.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 04 · 條紋方位時程
+figures/landmark/B05/test-05/detail/trial-05-path-on.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 05 · 刺激期軌跡
+figures/landmark/B05/test-05/detail/trial-05-path-off.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 05 · 全暗期軌跡
+figures/landmark/B05/test-05/detail/trial-05-bearing-time.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 05 · 條紋方位時程
+figures/landmark/B05/test-05/detail/trial-06-path-on.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 06 · 刺激期軌跡
+figures/landmark/B05/test-05/detail/trial-06-path-off.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 06 · 全暗期軌跡
+figures/landmark/B05/test-05/detail/trial-06-bearing-time.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 06 · 條紋方位時程
+figures/landmark/B05/test-05/detail/trial-07-path-on.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 07 · 刺激期軌跡
+figures/landmark/B05/test-05/detail/trial-07-path-off.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 07 · 全暗期軌跡
+figures/landmark/B05/test-05/detail/trial-07-bearing-time.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 07 · 條紋方位時程
+figures/landmark/B05/test-05/detail/trial-08-path-on.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 08 · 刺激期軌跡
+figures/landmark/B05/test-05/detail/trial-08-path-off.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 08 · 全暗期軌跡
+figures/landmark/B05/test-05/detail/trial-08-bearing-time.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 08 · 條紋方位時程
+figures/landmark/B05/test-05/detail/trial-09-path-on.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 09 · 刺激期軌跡
+figures/landmark/B05/test-05/detail/trial-09-path-off.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 09 · 全暗期軌跡
+figures/landmark/B05/test-05/detail/trial-09-bearing-time.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 09 · 條紋方位時程
+figures/landmark/B05/test-05/detail/trial-10-path-on.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 10 · 刺激期軌跡
+figures/landmark/B05/test-05/detail/trial-10-path-off.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 10 · 全暗期軌跡
+figures/landmark/B05/test-05/detail/trial-10-bearing-time.svg,同尺度軌跡與時程,B05,test 05,單暗條 · trial 10 · 條紋方位時程
+figures/landmark/B06/test-06/detail/trial-01-path-on.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 01 · 刺激期軌跡
+figures/landmark/B06/test-06/detail/trial-01-path-off.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 01 · 全暗期軌跡
+figures/landmark/B06/test-06/detail/trial-01-bearing-time.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 01 · 條紋方位時程
+figures/landmark/B06/test-06/detail/trial-02-path-on.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 02 · 刺激期軌跡
+figures/landmark/B06/test-06/detail/trial-02-path-off.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 02 · 全暗期軌跡
+figures/landmark/B06/test-06/detail/trial-02-bearing-time.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 02 · 條紋方位時程
+figures/landmark/B06/test-06/detail/trial-03-path-on.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 03 · 刺激期軌跡
+figures/landmark/B06/test-06/detail/trial-03-path-off.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 03 · 全暗期軌跡
+figures/landmark/B06/test-06/detail/trial-03-bearing-time.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 03 · 條紋方位時程
+figures/landmark/B06/test-06/detail/trial-04-path-on.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 04 · 刺激期軌跡
+figures/landmark/B06/test-06/detail/trial-04-path-off.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 04 · 全暗期軌跡
+figures/landmark/B06/test-06/detail/trial-04-bearing-time.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 04 · 條紋方位時程
+figures/landmark/B06/test-06/detail/trial-05-path-on.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 05 · 刺激期軌跡
+figures/landmark/B06/test-06/detail/trial-05-path-off.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 05 · 全暗期軌跡
+figures/landmark/B06/test-06/detail/trial-05-bearing-time.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 05 · 條紋方位時程
+figures/landmark/B06/test-06/detail/trial-06-path-on.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 06 · 刺激期軌跡
+figures/landmark/B06/test-06/detail/trial-06-path-off.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 06 · 全暗期軌跡
+figures/landmark/B06/test-06/detail/trial-06-bearing-time.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 06 · 條紋方位時程
+figures/landmark/B06/test-06/detail/trial-07-path-on.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 07 · 刺激期軌跡
+figures/landmark/B06/test-06/detail/trial-07-path-off.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 07 · 全暗期軌跡
+figures/landmark/B06/test-06/detail/trial-07-bearing-time.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 07 · 條紋方位時程
+figures/landmark/B06/test-06/detail/trial-08-path-on.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 08 · 刺激期軌跡
+figures/landmark/B06/test-06/detail/trial-08-path-off.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 08 · 全暗期軌跡
+figures/landmark/B06/test-06/detail/trial-08-bearing-time.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 08 · 條紋方位時程
+figures/landmark/B06/test-06/detail/trial-09-path-on.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 09 · 刺激期軌跡
+figures/landmark/B06/test-06/detail/trial-09-path-off.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 09 · 全暗期軌跡
+figures/landmark/B06/test-06/detail/trial-09-bearing-time.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 09 · 條紋方位時程
+figures/landmark/B06/test-06/detail/trial-10-path-on.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 10 · 刺激期軌跡
+figures/landmark/B06/test-06/detail/trial-10-path-off.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 10 · 全暗期軌跡
+figures/landmark/B06/test-06/detail/trial-10-bearing-time.svg,同尺度軌跡與時程,B06,test 06,單亮條 · trial 10 · 條紋方位時程
+figures/angle-speed/light/win-bearing-on.svg,角度與平移速度,,,單亮條 · 關燈前後各 20 秒 · 條紋方位 · 刺激期
+figures/angle-speed/light/win-bearing-off.svg,角度與平移速度,,,單亮條 · 關燈前後各 20 秒 · 條紋方位 · 全暗期
+figures/angle-speed/light/win-bearing-curve.svg,角度與平移速度,,,單亮條 · 關燈前後各 20 秒 · 條紋方位 · 平均速率
+figures/angle-speed/light/win-heading-on.svg,角度與平移速度,,,單亮條 · 關燈前後各 20 秒 · 虛擬航向 · 刺激期
+figures/angle-speed/light/win-heading-off.svg,角度與平移速度,,,單亮條 · 關燈前後各 20 秒 · 虛擬航向 · 全暗期
+figures/angle-speed/light/win-heading-curve.svg,角度與平移速度,,,單亮條 · 關燈前後各 20 秒 · 虛擬航向 · 平均速率
+figures/angle-speed/light/full-bearing-on.svg,角度與平移速度,,,單亮條 · 各狀態全段 · 條紋方位 · 刺激期
+figures/angle-speed/light/full-bearing-off.svg,角度與平移速度,,,單亮條 · 各狀態全段 · 條紋方位 · 全暗期
+figures/angle-speed/light/full-bearing-curve.svg,角度與平移速度,,,單亮條 · 各狀態全段 · 條紋方位 · 平均速率
+figures/angle-speed/light/full-heading-on.svg,角度與平移速度,,,單亮條 · 各狀態全段 · 虛擬航向 · 刺激期
+figures/angle-speed/light/full-heading-off.svg,角度與平移速度,,,單亮條 · 各狀態全段 · 虛擬航向 · 全暗期
+figures/angle-speed/light/full-heading-curve.svg,角度與平移速度,,,單亮條 · 各狀態全段 · 虛擬航向 · 平均速率
+figures/angle-speed/dark/win-bearing-on.svg,角度與平移速度,,,單暗條 · 關燈前後各 20 秒 · 條紋方位 · 刺激期
+figures/angle-speed/dark/win-bearing-off.svg,角度與平移速度,,,單暗條 · 關燈前後各 20 秒 · 條紋方位 · 全暗期
+figures/angle-speed/dark/win-bearing-curve.svg,角度與平移速度,,,單暗條 · 關燈前後各 20 秒 · 條紋方位 · 平均速率
+figures/angle-speed/dark/win-heading-on.svg,角度與平移速度,,,單暗條 · 關燈前後各 20 秒 · 虛擬航向 · 刺激期
+figures/angle-speed/dark/win-heading-off.svg,角度與平移速度,,,單暗條 · 關燈前後各 20 秒 · 虛擬航向 · 全暗期
+figures/angle-speed/dark/win-heading-curve.svg,角度與平移速度,,,單暗條 · 關燈前後各 20 秒 · 虛擬航向 · 平均速率
+figures/angle-speed/dark/full-bearing-on.svg,角度與平移速度,,,單暗條 · 各狀態全段 · 條紋方位 · 刺激期
+figures/angle-speed/dark/full-bearing-off.svg,角度與平移速度,,,單暗條 · 各狀態全段 · 條紋方位 · 全暗期
+figures/angle-speed/dark/full-bearing-curve.svg,角度與平移速度,,,單暗條 · 各狀態全段 · 條紋方位 · 平均速率
+figures/angle-speed/dark/full-heading-on.svg,角度與平移速度,,,單暗條 · 各狀態全段 · 虛擬航向 · 刺激期
+figures/angle-speed/dark/full-heading-off.svg,角度與平移速度,,,單暗條 · 各狀態全段 · 虛擬航向 · 全暗期
+figures/angle-speed/dark/full-heading-curve.svg,角度與平移速度,,,單暗條 · 各狀態全段 · 虛擬航向 · 平均速率
+figures/angle-speed/random/win-bearing-on.svg,角度與平移速度,,,隨機起始暗條 · 關燈前後各 20 秒 · 條紋方位 · 刺激期
+figures/angle-speed/random/win-bearing-off.svg,角度與平移速度,,,隨機起始暗條 · 關燈前後各 20 秒 · 條紋方位 · 全暗期
+figures/angle-speed/random/win-bearing-curve.svg,角度與平移速度,,,隨機起始暗條 · 關燈前後各 20 秒 · 條紋方位 · 平均速率
+figures/angle-speed/random/win-heading-on.svg,角度與平移速度,,,隨機起始暗條 · 關燈前後各 20 秒 · 虛擬航向 · 刺激期
+figures/angle-speed/random/win-heading-off.svg,角度與平移速度,,,隨機起始暗條 · 關燈前後各 20 秒 · 虛擬航向 · 全暗期
+figures/angle-speed/random/win-heading-curve.svg,角度與平移速度,,,隨機起始暗條 · 關燈前後各 20 秒 · 虛擬航向 · 平均速率
+figures/angle-speed/random/full-bearing-on.svg,角度與平移速度,,,隨機起始暗條 · 各狀態全段 · 條紋方位 · 刺激期
+figures/angle-speed/random/full-bearing-off.svg,角度與平移速度,,,隨機起始暗條 · 各狀態全段 · 條紋方位 · 全暗期
+figures/angle-speed/random/full-bearing-curve.svg,角度與平移速度,,,隨機起始暗條 · 各狀態全段 · 條紋方位 · 平均速率
+figures/angle-speed/random/full-heading-on.svg,角度與平移速度,,,隨機起始暗條 · 各狀態全段 · 虛擬航向 · 刺激期
+figures/angle-speed/random/full-heading-off.svg,角度與平移速度,,,隨機起始暗條 · 各狀態全段 · 虛擬航向 · 全暗期
+figures/angle-speed/random/full-heading-curve.svg,角度與平移速度,,,隨機起始暗條 · 各狀態全段 · 虛擬航向 · 平均速率
+figures/angle-speed/film/win-bearing-on.svg,角度與平移速度,,,行為攝影 · 關燈前後各 20 秒 · 條紋方位 · 刺激期
+figures/angle-speed/film/win-bearing-off.svg,角度與平移速度,,,行為攝影 · 關燈前後各 20 秒 · 條紋方位 · 全暗期
+figures/angle-speed/film/win-bearing-curve.svg,角度與平移速度,,,行為攝影 · 關燈前後各 20 秒 · 條紋方位 · 平均速率
+figures/angle-speed/film/win-heading-on.svg,角度與平移速度,,,行為攝影 · 關燈前後各 20 秒 · 虛擬航向 · 刺激期
+figures/angle-speed/film/win-heading-off.svg,角度與平移速度,,,行為攝影 · 關燈前後各 20 秒 · 虛擬航向 · 全暗期
+figures/angle-speed/film/win-heading-curve.svg,角度與平移速度,,,行為攝影 · 關燈前後各 20 秒 · 虛擬航向 · 平均速率
+figures/angle-speed/film/full-bearing-on.svg,角度與平移速度,,,行為攝影 · 各狀態全段 · 條紋方位 · 刺激期
+figures/angle-speed/film/full-bearing-off.svg,角度與平移速度,,,行為攝影 · 各狀態全段 · 條紋方位 · 全暗期
+figures/angle-speed/film/full-bearing-curve.svg,角度與平移速度,,,行為攝影 · 各狀態全段 · 條紋方位 · 平均速率
+figures/angle-speed/film/full-heading-on.svg,角度與平移速度,,,行為攝影 · 各狀態全段 · 虛擬航向 · 刺激期
+figures/angle-speed/film/full-heading-off.svg,角度與平移速度,,,行為攝影 · 各狀態全段 · 虛擬航向 · 全暗期
+figures/angle-speed/film/full-heading-curve.svg,角度與平移速度,,,行為攝影 · 各狀態全段 · 虛擬航向 · 平均速率
+figures/grating/all/correlation/all-y-trials.svg,光柵速度相關,,,全部 trial · 移動時轉速 · 每點一個 trial
+figures/grating/all/correlation/all-y-epochs.svg,光柵速度相關,,,全部 trial · 移動時轉速 · 每點一個刺激段
+figures/grating/all/correlation/all-delta-trials.svg,光柵速度相關,,,全部 trial · 扣基線後轉速 · 每點一個 trial
+figures/grating/all/correlation/all-delta-epochs.svg,光柵速度相關,,,全部 trial · 扣基線後轉速 · 每點一個刺激段
+figures/grating/all/correlation/1-y-trials.svg,光柵速度相關,,,trial 01 · 移動時轉速 · 每點一個 trial
+figures/grating/all/correlation/1-y-epochs.svg,光柵速度相關,,,trial 01 · 移動時轉速 · 每點一個刺激段
+figures/grating/all/correlation/1-delta-trials.svg,光柵速度相關,,,trial 01 · 扣基線後轉速 · 每點一個 trial
+figures/grating/all/correlation/1-delta-epochs.svg,光柵速度相關,,,trial 01 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/all/correlation/2-y-trials.svg,光柵速度相關,,,trial 02 · 移動時轉速 · 每點一個 trial
+figures/grating/all/correlation/2-y-epochs.svg,光柵速度相關,,,trial 02 · 移動時轉速 · 每點一個刺激段
+figures/grating/all/correlation/2-delta-trials.svg,光柵速度相關,,,trial 02 · 扣基線後轉速 · 每點一個 trial
+figures/grating/all/correlation/2-delta-epochs.svg,光柵速度相關,,,trial 02 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/all/correlation/3-y-trials.svg,光柵速度相關,,,trial 03 · 移動時轉速 · 每點一個 trial
+figures/grating/all/correlation/3-y-epochs.svg,光柵速度相關,,,trial 03 · 移動時轉速 · 每點一個刺激段
+figures/grating/all/correlation/3-delta-trials.svg,光柵速度相關,,,trial 03 · 扣基線後轉速 · 每點一個 trial
+figures/grating/all/correlation/3-delta-epochs.svg,光柵速度相關,,,trial 03 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/A02/correlation/all-y-trials.svg,光柵速度相關,A02,,全部 trial · 移動時轉速 · 每點一個 trial
+figures/grating/A02/correlation/all-y-epochs.svg,光柵速度相關,A02,,全部 trial · 移動時轉速 · 每點一個刺激段
+figures/grating/A02/correlation/all-delta-trials.svg,光柵速度相關,A02,,全部 trial · 扣基線後轉速 · 每點一個 trial
+figures/grating/A02/correlation/all-delta-epochs.svg,光柵速度相關,A02,,全部 trial · 扣基線後轉速 · 每點一個刺激段
+figures/grating/A02/correlation/1-y-trials.svg,光柵速度相關,A02,,trial 01 · 移動時轉速 · 每點一個 trial
+figures/grating/A02/correlation/1-y-epochs.svg,光柵速度相關,A02,,trial 01 · 移動時轉速 · 每點一個刺激段
+figures/grating/A02/correlation/1-delta-trials.svg,光柵速度相關,A02,,trial 01 · 扣基線後轉速 · 每點一個 trial
+figures/grating/A02/correlation/1-delta-epochs.svg,光柵速度相關,A02,,trial 01 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/A02/correlation/2-y-trials.svg,光柵速度相關,A02,,trial 02 · 移動時轉速 · 每點一個 trial
+figures/grating/A02/correlation/2-y-epochs.svg,光柵速度相關,A02,,trial 02 · 移動時轉速 · 每點一個刺激段
+figures/grating/A02/correlation/2-delta-trials.svg,光柵速度相關,A02,,trial 02 · 扣基線後轉速 · 每點一個 trial
+figures/grating/A02/correlation/2-delta-epochs.svg,光柵速度相關,A02,,trial 02 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/A02/correlation/3-y-trials.svg,光柵速度相關,A02,,trial 03 · 移動時轉速 · 每點一個 trial
+figures/grating/A02/correlation/3-y-epochs.svg,光柵速度相關,A02,,trial 03 · 移動時轉速 · 每點一個刺激段
+figures/grating/A02/correlation/3-delta-trials.svg,光柵速度相關,A02,,trial 03 · 扣基線後轉速 · 每點一個 trial
+figures/grating/A02/correlation/3-delta-epochs.svg,光柵速度相關,A02,,trial 03 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/A03/correlation/all-y-trials.svg,光柵速度相關,A03,,全部 trial · 移動時轉速 · 每點一個 trial
+figures/grating/A03/correlation/all-y-epochs.svg,光柵速度相關,A03,,全部 trial · 移動時轉速 · 每點一個刺激段
+figures/grating/A03/correlation/all-delta-trials.svg,光柵速度相關,A03,,全部 trial · 扣基線後轉速 · 每點一個 trial
+figures/grating/A03/correlation/all-delta-epochs.svg,光柵速度相關,A03,,全部 trial · 扣基線後轉速 · 每點一個刺激段
+figures/grating/A03/correlation/1-y-trials.svg,光柵速度相關,A03,,trial 01 · 移動時轉速 · 每點一個 trial
+figures/grating/A03/correlation/1-y-epochs.svg,光柵速度相關,A03,,trial 01 · 移動時轉速 · 每點一個刺激段
+figures/grating/A03/correlation/1-delta-trials.svg,光柵速度相關,A03,,trial 01 · 扣基線後轉速 · 每點一個 trial
+figures/grating/A03/correlation/1-delta-epochs.svg,光柵速度相關,A03,,trial 01 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/A03/correlation/2-y-trials.svg,光柵速度相關,A03,,trial 02 · 移動時轉速 · 每點一個 trial
+figures/grating/A03/correlation/2-y-epochs.svg,光柵速度相關,A03,,trial 02 · 移動時轉速 · 每點一個刺激段
+figures/grating/A03/correlation/2-delta-trials.svg,光柵速度相關,A03,,trial 02 · 扣基線後轉速 · 每點一個 trial
+figures/grating/A03/correlation/2-delta-epochs.svg,光柵速度相關,A03,,trial 02 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/A03/correlation/3-y-trials.svg,光柵速度相關,A03,,trial 03 · 移動時轉速 · 每點一個 trial
+figures/grating/A03/correlation/3-y-epochs.svg,光柵速度相關,A03,,trial 03 · 移動時轉速 · 每點一個刺激段
+figures/grating/A03/correlation/3-delta-trials.svg,光柵速度相關,A03,,trial 03 · 扣基線後轉速 · 每點一個 trial
+figures/grating/A03/correlation/3-delta-epochs.svg,光柵速度相關,A03,,trial 03 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/B07/correlation/all-y-trials.svg,光柵速度相關,B07,,全部 trial · 移動時轉速 · 每點一個 trial
+figures/grating/B07/correlation/all-y-epochs.svg,光柵速度相關,B07,,全部 trial · 移動時轉速 · 每點一個刺激段
+figures/grating/B07/correlation/all-delta-trials.svg,光柵速度相關,B07,,全部 trial · 扣基線後轉速 · 每點一個 trial
+figures/grating/B07/correlation/all-delta-epochs.svg,光柵速度相關,B07,,全部 trial · 扣基線後轉速 · 每點一個刺激段
+figures/grating/B07/correlation/1-y-trials.svg,光柵速度相關,B07,,trial 01 · 移動時轉速 · 每點一個 trial
+figures/grating/B07/correlation/1-y-epochs.svg,光柵速度相關,B07,,trial 01 · 移動時轉速 · 每點一個刺激段
+figures/grating/B07/correlation/1-delta-trials.svg,光柵速度相關,B07,,trial 01 · 扣基線後轉速 · 每點一個 trial
+figures/grating/B07/correlation/1-delta-epochs.svg,光柵速度相關,B07,,trial 01 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/B07/correlation/2-y-trials.svg,光柵速度相關,B07,,trial 02 · 移動時轉速 · 每點一個 trial
+figures/grating/B07/correlation/2-y-epochs.svg,光柵速度相關,B07,,trial 02 · 移動時轉速 · 每點一個刺激段
+figures/grating/B07/correlation/2-delta-trials.svg,光柵速度相關,B07,,trial 02 · 扣基線後轉速 · 每點一個 trial
+figures/grating/B07/correlation/2-delta-epochs.svg,光柵速度相關,B07,,trial 02 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/B07/correlation/3-y-trials.svg,光柵速度相關,B07,,trial 03 · 移動時轉速 · 每點一個 trial
+figures/grating/B07/correlation/3-y-epochs.svg,光柵速度相關,B07,,trial 03 · 移動時轉速 · 每點一個刺激段
+figures/grating/B07/correlation/3-delta-trials.svg,光柵速度相關,B07,,trial 03 · 扣基線後轉速 · 每點一個 trial
+figures/grating/B07/correlation/3-delta-epochs.svg,光柵速度相關,B07,,trial 03 · 扣基線後轉速 · 每點一個刺激段
+figures/grating/A02/trace/trial-01-epoch-01.svg,逐段轉向時程,A02,,trial 01 · 刺激 01
+figures/grating/A02/trace/trial-01-epoch-02.svg,逐段轉向時程,A02,,trial 01 · 刺激 02
+figures/grating/A02/trace/trial-01-epoch-03.svg,逐段轉向時程,A02,,trial 01 · 刺激 03
+figures/grating/A02/trace/trial-01-epoch-04.svg,逐段轉向時程,A02,,trial 01 · 刺激 04
+figures/grating/A02/trace/trial-01-epoch-05.svg,逐段轉向時程,A02,,trial 01 · 刺激 05
+figures/grating/A02/trace/trial-01-epoch-06.svg,逐段轉向時程,A02,,trial 01 · 刺激 06
+figures/grating/A02/trace/trial-01-epoch-07.svg,逐段轉向時程,A02,,trial 01 · 刺激 07
+figures/grating/A02/trace/trial-01-epoch-08.svg,逐段轉向時程,A02,,trial 01 · 刺激 08
+figures/grating/A02/trace/trial-01-epoch-09.svg,逐段轉向時程,A02,,trial 01 · 刺激 09
+figures/grating/A02/trace/trial-01-epoch-10.svg,逐段轉向時程,A02,,trial 01 · 刺激 10
+figures/grating/A02/trace/trial-01-epoch-11.svg,逐段轉向時程,A02,,trial 01 · 刺激 11
+figures/grating/A02/trace/trial-01-epoch-12.svg,逐段轉向時程,A02,,trial 01 · 刺激 12
+figures/grating/A02/trace/trial-01-epoch-13.svg,逐段轉向時程,A02,,trial 01 · 刺激 13
+figures/grating/A02/trace/trial-01-epoch-14.svg,逐段轉向時程,A02,,trial 01 · 刺激 14
+figures/grating/A02/trace/trial-01-epoch-15.svg,逐段轉向時程,A02,,trial 01 · 刺激 15
+figures/grating/A02/trace/trial-01-epoch-16.svg,逐段轉向時程,A02,,trial 01 · 刺激 16
+figures/grating/A02/trace/trial-01-epoch-17.svg,逐段轉向時程,A02,,trial 01 · 刺激 17
+figures/grating/A02/trace/trial-01-epoch-18.svg,逐段轉向時程,A02,,trial 01 · 刺激 18
+figures/grating/A02/trace/trial-01-epoch-19.svg,逐段轉向時程,A02,,trial 01 · 刺激 19
+figures/grating/A02/trace/trial-01-epoch-20.svg,逐段轉向時程,A02,,trial 01 · 刺激 20
+figures/grating/A02/trace/trial-01-epoch-21.svg,逐段轉向時程,A02,,trial 01 · 刺激 21
+figures/grating/A02/trace/trial-01-epoch-22.svg,逐段轉向時程,A02,,trial 01 · 刺激 22
+figures/grating/A02/trace/trial-01-epoch-23.svg,逐段轉向時程,A02,,trial 01 · 刺激 23
+figures/grating/A02/trace/trial-01-epoch-24.svg,逐段轉向時程,A02,,trial 01 · 刺激 24
+figures/grating/A02/trace/trial-02-epoch-01.svg,逐段轉向時程,A02,,trial 02 · 刺激 01
+figures/grating/A02/trace/trial-02-epoch-02.svg,逐段轉向時程,A02,,trial 02 · 刺激 02
+figures/grating/A02/trace/trial-02-epoch-03.svg,逐段轉向時程,A02,,trial 02 · 刺激 03
+figures/grating/A02/trace/trial-02-epoch-04.svg,逐段轉向時程,A02,,trial 02 · 刺激 04
+figures/grating/A02/trace/trial-02-epoch-05.svg,逐段轉向時程,A02,,trial 02 · 刺激 05
+figures/grating/A02/trace/trial-02-epoch-06.svg,逐段轉向時程,A02,,trial 02 · 刺激 06
+figures/grating/A02/trace/trial-02-epoch-07.svg,逐段轉向時程,A02,,trial 02 · 刺激 07
+figures/grating/A02/trace/trial-02-epoch-08.svg,逐段轉向時程,A02,,trial 02 · 刺激 08
+figures/grating/A02/trace/trial-02-epoch-09.svg,逐段轉向時程,A02,,trial 02 · 刺激 09
+figures/grating/A02/trace/trial-02-epoch-10.svg,逐段轉向時程,A02,,trial 02 · 刺激 10
+figures/grating/A02/trace/trial-02-epoch-11.svg,逐段轉向時程,A02,,trial 02 · 刺激 11
+figures/grating/A02/trace/trial-02-epoch-12.svg,逐段轉向時程,A02,,trial 02 · 刺激 12
+figures/grating/A02/trace/trial-02-epoch-13.svg,逐段轉向時程,A02,,trial 02 · 刺激 13
+figures/grating/A02/trace/trial-02-epoch-14.svg,逐段轉向時程,A02,,trial 02 · 刺激 14
+figures/grating/A02/trace/trial-02-epoch-15.svg,逐段轉向時程,A02,,trial 02 · 刺激 15
+figures/grating/A02/trace/trial-02-epoch-16.svg,逐段轉向時程,A02,,trial 02 · 刺激 16
+figures/grating/A02/trace/trial-02-epoch-17.svg,逐段轉向時程,A02,,trial 02 · 刺激 17
+figures/grating/A02/trace/trial-02-epoch-18.svg,逐段轉向時程,A02,,trial 02 · 刺激 18
+figures/grating/A02/trace/trial-02-epoch-19.svg,逐段轉向時程,A02,,trial 02 · 刺激 19
+figures/grating/A02/trace/trial-02-epoch-20.svg,逐段轉向時程,A02,,trial 02 · 刺激 20
+figures/grating/A02/trace/trial-02-epoch-21.svg,逐段轉向時程,A02,,trial 02 · 刺激 21
+figures/grating/A02/trace/trial-02-epoch-22.svg,逐段轉向時程,A02,,trial 02 · 刺激 22
+figures/grating/A02/trace/trial-02-epoch-23.svg,逐段轉向時程,A02,,trial 02 · 刺激 23
+figures/grating/A02/trace/trial-02-epoch-24.svg,逐段轉向時程,A02,,trial 02 · 刺激 24
+figures/grating/A02/trace/trial-03-epoch-01.svg,逐段轉向時程,A02,,trial 03 · 刺激 01
+figures/grating/A02/trace/trial-03-epoch-02.svg,逐段轉向時程,A02,,trial 03 · 刺激 02
+figures/grating/A02/trace/trial-03-epoch-03.svg,逐段轉向時程,A02,,trial 03 · 刺激 03
+figures/grating/A02/trace/trial-03-epoch-04.svg,逐段轉向時程,A02,,trial 03 · 刺激 04
+figures/grating/A02/trace/trial-03-epoch-05.svg,逐段轉向時程,A02,,trial 03 · 刺激 05
+figures/grating/A02/trace/trial-03-epoch-06.svg,逐段轉向時程,A02,,trial 03 · 刺激 06
+figures/grating/A02/trace/trial-03-epoch-07.svg,逐段轉向時程,A02,,trial 03 · 刺激 07
+figures/grating/A02/trace/trial-03-epoch-08.svg,逐段轉向時程,A02,,trial 03 · 刺激 08
+figures/grating/A02/trace/trial-03-epoch-09.svg,逐段轉向時程,A02,,trial 03 · 刺激 09
+figures/grating/A02/trace/trial-03-epoch-10.svg,逐段轉向時程,A02,,trial 03 · 刺激 10
+figures/grating/A02/trace/trial-03-epoch-11.svg,逐段轉向時程,A02,,trial 03 · 刺激 11
+figures/grating/A02/trace/trial-03-epoch-12.svg,逐段轉向時程,A02,,trial 03 · 刺激 12
+figures/grating/A02/trace/trial-03-epoch-13.svg,逐段轉向時程,A02,,trial 03 · 刺激 13
+figures/grating/A02/trace/trial-03-epoch-14.svg,逐段轉向時程,A02,,trial 03 · 刺激 14
+figures/grating/A02/trace/trial-03-epoch-15.svg,逐段轉向時程,A02,,trial 03 · 刺激 15
+figures/grating/A02/trace/trial-03-epoch-16.svg,逐段轉向時程,A02,,trial 03 · 刺激 16
+figures/grating/A02/trace/trial-03-epoch-17.svg,逐段轉向時程,A02,,trial 03 · 刺激 17
+figures/grating/A02/trace/trial-03-epoch-18.svg,逐段轉向時程,A02,,trial 03 · 刺激 18
+figures/grating/A02/trace/trial-03-epoch-19.svg,逐段轉向時程,A02,,trial 03 · 刺激 19
+figures/grating/A02/trace/trial-03-epoch-20.svg,逐段轉向時程,A02,,trial 03 · 刺激 20
+figures/grating/A02/trace/trial-03-epoch-21.svg,逐段轉向時程,A02,,trial 03 · 刺激 21
+figures/grating/A02/trace/trial-03-epoch-22.svg,逐段轉向時程,A02,,trial 03 · 刺激 22
+figures/grating/A02/trace/trial-03-epoch-23.svg,逐段轉向時程,A02,,trial 03 · 刺激 23
+figures/grating/A02/trace/trial-03-epoch-24.svg,逐段轉向時程,A02,,trial 03 · 刺激 24
+figures/grating/A03/trace/trial-01-epoch-01.svg,逐段轉向時程,A03,,trial 01 · 刺激 01
+figures/grating/A03/trace/trial-01-epoch-02.svg,逐段轉向時程,A03,,trial 01 · 刺激 02
+figures/grating/A03/trace/trial-01-epoch-03.svg,逐段轉向時程,A03,,trial 01 · 刺激 03
+figures/grating/A03/trace/trial-01-epoch-04.svg,逐段轉向時程,A03,,trial 01 · 刺激 04
+figures/grating/A03/trace/trial-01-epoch-05.svg,逐段轉向時程,A03,,trial 01 · 刺激 05
+figures/grating/A03/trace/trial-01-epoch-06.svg,逐段轉向時程,A03,,trial 01 · 刺激 06
+figures/grating/A03/trace/trial-01-epoch-07.svg,逐段轉向時程,A03,,trial 01 · 刺激 07
+figures/grating/A03/trace/trial-01-epoch-08.svg,逐段轉向時程,A03,,trial 01 · 刺激 08
+figures/grating/A03/trace/trial-01-epoch-09.svg,逐段轉向時程,A03,,trial 01 · 刺激 09
+figures/grating/A03/trace/trial-01-epoch-10.svg,逐段轉向時程,A03,,trial 01 · 刺激 10
+figures/grating/A03/trace/trial-01-epoch-11.svg,逐段轉向時程,A03,,trial 01 · 刺激 11
+figures/grating/A03/trace/trial-01-epoch-12.svg,逐段轉向時程,A03,,trial 01 · 刺激 12
+figures/grating/A03/trace/trial-01-epoch-13.svg,逐段轉向時程,A03,,trial 01 · 刺激 13
+figures/grating/A03/trace/trial-01-epoch-14.svg,逐段轉向時程,A03,,trial 01 · 刺激 14
+figures/grating/A03/trace/trial-01-epoch-15.svg,逐段轉向時程,A03,,trial 01 · 刺激 15
+figures/grating/A03/trace/trial-01-epoch-16.svg,逐段轉向時程,A03,,trial 01 · 刺激 16
+figures/grating/A03/trace/trial-01-epoch-17.svg,逐段轉向時程,A03,,trial 01 · 刺激 17
+figures/grating/A03/trace/trial-01-epoch-18.svg,逐段轉向時程,A03,,trial 01 · 刺激 18
+figures/grating/A03/trace/trial-01-epoch-19.svg,逐段轉向時程,A03,,trial 01 · 刺激 19
+figures/grating/A03/trace/trial-01-epoch-20.svg,逐段轉向時程,A03,,trial 01 · 刺激 20
+figures/grating/A03/trace/trial-01-epoch-21.svg,逐段轉向時程,A03,,trial 01 · 刺激 21
+figures/grating/A03/trace/trial-01-epoch-22.svg,逐段轉向時程,A03,,trial 01 · 刺激 22
+figures/grating/A03/trace/trial-01-epoch-23.svg,逐段轉向時程,A03,,trial 01 · 刺激 23
+figures/grating/A03/trace/trial-01-epoch-24.svg,逐段轉向時程,A03,,trial 01 · 刺激 24
+figures/grating/A03/trace/trial-02-epoch-01.svg,逐段轉向時程,A03,,trial 02 · 刺激 01
+figures/grating/A03/trace/trial-02-epoch-02.svg,逐段轉向時程,A03,,trial 02 · 刺激 02
+figures/grating/A03/trace/trial-02-epoch-03.svg,逐段轉向時程,A03,,trial 02 · 刺激 03
+figures/grating/A03/trace/trial-02-epoch-04.svg,逐段轉向時程,A03,,trial 02 · 刺激 04
+figures/grating/A03/trace/trial-02-epoch-05.svg,逐段轉向時程,A03,,trial 02 · 刺激 05
+figures/grating/A03/trace/trial-02-epoch-06.svg,逐段轉向時程,A03,,trial 02 · 刺激 06
+figures/grating/A03/trace/trial-02-epoch-07.svg,逐段轉向時程,A03,,trial 02 · 刺激 07
+figures/grating/A03/trace/trial-02-epoch-08.svg,逐段轉向時程,A03,,trial 02 · 刺激 08
+figures/grating/A03/trace/trial-02-epoch-09.svg,逐段轉向時程,A03,,trial 02 · 刺激 09
+figures/grating/A03/trace/trial-02-epoch-10.svg,逐段轉向時程,A03,,trial 02 · 刺激 10
+figures/grating/A03/trace/trial-02-epoch-11.svg,逐段轉向時程,A03,,trial 02 · 刺激 11
+figures/grating/A03/trace/trial-02-epoch-12.svg,逐段轉向時程,A03,,trial 02 · 刺激 12
+figures/grating/A03/trace/trial-02-epoch-13.svg,逐段轉向時程,A03,,trial 02 · 刺激 13
+figures/grating/A03/trace/trial-02-epoch-14.svg,逐段轉向時程,A03,,trial 02 · 刺激 14
+figures/grating/A03/trace/trial-02-epoch-15.svg,逐段轉向時程,A03,,trial 02 · 刺激 15
+figures/grating/A03/trace/trial-02-epoch-16.svg,逐段轉向時程,A03,,trial 02 · 刺激 16
+figures/grating/A03/trace/trial-02-epoch-17.svg,逐段轉向時程,A03,,trial 02 · 刺激 17
+figures/grating/A03/trace/trial-02-epoch-18.svg,逐段轉向時程,A03,,trial 02 · 刺激 18
+figures/grating/A03/trace/trial-02-epoch-19.svg,逐段轉向時程,A03,,trial 02 · 刺激 19
+figures/grating/A03/trace/trial-02-epoch-20.svg,逐段轉向時程,A03,,trial 02 · 刺激 20
+figures/grating/A03/trace/trial-02-epoch-21.svg,逐段轉向時程,A03,,trial 02 · 刺激 21
+figures/grating/A03/trace/trial-02-epoch-22.svg,逐段轉向時程,A03,,trial 02 · 刺激 22
+figures/grating/A03/trace/trial-02-epoch-23.svg,逐段轉向時程,A03,,trial 02 · 刺激 23
+figures/grating/A03/trace/trial-02-epoch-24.svg,逐段轉向時程,A03,,trial 02 · 刺激 24
+figures/grating/A03/trace/trial-03-epoch-01.svg,逐段轉向時程,A03,,trial 03 · 刺激 01
+figures/grating/A03/trace/trial-03-epoch-02.svg,逐段轉向時程,A03,,trial 03 · 刺激 02
+figures/grating/A03/trace/trial-03-epoch-03.svg,逐段轉向時程,A03,,trial 03 · 刺激 03
+figures/grating/A03/trace/trial-03-epoch-04.svg,逐段轉向時程,A03,,trial 03 · 刺激 04
+figures/grating/A03/trace/trial-03-epoch-05.svg,逐段轉向時程,A03,,trial 03 · 刺激 05
+figures/grating/A03/trace/trial-03-epoch-06.svg,逐段轉向時程,A03,,trial 03 · 刺激 06
+figures/grating/A03/trace/trial-03-epoch-07.svg,逐段轉向時程,A03,,trial 03 · 刺激 07
+figures/grating/A03/trace/trial-03-epoch-08.svg,逐段轉向時程,A03,,trial 03 · 刺激 08
+figures/grating/A03/trace/trial-03-epoch-09.svg,逐段轉向時程,A03,,trial 03 · 刺激 09
+figures/grating/A03/trace/trial-03-epoch-10.svg,逐段轉向時程,A03,,trial 03 · 刺激 10
+figures/grating/A03/trace/trial-03-epoch-11.svg,逐段轉向時程,A03,,trial 03 · 刺激 11
+figures/grating/A03/trace/trial-03-epoch-12.svg,逐段轉向時程,A03,,trial 03 · 刺激 12
+figures/grating/A03/trace/trial-03-epoch-13.svg,逐段轉向時程,A03,,trial 03 · 刺激 13
+figures/grating/A03/trace/trial-03-epoch-14.svg,逐段轉向時程,A03,,trial 03 · 刺激 14
+figures/grating/A03/trace/trial-03-epoch-15.svg,逐段轉向時程,A03,,trial 03 · 刺激 15
+figures/grating/A03/trace/trial-03-epoch-16.svg,逐段轉向時程,A03,,trial 03 · 刺激 16
+figures/grating/A03/trace/trial-03-epoch-17.svg,逐段轉向時程,A03,,trial 03 · 刺激 17
+figures/grating/A03/trace/trial-03-epoch-18.svg,逐段轉向時程,A03,,trial 03 · 刺激 18
+figures/grating/A03/trace/trial-03-epoch-19.svg,逐段轉向時程,A03,,trial 03 · 刺激 19
+figures/grating/A03/trace/trial-03-epoch-20.svg,逐段轉向時程,A03,,trial 03 · 刺激 20
+figures/grating/A03/trace/trial-03-epoch-21.svg,逐段轉向時程,A03,,trial 03 · 刺激 21
+figures/grating/A03/trace/trial-03-epoch-22.svg,逐段轉向時程,A03,,trial 03 · 刺激 22
+figures/grating/A03/trace/trial-03-epoch-23.svg,逐段轉向時程,A03,,trial 03 · 刺激 23
+figures/grating/A03/trace/trial-03-epoch-24.svg,逐段轉向時程,A03,,trial 03 · 刺激 24
+figures/grating/B07/trace/trial-01-epoch-01.svg,逐段轉向時程,B07,,trial 01 · 刺激 01
+figures/grating/B07/trace/trial-01-epoch-02.svg,逐段轉向時程,B07,,trial 01 · 刺激 02
+figures/grating/B07/trace/trial-01-epoch-03.svg,逐段轉向時程,B07,,trial 01 · 刺激 03
+figures/grating/B07/trace/trial-01-epoch-04.svg,逐段轉向時程,B07,,trial 01 · 刺激 04
+figures/grating/B07/trace/trial-01-epoch-05.svg,逐段轉向時程,B07,,trial 01 · 刺激 05
+figures/grating/B07/trace/trial-01-epoch-06.svg,逐段轉向時程,B07,,trial 01 · 刺激 06
+figures/grating/B07/trace/trial-01-epoch-07.svg,逐段轉向時程,B07,,trial 01 · 刺激 07
+figures/grating/B07/trace/trial-01-epoch-08.svg,逐段轉向時程,B07,,trial 01 · 刺激 08
+figures/grating/B07/trace/trial-01-epoch-09.svg,逐段轉向時程,B07,,trial 01 · 刺激 09
+figures/grating/B07/trace/trial-01-epoch-10.svg,逐段轉向時程,B07,,trial 01 · 刺激 10
+figures/grating/B07/trace/trial-01-epoch-11.svg,逐段轉向時程,B07,,trial 01 · 刺激 11
+figures/grating/B07/trace/trial-01-epoch-12.svg,逐段轉向時程,B07,,trial 01 · 刺激 12
+figures/grating/B07/trace/trial-01-epoch-13.svg,逐段轉向時程,B07,,trial 01 · 刺激 13
+figures/grating/B07/trace/trial-01-epoch-14.svg,逐段轉向時程,B07,,trial 01 · 刺激 14
+figures/grating/B07/trace/trial-01-epoch-15.svg,逐段轉向時程,B07,,trial 01 · 刺激 15
+figures/grating/B07/trace/trial-01-epoch-16.svg,逐段轉向時程,B07,,trial 01 · 刺激 16
+figures/grating/B07/trace/trial-01-epoch-17.svg,逐段轉向時程,B07,,trial 01 · 刺激 17
+figures/grating/B07/trace/trial-01-epoch-18.svg,逐段轉向時程,B07,,trial 01 · 刺激 18
+figures/grating/B07/trace/trial-01-epoch-19.svg,逐段轉向時程,B07,,trial 01 · 刺激 19
+figures/grating/B07/trace/trial-01-epoch-20.svg,逐段轉向時程,B07,,trial 01 · 刺激 20
+figures/grating/B07/trace/trial-01-epoch-21.svg,逐段轉向時程,B07,,trial 01 · 刺激 21
+figures/grating/B07/trace/trial-01-epoch-22.svg,逐段轉向時程,B07,,trial 01 · 刺激 22
+figures/grating/B07/trace/trial-01-epoch-23.svg,逐段轉向時程,B07,,trial 01 · 刺激 23
+figures/grating/B07/trace/trial-01-epoch-24.svg,逐段轉向時程,B07,,trial 01 · 刺激 24
+figures/grating/B07/trace/trial-02-epoch-01.svg,逐段轉向時程,B07,,trial 02 · 刺激 01
+figures/grating/B07/trace/trial-02-epoch-02.svg,逐段轉向時程,B07,,trial 02 · 刺激 02
+figures/grating/B07/trace/trial-02-epoch-03.svg,逐段轉向時程,B07,,trial 02 · 刺激 03
+figures/grating/B07/trace/trial-02-epoch-04.svg,逐段轉向時程,B07,,trial 02 · 刺激 04
+figures/grating/B07/trace/trial-02-epoch-05.svg,逐段轉向時程,B07,,trial 02 · 刺激 05
+figures/grating/B07/trace/trial-02-epoch-06.svg,逐段轉向時程,B07,,trial 02 · 刺激 06
+figures/grating/B07/trace/trial-02-epoch-07.svg,逐段轉向時程,B07,,trial 02 · 刺激 07
+figures/grating/B07/trace/trial-02-epoch-08.svg,逐段轉向時程,B07,,trial 02 · 刺激 08
+figures/grating/B07/trace/trial-02-epoch-09.svg,逐段轉向時程,B07,,trial 02 · 刺激 09
+figures/grating/B07/trace/trial-02-epoch-10.svg,逐段轉向時程,B07,,trial 02 · 刺激 10
+figures/grating/B07/trace/trial-02-epoch-11.svg,逐段轉向時程,B07,,trial 02 · 刺激 11
+figures/grating/B07/trace/trial-02-epoch-12.svg,逐段轉向時程,B07,,trial 02 · 刺激 12
+figures/grating/B07/trace/trial-02-epoch-13.svg,逐段轉向時程,B07,,trial 02 · 刺激 13
+figures/grating/B07/trace/trial-02-epoch-14.svg,逐段轉向時程,B07,,trial 02 · 刺激 14
+figures/grating/B07/trace/trial-02-epoch-15.svg,逐段轉向時程,B07,,trial 02 · 刺激 15
+figures/grating/B07/trace/trial-02-epoch-16.svg,逐段轉向時程,B07,,trial 02 · 刺激 16
+figures/grating/B07/trace/trial-02-epoch-17.svg,逐段轉向時程,B07,,trial 02 · 刺激 17
+figures/grating/B07/trace/trial-02-epoch-18.svg,逐段轉向時程,B07,,trial 02 · 刺激 18
+figures/grating/B07/trace/trial-02-epoch-19.svg,逐段轉向時程,B07,,trial 02 · 刺激 19
+figures/grating/B07/trace/trial-02-epoch-20.svg,逐段轉向時程,B07,,trial 02 · 刺激 20
+figures/grating/B07/trace/trial-02-epoch-21.svg,逐段轉向時程,B07,,trial 02 · 刺激 21
+figures/grating/B07/trace/trial-02-epoch-22.svg,逐段轉向時程,B07,,trial 02 · 刺激 22
+figures/grating/B07/trace/trial-02-epoch-23.svg,逐段轉向時程,B07,,trial 02 · 刺激 23
+figures/grating/B07/trace/trial-02-epoch-24.svg,逐段轉向時程,B07,,trial 02 · 刺激 24
+figures/grating/B07/trace/trial-03-epoch-01.svg,逐段轉向時程,B07,,trial 03 · 刺激 01
+figures/grating/B07/trace/trial-03-epoch-02.svg,逐段轉向時程,B07,,trial 03 · 刺激 02
+figures/grating/B07/trace/trial-03-epoch-03.svg,逐段轉向時程,B07,,trial 03 · 刺激 03
+figures/grating/B07/trace/trial-03-epoch-04.svg,逐段轉向時程,B07,,trial 03 · 刺激 04
+figures/grating/B07/trace/trial-03-epoch-05.svg,逐段轉向時程,B07,,trial 03 · 刺激 05
+figures/grating/B07/trace/trial-03-epoch-06.svg,逐段轉向時程,B07,,trial 03 · 刺激 06
+figures/grating/B07/trace/trial-03-epoch-07.svg,逐段轉向時程,B07,,trial 03 · 刺激 07
+figures/grating/B07/trace/trial-03-epoch-08.svg,逐段轉向時程,B07,,trial 03 · 刺激 08
+figures/grating/B07/trace/trial-03-epoch-09.svg,逐段轉向時程,B07,,trial 03 · 刺激 09
+figures/grating/B07/trace/trial-03-epoch-10.svg,逐段轉向時程,B07,,trial 03 · 刺激 10
+figures/grating/B07/trace/trial-03-epoch-11.svg,逐段轉向時程,B07,,trial 03 · 刺激 11
+figures/grating/B07/trace/trial-03-epoch-12.svg,逐段轉向時程,B07,,trial 03 · 刺激 12
+figures/grating/B07/trace/trial-03-epoch-13.svg,逐段轉向時程,B07,,trial 03 · 刺激 13
+figures/grating/B07/trace/trial-03-epoch-14.svg,逐段轉向時程,B07,,trial 03 · 刺激 14
+figures/grating/B07/trace/trial-03-epoch-15.svg,逐段轉向時程,B07,,trial 03 · 刺激 15
+figures/grating/B07/trace/trial-03-epoch-16.svg,逐段轉向時程,B07,,trial 03 · 刺激 16
+figures/grating/B07/trace/trial-03-epoch-17.svg,逐段轉向時程,B07,,trial 03 · 刺激 17
+figures/grating/B07/trace/trial-03-epoch-18.svg,逐段轉向時程,B07,,trial 03 · 刺激 18
+figures/grating/B07/trace/trial-03-epoch-19.svg,逐段轉向時程,B07,,trial 03 · 刺激 19
+figures/grating/B07/trace/trial-03-epoch-20.svg,逐段轉向時程,B07,,trial 03 · 刺激 20
+figures/grating/B07/trace/trial-03-epoch-21.svg,逐段轉向時程,B07,,trial 03 · 刺激 21
+figures/grating/B07/trace/trial-03-epoch-22.svg,逐段轉向時程,B07,,trial 03 · 刺激 22
+figures/grating/B07/trace/trial-03-epoch-23.svg,逐段轉向時程,B07,,trial 03 · 刺激 23
+figures/grating/B07/trace/trial-03-epoch-24.svg,逐段轉向時程,B07,,trial 03 · 刺激 24
