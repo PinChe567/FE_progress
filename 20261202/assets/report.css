@@ -45,3 +45,9 @@ body{background:#e9efec}main{width:min(1180px,100%);padding-bottom:3rem}header{b
 @media print{.grid-tooltip{display:none!important}}
 
 .design-grid .mc35{grid-column:1/-1}.clip-downloads{display:flex;flex-wrap:wrap;gap:8px}.clip-downloads button{padding:.32rem .65rem}.design-grid .file{display:inline-block;margin-right:12px}.resource-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+
+.light-trial-figure {margin: 12px 0 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 0}
+.light-trial-figure figcaption {margin: 0 0 5px; font-weight: 600}
+#light-trial-plot {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px}
+#light-trial-plot svg {display: block; width: 100%; height: auto}
+@media (max-width: 700px) {#light-trial-plot {grid-template-columns: 1fr; gap: 0}}
