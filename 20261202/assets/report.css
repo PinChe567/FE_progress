@@ -46,8 +46,6 @@ body{background:#e9efec}main{width:min(1180px,100%);padding-bottom:3rem}header{b
 
 .duration-panel {display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:16px; margin:12px 0 18px; align-items:center}
 .duration-panel figure {margin:0}
-.matched-activity-figure {margin:12px 0; max-width:960px}
-.matched-activity-figure img {min-width:720px}
 .duration-stats {min-width:0; padding:4px 8px}
 .duration-stats h4 {margin:0 0 8px}
 .duration-stats p {margin:8px 0}

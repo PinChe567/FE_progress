@@ -43,25 +43,32 @@ def spread_dots(observations):
         yield offset, y, row
 
 
-def group_marks(g, test, rows, group, name, color, center, scale, unit):
+def group_marks(g, test, rows, group, name, color, center, scale, unit, *, overlay_mean=False):
     value_field = f"mean_walk_{unit}"
     suffix = "%" if unit == "pct" else " 秒"
     observations = [(scale(float(row[value_field])), row) for row in rows]
+    point_center = center if overlay_mean else center - 16
     for offset, y, row in spread_dots(observations):
-        dot = element(g, "circle", cx=center - 16 + offset, cy=round(y, 4), r=3.8,
-                      fill=color, fill_opacity=".77", stroke="#fff", stroke_width=".8")
+        dot = element(g, "circle", cx=point_center + offset, cy=round(y, 4), r=3.8,
+                      fill=color, fill_opacity=".44" if overlay_mean else ".77", stroke="#fff", stroke_width=".8")
         value = float(row[value_field])
         n_trials = row.get("n_proportion_trials", row["n_trials"]) if unit == "pct" else row["n_trials"]
         element(dot, "title").text = f"{name} · {row['sample']} · {n_trials} 個 trial · 平均 {value:.2f}{suffix}"
     mean = float(test[f"{group}_mean_{unit}"])
     raw_sem = test[f"{group}_sem_{unit}"]
     sem = float(raw_sem) if raw_sem else None
-    x, y = center + 32, scale(mean)
+    x, y = (center if overlay_mean else center + 32), scale(mean)
     if sem is not None:
         top, bot = scale(mean + sem), scale(mean - sem)
         element(g, "path", d=f"M{x} {top} V{bot} M{x-4} {top} h8 M{x-4} {bot} h8",
                 stroke=color, stroke_width=1.6, fill="none")
-    element(g, "line", x1=x-11, x2=x+11, y1=y, y2=y, stroke=color, stroke_width=3.4)
+    if overlay_mean:
+        # Keep hover details on the underlying flies accessible through the mean bar.
+        bar = element(g, "g", data_mean=group, pointer_events="none", stroke_linecap="round")
+        element(bar, "line", x1=x-32, x2=x+32, y1=y, y2=y, stroke="white", stroke_width=6)
+        element(bar, "line", x1=x-32, x2=x+32, y1=y, y2=y, stroke=color, stroke_width=4.4)
+    else:
+        element(g, "line", x1=x-11, x2=x+11, y1=y, y2=y, stroke=color, stroke_width=3.4)
     return mean, sem
 
 
@@ -100,7 +107,7 @@ def draw_chart(test, inputs, metric="time"):
         label(g, 274, 82, f"原始 {raw_marker} · p={format_p(raw)}", size=12)
         element(g, "path", d="M173 95 V89 H380 V95", fill="none", stroke="#667970")
     else:
-        label(g, 260, 75, "僅新 holder 有光柵資料，無法進行兩組檢定。", size=13)
+        label(g, 260, 75, "舊光柵的光流量尺待核對，本圖缺少可用相同門檻判定行走的舊組個體。", size=12)
 
     if proportion:
         step, nticks = 25, 4
@@ -125,9 +132,9 @@ def draw_chart(test, inputs, metric="time"):
         rows = data[group]
         label(g, center, 260, f"{name}（n = {len(rows)}）", fill=color, font_weight="bold")
         if not rows:
-            label(g, center, 178, "無此條件資料", size=13, fill="#687773")
+            label(g, center, 178, "無同尺度個體", size=13, fill="#687773")
             continue
-        mean, sem = group_marks(g, test, rows, group, name, color, center, scale, unit)
+        mean, sem = group_marks(g, test, rows, group, name, color, center, scale, unit, overlay_mean=True)
         if proportion:
             number = f"{mean:.2f}% ± {sem:.2f} 個百分點" if isinstance(sem, float) else f"{mean:.2f}%"
         else:
@@ -143,9 +150,9 @@ def draw_chart(test, inputs, metric="time"):
                 valid = sum(float(r["mean_valid_s"]) for r in data[group]) / len(data[group])
                 valid_labels.append(f"{name} {valid:.1f} 秒")
         label(g, 260, 301, "每 trial 有效追蹤時間的組平均：" + "、".join(valid_labels) + "。", size=12)
-    foot = {"all": "僅新組含 255 秒光柵，其餘皆為 60 秒單條。合併差異也受刺激類型與時長影響。",
-            "grid": "每個光柵 trial 取完整 255 秒刺激期，包含靜止與移動段。"}
-    label(g, 260, 320, foot.get(condition, "每個 trial 取單條刺激呈現期（標稱 60 秒），包含行走時間為零的 trial。"), size=12)
+    foot = {"all": "兩組合計的刺激與時長不同。本圖納入可換算為相同速度單位的紀錄。",
+            "grid": "新組取 255 秒光柵刺激期，含靜止與移動。舊組 22 場另做方向反應分析。"}
+    label(g, 260, 320, foot.get(condition, "每個 trial 取單條刺激呈現期，包含追蹤有效但行走時間為零的 trial。"), size=12)
     path = ROOT / "figures" / "holder" / f"{condition}-walking-{metric}.svg"
     ET.ElementTree(svg).write(path, encoding="utf-8", xml_declaration=True)
 

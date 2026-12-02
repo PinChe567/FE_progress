@@ -38,14 +38,20 @@
     }
     table('hold-summary',head,rows);
     let note=condName[cond]+'，新 holder '+sets[0].new.n+' 隻、舊 holder '+sets[0].old.n+' 隻。';
-    if(cond==='grid'){note+=' 這批可比較的光柵只涵蓋新 holder。';}
+    if(cond==='grid'){note='光柵：現行追蹤有新組 '+sets[0].new.n+' 隻。舊組有 22 場早期追蹤，反應相關列於歷史光柵表。';}
     read('holder-size').textContent=note;
     read('turn-caption').textContent=turn==='turn'?'取轉向段內的 |角速度|，單位 °/s。':'取刺激呈現期間全部有效時間的 |角速度|，含停轉，單位 °/s。';
-    const pick=f=>cond==='all'?f.all:cond==='bars'?(f.byCond.grid?(f.byCond.bright||f.byCond.dark):f.all):f.byCond[cond];
+    const pick=f=>{
+      if(cond==='all')return f.all;
+      if(cond!=='bars')return f.byCond[cond];
+      if(f.byCond.bars)return f.byCond.bars;
+      if(Object.keys(f.byCond).every(k=>k==='bright'||k==='dark'))return f.all;
+      return f.byCond.bright||f.byCond.dark;
+    };
     const v=db.flies.filter(f=>pick(f)).sort((a,b)=>a.holder.localeCompare(b.holder)||specimenId(a.date,a.sid).localeCompare(specimenId(b.date,b.sid),undefined,{numeric:true}));
     const walkingByFly=new Map();
     for(const session of db.sessions){
-      if(cond!=='all' && session.cond!==cond && !(cond==='bars' && session.cond!=='grid'))continue;
+      if(cond!=='all' && session.cond!==cond && !(cond==='bars' && ['bright','dark'].includes(session.cond)))continue;
       const total=walkingByFly.get(session.id) || {seconds:0,trials:0};
       total.seconds+=session.walkS;
       total.trials+=session.n;

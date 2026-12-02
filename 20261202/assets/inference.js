@@ -32,6 +32,27 @@
         signed(r['delta_new_minus_old_' + suffix], digits) + ' [' + signed(r['ci95_low_' + suffix], digits) + ', ' + signed(r['ci95_high_' + suffix], digits) + ']',
         probability(r.raw_p), probability(r.holm_p), r.marker]));
   }
+  function showInventory() {
+    const labels = {bright:'60 秒單亮條（含攝影）', dark:'60 秒單暗條', grid:'新版光柵',
+      dark_pilot:'120 秒暗條試做', bright_double:'雙亮條', bright_inverted:'倒立雙亮條',
+      bright_jump:'單亮條，刺激中跳轉', bright_wind:'單亮條，風吹喚醒',
+      bright_aroused:'單亮條，性喚醒', bright_jump_aroused:'亮條跳轉，性喚醒'};
+    const counts = result.walkingProportionInputs.filter(r => r.condition === 'all' && r.holder === 'old');
+    const trialCount = counts.reduce((total,r) => total + r.n_trials, 0);
+    byId('old-holder-count').textContent = '同尺度的舊 holder 運動資料計 ' + counts.length + ' 隻、' + trialCount + ' 個 trial。';
+    const comparisons = new Map();
+    for (const row of result.cohorts) {
+      if (!comparisons.has(row.condition)) comparisons.set(row.condition, {});
+      comparisons.get(row.condition)[row.holder] = row;
+    }
+    const format = row => row ? [row.flies + '／' + row.trials, fixed(row.mean_pct) + '%'] : ['—','—'];
+    table('holder-cohort-rows', ['程序', '新組隻數／trial', '新組行走比例', '舊組隻數／trial', '舊組行走比例'],
+      [...comparisons].map(([key, rows]) => [labels[key] || key, ...format(rows.new), ...format(rows.old)]));
+    const protocols = {opto:'定速／斜坡／正弦', random_acc:'隨機加速度', random_speed:'隨機速度'};
+    table('historical-grid-table', ['場次', '程序', 'trial 數', '正相關 trial 數', '平均 Pearson r', '平均 Spearman ρ', '平均 R²'],
+      result.historicalGrating.map(r => [r.session_id, protocols[r.protocol] || r.protocol, r.n_trials, r.n_positive_r,
+        fixed(r.mean_pearson_r,3), fixed(r.mean_spearman_rho,3), fixed(r.mean_r2,3)]));
+  }
   function showHolderTest() {
     const condition = byId('hold-cond').value;
     const turningWindow = byId('turn-denominator').value;
@@ -41,7 +62,7 @@
     const comparable = walk[0].holm_p !== null;
     byId('speed-test-tables').hidden = !comparable;
     if (!comparable) {
-      byId('test-summary').textContent = '光柵只有新 holder 的 ' + walk[0].n_new + ' 隻。行走與轉向速度都缺少舊組對照。';
+      byId('test-summary').textContent = '可按現行速度尺度分析的新 holder 光柵有 ' + walk[0].n_new + ' 隻。舊光柵使用早期追蹤，兩組速度缺少共同校準。';
       return;
     }
     const significant = rows => rows.filter(r => r.holm_p < .05).length + '/' + rows.length;
@@ -51,13 +72,6 @@
     speedTable('walk-stat-table', walk, 'mm/s', 'mm_s', 2);
     speedTable('turn-stat-table', turn, '°/s', 'deg_s', 1);
   }
-  const matchedConditions = {bright_fixed:'固定起始亮條', dark_fixed:'固定起始暗條', dark_random:'隨機起始暗條'};
-  table('matched-activity-summary',
-    ['正式單條', '隻數（新／舊）', '行走比例（新／舊）', '行走秒數／trial（新／舊）', '比例差 [95% CI]（百分點）', '原始 p', 'Holm 校正 p'],
-    result.matchedWalking.map(r => [matchedConditions[r.condition], r.n_new + '／' + r.n_old,
-      fixed(r.new_mean_pct) + '%／' + fixed(r.old_mean_pct) + '%', fixed(r.new_mean_s) + '／' + fixed(r.old_mean_s),
-      signed(r.delta_new_minus_old_pp) + ' [' + signed(r.ci95_low_pp) + ', ' + signed(r.ci95_high_pp) + ']',
-      probability(r.raw_p), probability(r.holm_p)]));
   function showWalkingTime() {
     const selector = byId('hold-cond');
     const condition = selector.value;
@@ -87,16 +101,16 @@
     const unit = showPct ? ' 個百分點' : ' 秒／trial';
     const suffix = showPct ? 'pp' : 's';
     byId('duration-test-result').textContent = r.raw_p === null
-      ? '只有新 holder 有光柵資料，無法計算新舊組間差異。'
+      ? '舊光柵的速度尺度未與新版校準，無法套用相同的有效行走門檻來做組間檢定。'
       : '新組減舊組 ' + signed(r['delta_new_minus_old_' + suffix]) + unit + '（95% CI ' +
         signed(r['ci95_low_' + suffix]) + ' 至 ' + signed(r['ci95_high_' + suffix]) + '）。原始 p = ' +
         probability(r.raw_p) + '，Holm 校正 p = ' + probability(r.holm_p) + '（' + r.marker + '）。';
     const context = {
-      all: '舊組全為單條，新組另外包含 3 隻做 255 秒光柵的果蠅。比例可換算不同的觀察長度，兩組接受的刺激組成仍不同。',
+      all: '這裡彙整能使用同一套運動指標的紀錄。各組的刺激種類、姿態與試次長度不同，跨程序的總平均只供描述。',
       bars: '兩組刺激期皆為 60 秒。這裡合計亮條、暗條及亮條攝影。B01 有兩場共 20 個 trial，組平均只計一隻。',
-      bright: '這裡包括新組兩場亮條攝影，以及舊組熄燈後只記錄 2 秒的場次。頁首另列正式固定亮條、熄燈後 20 秒的比較。',
-      dark: '這裡合計固定與隨機起始兩種暗條。頁首可分別查看兩種起始規則下的組間差。',
-      grid: '每隻有 3 個光柵 trial。每個 trial 的 255 秒包括靜態適應、靜止與光柵移動期。'
+      bright: '這裡包括新組兩場亮條攝影，以及舊組熄燈後只記錄 2 秒的場次。',
+      dark: '這裡合計固定與隨機起始兩種暗條。',
+      grid: '新版每隻有 3 個 255 秒光柵 trial。舊版 22 場、63 個 trial 的反應可在歷史光柵表查看。'
     };
     byId('duration-context').textContent = context[condition];
     byId('duration-show-bars').hidden = condition !== 'all' && condition !== 'grid';
@@ -139,6 +153,7 @@
   table('paired-evidence', ['樣本', '可配對 trial', '全時段 ON > OFF', '有效行走 ON > OFF', '全時段 R₁ 差（ON − OFF）', '有效行走 R₁ 差（ON − OFF）'],
     light.map(r => [r.sample, r.n_pairs, r.all_positive + '／' + r.n_pairs, r.n_positive + '／' + r.n_pairs, signed(r.all_effect, 3), signed(r.effect, 3)]));
   ['hold-cond', 'turn-denominator'].forEach(id => byId(id).addEventListener('change', showHolderTest));
+  showInventory();
   showHolderTest();
   showWalkingTime();
 })();

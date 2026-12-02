@@ -1,12 +1,14 @@
 """Recompute the report's fly-level tests from its published tables (Python 3 + NumPy)."""
 import csv
 from collections import defaultdict
-from itertools import combinations, islice, product
+from itertools import product
 import json
 import math
 from pathlib import Path
 
 import numpy as np
+
+from holder_permutation import exact_group_test
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -35,31 +37,16 @@ def holm(p_values):
     return result.tolist()
 
 
-def exact_group_test(new, old):
-    """Two-sided permutation p = fraction with |mean difference| >= observed."""
-    data = np.concatenate((new, old))
-    n, m = len(new), len(old)
-    observed = new.mean(axis=0) - old.mean(axis=0)
-    small = min(n, m)
-    grand = data.sum(axis=0)
-    threshold = np.abs(observed) - np.maximum(1.0, np.abs(observed)) * 1e-12
-    counts = np.zeros(data.shape[1], dtype=np.int64)
-    sequence = combinations(range(n+m), small)
-    assignments = 0
-    while batch := list(islice(sequence, 16384)):
-        group_sum = data[np.asarray(batch)].sum(axis=1)
-        difference = group_sum/small - (grand-group_sum)/(n+m-small)
-        counts += (np.abs(difference) >= threshold).sum(axis=0)
-        assignments += len(batch)
-    assert assignments == math.comb(n+m, small)
-    return counts / assignments, assignments
-
-
 def subset(fly, stimulus):
-    if stimulus == "all" or (stimulus == "bars" and "grid" not in fly["byCond"]):
+    if stimulus == "all":
         return fly["all"]
     if stimulus == "bars":
-        return fly["byCond"].get("bright") or fly["byCond"].get("dark")
+        conditions = fly["byCond"]
+        if "bars" in conditions:
+            return conditions["bars"]
+        if set(conditions).issubset({"bright", "dark"}):
+            return fly["all"]
+        return conditions.get("bright") or conditions.get("dark")
     return fly["byCond"].get(stimulus)
 
 
@@ -164,6 +151,25 @@ def holder_walking_time_tests(payload):
 
 def matches_stimulus(condition, stimulus):
     return condition == "all" or condition == stimulus or (condition == "bars" and stimulus in ("bright", "dark"))
+
+
+def cohort_inventory():
+    """Count unique flies within each protocol and give each fly equal weight."""
+    grouped = defaultdict(lambda: defaultdict(list))
+    for row in read_table("holder_walking_time_trials.csv"):
+        valid = float(row["valid_s"])
+        grouped[row["condition"], row["holder"]][row["sample"]].append(
+            100 * float(row["walk_s"]) / valid if valid > 0 else None)
+    inventory = []
+    for (condition, holder), flies in sorted(grouped.items()):
+        fly_means = []
+        for trials in flies.values():
+            valid = [x for x in trials if x is not None]
+            if valid:
+                fly_means.append(float(np.mean(valid)))
+        inventory.append(dict(condition=condition, holder=holder, flies=len(flies),
+                              trials=sum(map(len, flies.values())), mean_pct=float(np.mean(fly_means)) if fly_means else None))
+    return inventory
 
 
 def walking_outcome_row(condition, grouped, unit, difference_unit, rng):
@@ -328,10 +334,13 @@ def p_marker(value):
 
 
 def render_holder_figures(records):
-    """Annotate the existing SVG without changing its plotted coordinates."""
+    """Draw the current per-fly data, then add the corresponding test results."""
     import re
     from xml.etree import ElementTree
     from xml.sax.saxutils import escape
+    from holder_speed_figures import render_speeds
+
+    render_speeds()
 
     def p_text(value):
         return f"{value:.4f}" if value < .1 else f"{value:.3f}"
@@ -352,7 +361,7 @@ def render_holder_figures(records):
                '<rect x="0" y="-35" width="360" height="35" fill="white"/>']
         rows=[r for r in records if r["condition"]==condition and r["window"]==mode]
         if rows[0]["holm_p"] is None:
-            parts.append('<text x="180" y="-11" font-size="10" fill="#41514b">僅新 holder 有光柵資料，無法比較兩組。</text>')
+            parts.append('<text x="180" y="-11" font-size="9" fill="#41514b">舊光柵使用早期追蹤，缺少同尺度個體供速度檢定。</text>')
         else:
             for label,r in zip(("平均","最快 50%","最快 20%"),rows):
                 x=labels[label]
@@ -372,6 +381,8 @@ if __name__=="__main__":
     results={"holder":holder_tests(payload),"behavior":behavior_tests(),"walkingTime":holder_walking_time_tests(payload)}
     results["walkingProportion"], results["walkingProportionInputs"] = holder_walking_proportion_tests(payload)
     results["matchedWalking"] = matched_activity_tests()
+    results["cohorts"] = cohort_inventory()
+    results["historicalGrating"] = read_table("historical_grating_sessions.csv")
     render_holder_figures(results["holder"])
     render_all()
     (ROOT/"assets/quantitative-results.js").write_text("const FEInference="+json.dumps(results,ensure_ascii=False,allow_nan=False,separators=(",",":"))+";\n",encoding="utf8")
