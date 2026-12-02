@@ -3,16 +3,39 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light" name="color-scheme"/>
 <title>果蠅浮球行為與治具設計</title><link href="assets/report.css" rel="stylesheet"/></head><body><main>
 <header><p class="mast">實驗進度報告</p><h1>果蠅浮球行為與治具設計</h1>
-<p class="intro">新 holder 共 10 隻、89 個 trial。單條實驗 60 個，光柵實驗 9 個，攝影 20 個。速度比較另納入 15 隻舊 holder 果蠅。</p>
-<nav aria-label="報告章節"><a href="#holders">新舊 holder 速度</a><a href="#movies">行走狀態影片</a><a href="#evidence">預期與實測</a><a href="#screen">樣本判讀</a><a href="#states">單條比較</a><a href="#light-trials">亮條逐 trial</a><a href="#direction">單隻圖版</a><a href="#grating">光柵反應</a><a href="#rig">治具圖</a><a href="#sessions">逐場數據</a><a href="figures/index.html">全部分析圖</a></nav></header>
-<section id="holders"><h2>新舊 holder 的行走與轉向速度</h2>
-<p>左至右為平均、最快 50%、最快 20% 時間的平均速率。細線連接同隻果蠅，橫線為組平均，誤差線為個體間 ±1 SEM。</p>
-<div class="holder-settings"><label>刺激條件<select id="hold-cond"><option value="all">全部刺激</option><option value="bars">單條合計（亮＋暗）</option><option value="bright">僅單亮條</option><option value="dark">僅單暗條</option><option value="grid">僅光柵</option></select></label>
+<p class="intro">新 holder 共 10 隻、89 個 trial。單條實驗 60 個，光柵實驗 9 個，攝影 20 個。新舊 holder 比較另納入舊組 15 隻、150 個 trial。</p>
+<nav aria-label="報告章節"><a href="#holders">新舊 holder 比較</a><a href="#movies">行走狀態影片</a><a href="#evidence">預期與實測</a><a href="#screen">樣本判讀</a><a href="#states">單條比較</a><a href="#light-trials">亮條逐 trial</a><a href="#direction">單隻圖版</a><a href="#grating">光柵反應</a><a href="#rig">治具圖</a><a href="#sessions">逐場數據</a><a href="figures/index.html">全部分析圖</a></nav></header>
+<section id="holders"><h2>新舊 holder 的行走比例、時間與速度</h2>
+<div id="holder-walking-time">
+<h3>相同刺激時程下，果蠅有多少時間在走？</h3>
+<p>兩組皆取刺激 60 秒、熄燈後 20 秒的正式單條 trial，分別比較固定起始亮條、固定起始暗條及隨機起始暗條。每個 trial 先用刺激期間的有效行走秒數除以同期有效追蹤秒數，再平均同一隻的 trial。有效行走指前進速度 &gt;0.5 mm/s 且連續 ≥0.2 秒。圖上每點是一隻果蠅。</p>
+<figure class="holder-figure matched-activity-figure"><div class="figure-top"><h4>三種刺激條件的有效行走比例</h4><a class="file" href="figures/holder/matched-walking-proportion.svg" download>下載 SVG</a></div><div class="scroll"><img src="figures/holder/matched-walking-proportion.svg" alt="固定亮條、固定暗條、隨機起始暗條的新舊 holder 行走比例。各組平均差與檢定值見下表。"/></div></figure>
+<div class="scroll" id="matched-activity-summary"></div>
+<p class="note">固定亮條和隨機起始暗條的新組平均行走比例較高，固定暗條的新舊組接近。每個條件的新組只有兩隻，三項 Holm 校正後均未達顯著。</p>
+<p class="foot" id="matched-protocol-note">比例差為新組減舊組。95% CI 由組內按隻重抽估計，小樣本下僅供描述。顯著性依三項雙尾精確置換檢定的 Holm 校正 p 值判定。新組記錄室溫為 28.5°C、舊組為 25°C，批次與禁食時長也有差異。</p>
+<div class="resource-links"><a class="file" href="data/holder_matched_activity_tests.csv" download>同條件檢定 CSV</a><a class="file" href="data/holder_matched_activity_inputs.csv" download>納入的果蠅與逐隻數值 CSV</a></div>
+</div>
+<h3>依刺激篩選速度、行走比例與秒數</h3>
+<p>預設顯示 60 秒的單條合計，包含亮條攝影與不同起始規則。兩張速度圖由左至右為平均、最快 50%、最快 20% 時間的平均速率。細線連接同隻果蠅，誤差線為個體間 ±1 SEM。</p>
+<div class="holder-settings"><label>刺激條件<select id="hold-cond"><option value="bars" selected>單條合計（亮＋暗）</option><option value="bright">僅單亮條</option><option value="dark">僅單暗條</option><option value="grid">僅光柵</option><option value="all">全部刺激（含光柵）</option></select></label>
 <label>轉速取樣<select id="turn-denominator"><option value="turn">轉向段</option><option value="turnAll">全部有效時間（含停轉）</option></select></label>
 </div>
 <div class="holder-legend"><b class="new">新 holder</b><b class="old">舊 holder</b><span aria-live="polite" id="holder-size"></span></div>
 <div class="chart-pair"><figure class="holder-figure"><div class="figure-top"><h3>行走速度</h3><a class="file" download="" id="download-walk">下載 SVG</a></div><img alt="個體行走速度" id="figure-walk"/><figcaption>取連續行走段內的前進速度，單位 mm/s。</figcaption></figure>
 <figure class="holder-figure"><div class="figure-top"><h3>轉向速度</h3><a class="file" download="" id="download-turn">下載 SVG</a></div><img alt="個體轉向速度" id="figure-turn"/><figcaption id="turn-caption"></figcaption></figure></div>
+<div class="duration-panel" id="holder-activity-overview">
+<figure class="holder-figure"><div class="figure-top"><h3 id="walking-activity-title">有效行走比例</h3><a class="file" id="download-walking-time" download>下載 SVG</a></div>
+<img id="figure-walking-time" alt="新舊 holder 每隻果蠅的平均有效行走比例與組間檢定"/>
+<figcaption>每點代表一隻果蠅。每個 trial 的行走比例＝刺激期內有效行走秒數 ÷ 同期有效追蹤秒數 × 100%。行走需前進速度 &gt;0.5 mm/s 且持續 ≥0.2 秒。有追蹤、全程沒走的 trial 以 0 計入。</figcaption></figure>
+<div class="duration-stats"><h4 id="duration-scope-label" tabindex="-1">單條合計</h4>
+<div class="holder-settings"><label>圖與檢定<select id="walking-activity-unit"><option value="percent" selected>有效行走比例（%）</option><option value="seconds">有效行走時間（秒／trial）</option></select></label><a href="#hold-cond">切換刺激條件</a></div>
+<div class="scroll" id="duration-summary"></div>
+<p id="duration-test-result" aria-live="polite"></p>
+<p class="note" id="duration-context"></p>
+<button type="button" class="row-link" id="duration-show-bars">查看同為 60 秒的單條比較</button>
+<p class="foot">每隻先平均自己的 trial，再讓每隻果蠅等權。比例與秒數各做一組雙尾置換檢定，各自對四個可比較條件做 Holm 校正。</p>
+<div class="resource-links"><a class="file" href="data/holder_walking_proportion_tests.csv" download>比例檢定 CSV</a><a class="file" href="data/holder_walking_proportion_inputs.csv" download>逐隻比例 CSV</a><a class="file" href="data/holder_walking_time_trials.csv" download>逐 trial 行走與追蹤秒數 CSV</a><a class="file" href="data/holder_walking_time_tests.csv" download>時間檢定 CSV</a><a class="file" href="data/holder_walking_time_inputs.csv" download>逐隻時間 CSV</a></div>
+</div></div>
 <p class="note">新 holder 共 10 隻（含光柵 3 隻），舊 holder 共 15 隻（皆為單條）。可依刺激篩選。</p><p class="foot">A、B 代表新 holder 的兩批樣本，末兩碼沿用原樣本號。B02、B03、B04 由學弟操作。舊 holder 沿用 S、D、J 編號。</p>
 <p class="foot" id="turn-star-key">行走圖和轉向圖每欄都比較新舊 holder。上排的 Holm 校正 p 值用來判定顯著，下排是原始 p 值。星號表示該排的 p 值低於 0.05（*）、0.01（**）或 0.001（***）。ns 表示未達顯著。</p>
 <details id="turn-tests"><summary>行走與轉向速度的組間差、95% CI 與 p 值</summary>
@@ -25,7 +48,7 @@
 <p class="foot">每隻果蠅計入一次，以新舊組的平均差做雙尾精確置換檢定。四個可比較的刺激篩選各有三欄速度指標。行走取行走段，轉向分為轉向段和全部有效時間。95% CI 為兩組各自按隻重抽 20,000 次的逐項百分位區間。單條篩選含 A01、B01 的攝影場次，B01 在單條合計只計一次。組別與批次、刺激及飢餓條件一同改變。</p>
 <div class="resource-links"><a class="file" href="data/holder_walking_tests.csv" download>行走比較 CSV</a><a class="file" href="data/holder_walking_inputs.csv" download>行走逐隻數值 CSV</a><a class="file" href="data/holder_turning_tests.csv" download>轉向比較 CSV</a><a class="file" href="data/holder_turning_inputs.csv" download>轉向逐隻數值 CSV</a></div></details>
 <details id="means-details"><summary>組平均、誤差與個體數</summary><div class="scroll" id="hold-summary"></div></details>
-<details><summary>每隻果蠅的三項速度</summary><div class="scroll" id="hold-indiv"></div></details></section><section id="movies"><h2>果蠅行走狀態影片</h2><p class="lead">B01，攝影 test 00。兩鏡頭每秒同步顯示 20 組原始畫格。</p>
+<details><summary>每隻果蠅的速度、有效行走比例與時間</summary><div class="scroll" id="hold-indiv"></div></details></section><section id="movies"><h2>果蠅行走狀態影片</h2><p class="lead">B01，攝影 test 00。兩鏡頭每秒同步顯示 20 組原始畫格。</p>
 <div aria-label="選擇行為片段" class="scenes" role="group"><button aria-pressed="true" data-scene="walk" type="button"><b>活躍行走</b><span>trial06 · 46–61 s</span></button><button aria-pressed="false" data-scene="turn" type="button"><b>活躍轉向</b><span>trial09 · 35.45–45.45 s</span></button><button aria-pressed="false" data-scene="pause" type="button"><b>疑似轉向卡住</b><span>trial09 · 12.5–27.5 s</span></button></div>
 <div class="camera-row"><figure><figcaption>果蠅與浮球 · 640 × 480</figcaption><img alt="果蠅與浮球原始全幅" height="480" id="orig-led" width="640"/></figure><figure><figcaption>球面追蹤 · 400 × 400</figcaption><img alt="球面追蹤原始全幅" height="400" id="orig-ball" width="400"/></figure></div>
 <div class="scrub"><div class="transport"><button aria-pressed="false" id="film-play" type="button">播放</button><button id="film-prev" type="button">上一格</button><button id="film-next" type="button">下一格</button><label>播放速度 <select id="film-rate"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></label></div>
@@ -114,7 +137,7 @@
 <div class="design-grid">
 <article><h3>COLD-02E 冷台｜旋轉插芯</h3><p>果蠅放在插芯頂端長 3 mm、寬 1 mm 的槽內。三個小孔沿槽中央排列。</p>
 <figure><button aria-label="放大果蠅槽與三孔剖面" class="draw-enlarge" data-drawing="" type="button"><img alt="果蠅槽俯視與剖面，標示三個小孔的位置" src="designs/cold/Pocket_Detail.png"/></button><figcaption>插芯尖端的槽口與三孔</figcaption></figure>
-<a class="file" href="designs/cold/Assembly.pdf">冷台組裝圖 PDF</a></article>
+<a class="file" href="designs/cold/Assembly.pdf">冷台組裝圖 PDF</a> <a class="file" href="designs/cold/Stage_Alignment.pdf">底座雙箭頭定位與 1:1 紙樣</a></article>
 <article><h3>MC-35A｜顯微鏡下黏針</h3><p>三軸固定板平放在墊座上。長軌由顯微鏡右前方伸入，筆座讓蟲針筆身朝下 40°。</p>
 <figure><button aria-label="放大 MC-35A 工位總裝圖" class="draw-enlarge" data-drawing="" type="button"><img alt="顯微鏡右前方的三軸平台、長軌及 40° 筆座" src="designs/mc35a/Glue_Station_40_3D.png"/></button><figcaption>水平長軌與 40° 筆座</figcaption></figure>
 <a class="file" href="designs/mc35a/Glue_Station_40.pdf">黏蟲針架工程圖（7 頁）</a> <a class="file" href="designs/mc35a/Glue_Station_40.pdf#page=7">第 7 頁 · 筆尾固定與轉移</a> <a class="file" href="designs/mc35a/index.html">MC-35A 全部設計檔</a></article>
@@ -135,4 +158,4 @@
 <li>原 notebook 的雷達圖用原始方位與 dt；軌跡疊加原始與 LOWESS。速度機率熱圖依舊版 Bin10 與兩階段 LOWESS 計算。這些圖依各自的方法呈現，活動分級統一使用海報流程。</li>
 </ul></details>
 <details><summary>圖版與檔案索引</summary><p>群體圖沿用 final_single_onoff、final_heading、final_fixation。隨機起始沿用 extras_v4。個體圖沿用亮／暗條 notebook 的 panel 01、速度機率熱圖與海報移除圖。光柵方向矩陣沿用 light grid notebook。文字參考 ASD-STE100 Issue 9 的短句與單一主題原則。</p><a class="file" href="https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=95">ASD-STE100 §6</a><a class="file" download="source_checksums.txt" href="data/source_checksums.txt">下載來源檔名與 SHA-256</a></details><div class="resource-links"><a href="figures/index.html">分析圖庫</a><a href="HANDOFF.md">實驗分析交接</a><a href="data/index.html">下載分析表</a></div></section></main><dialog aria-label="查看原尺寸圖" id="drawing-dialog"><div class="dialogbar"><b id="drawing-title"></b><button id="drawing-close" type="button">關閉</button></div><div class="draw-scroll"><img alt="" id="drawing-full"/></div></dialog>
-<script defer="" src="assets/analysis-data.js"></script><script defer="" src="assets/specimens.js"></script><script defer="" src="assets/grating.js"></script><script defer="" src="assets/holders.js"></script><script defer="" src="assets/landmark.js"></script><script defer="" src="assets/cameras.js"></script><script defer="" src="assets/reference.js"></script><script defer src="assets/light-trials.js"></script><script defer src="assets/quantitative-results.js"></script><script defer src="assets/inference.js"></script></body></html>
+<script defer="" src="assets/analysis-data.js"></script><script defer="" src="assets/specimens.js"></script><script defer="" src="assets/grating.js"></script><script defer src="assets/quantitative-results.js"></script><script defer="" src="assets/holders.js"></script><script defer="" src="assets/landmark.js"></script><script defer="" src="assets/cameras.js"></script><script defer="" src="assets/reference.js"></script><script defer src="assets/light-trials.js"></script><script defer src="assets/inference.js"></script></body></html>

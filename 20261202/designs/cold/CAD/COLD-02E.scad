@@ -89,13 +89,45 @@ module dry_guides(){
     difference(){box(39.2,46.8,-17.7,17.7,37.5,bridge_top);
         translate([43,0,37.4])cylinder(r=1.725,h=4.4);}
 }
+// Stage registration: the first arrow is on the longitudinal fly axis (Y=0).
+// The second supplies a separate reference for the side and yaw of the base.
+// Mark both tip centres independently. Do not connect their two tips.
+stage_pointer_radius = 48;       // radius from (cx,0) to each flat tip
+stage_pointer_root = 41.15;      // root stays inside the original outer wall
+stage_pointer_shoulder = 42.90;
+stage_pointer_width = 8.00;
+stage_pointer_tip_width = 0.80;
+stage_pointer_h = 2.20;
+stage_groove_w = 0.70;
+stage_groove_depth = 0.32;
+
+// Reused in local coordinates: X radial and Y tangential.
+module stage_pointer(){
+    r0=stage_pointer_root; r1=stage_pointer_shoulder; r2=stage_pointer_radius;
+    w0=stage_pointer_width/2; w1=stage_pointer_tip_width/2;
+    difference(){
+        linear_extrude(height=stage_pointer_h)
+            polygon([[r0,-w0],[r1,-w0],[r2,-w1],
+                     [r2,w1],[r1,w0],[r0,w0]]);
+        // Extrude a triangular V along X. Wing roots and the fluid wall stay solid.
+        multmatrix([[0,0,1,42.10],[1,0,0,0],[0,1,0,0],[0,0,0,1]])
+            linear_extrude(height=r2-42.10+0.2)
+                polygon([[-stage_groove_w/2,stage_pointer_h],
+                         [0,stage_pointer_h-stage_groove_depth],
+                         [stage_groove_w/2,stage_pointer_h],
+                         [stage_groove_w/2,stage_pointer_h+0.20],
+                         [-stage_groove_w/2,stage_pointer_h+0.20]]);
+    }
+}
+
 module body(){
     difference(){
         union(){
             roof_solid(42,10,false);
             band(40.08,42,0,10.1);
             floor_tabs();
-            dry_guides();
+            dry_guides();
+            for(a=[180,270]) at_angle(a) stage_pointer();
         }
         // Fully exposed from below for washing, inspection and post-cure.
         roof_solid(cavity_r,-.20,true);

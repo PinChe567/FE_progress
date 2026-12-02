@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分析圖庫</title><link rel="stylesheet" href="../assets/report.css"></head><body><main><header><h1>分析圖庫</h1></header><p><a href="../index.html">回到實驗報告</a>　<a href="figure-index.csv" download>下載圖檔清單</a></p>
-<div class="controls"><label>圖別 <select id="family"><option value="">全部圖別</option><option>光柵方向矩陣</option><option>單條群體比較</option><option>速度機率熱圖</option><option>單隻 ON/OFF</option><option>雷達與軌跡</option><option>Holder 速度</option><option>同尺度軌跡與時程</option><option>角度與平移速度</option><option>光柵速度相關</option><option>逐段轉向時程</option></select></label>
+<div class="controls"><label>圖別 <select id="family"><option value="">全部圖別</option><option>光柵方向矩陣</option><option>單條群體比較</option><option>速度機率熱圖</option><option>單隻 ON/OFF</option><option>雷達與軌跡</option><option>Holder 速度</option><option>Holder 行走時間</option><option>Holder 行走比例</option><option>同尺度軌跡與時程</option><option>角度與平移速度</option><option>光柵速度相關</option><option>逐段轉向時程</option></select></label>
 <label>樣本 <select id="sample"><option value="">全部樣本</option><option>A01</option><option>A02</option><option>A03</option><option>B01</option><option>B02</option><option>B03</option><option>B04</option><option>B05</option><option>B06</option><option>B07</option></select></label>
 <label>搜尋 <input type="search" id="query" placeholder="例如 trial 06" aria-label="搜尋圖名、trial 或條件"></label>
 <output id="count" aria-live="polite"></output></div>
@@ -245,18 +245,28 @@
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/all-walk.svg">全部刺激 · 行走</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/all-turn.svg">全部刺激 · 轉向段</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/all-turnAll.svg">全部刺激 · 全程轉向</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 行走時間" data-sid=""><th scope="row">Holder 行走時間</th><td>群體</td><td><a href="holder/all-walking-time.svg">全部刺激 · 平均有效行走時間</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 行走比例" data-sid=""><th scope="row">Holder 行走比例</th><td>群體</td><td><a href="holder/all-walking-proportion.svg">全部刺激 · 平均有效行走比例</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bars-walk.svg">全部單條 · 行走</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bars-turn.svg">全部單條 · 轉向段</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bars-turnAll.svg">全部單條 · 全程轉向</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 行走時間" data-sid=""><th scope="row">Holder 行走時間</th><td>群體</td><td><a href="holder/bars-walking-time.svg">全部單條 · 平均有效行走時間</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 行走比例" data-sid=""><th scope="row">Holder 行走比例</th><td>群體</td><td><a href="holder/bars-walking-proportion.svg">全部單條 · 平均有效行走比例</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bright-walk.svg">單亮條 · 行走</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bright-turn.svg">單亮條 · 轉向段</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/bright-turnAll.svg">單亮條 · 全程轉向</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 行走時間" data-sid=""><th scope="row">Holder 行走時間</th><td>群體</td><td><a href="holder/bright-walking-time.svg">單亮條 · 平均有效行走時間</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 行走比例" data-sid=""><th scope="row">Holder 行走比例</th><td>群體</td><td><a href="holder/bright-walking-proportion.svg">單亮條 · 平均有效行走比例</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/dark-walk.svg">單暗條 · 行走</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/dark-turn.svg">單暗條 · 轉向段</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/dark-turnAll.svg">單暗條 · 全程轉向</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 行走時間" data-sid=""><th scope="row">Holder 行走時間</th><td>群體</td><td><a href="holder/dark-walking-time.svg">單暗條 · 平均有效行走時間</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 行走比例" data-sid=""><th scope="row">Holder 行走比例</th><td>群體</td><td><a href="holder/dark-walking-proportion.svg">單暗條 · 平均有效行走比例</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/grid-walk.svg">光柵 · 行走</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/grid-turn.svg">光柵 · 轉向段</a></td><td>SVG</td></tr>
 <tr data-kind="Holder 速度" data-sid=""><th scope="row">Holder 速度</th><td>群體</td><td><a href="holder/grid-turnAll.svg">光柵 · 全程轉向</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 行走時間" data-sid=""><th scope="row">Holder 行走時間</th><td>群體</td><td><a href="holder/grid-walking-time.svg">光柵 · 平均有效行走時間</a></td><td>SVG</td></tr>
+<tr data-kind="Holder 行走比例" data-sid=""><th scope="row">Holder 行走比例</th><td>群體</td><td><a href="holder/grid-walking-proportion.svg">光柵 · 平均有效行走比例</a></td><td>SVG</td></tr><tr data-kind="Holder 行走比例" data-sid=""><th scope="row">Holder 行走比例</th><td>群體</td><td><a href="holder/matched-walking-proportion.svg">單條刺激程序配對 · 新舊 holder 平均有效行走比例</a></td><td>SVG</td></tr>
 <tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-01-path-on.svg">行為攝影 · trial 01 · 刺激期軌跡</a></td><td>SVG</td></tr>
 <tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-01-path-off.svg">行為攝影 · trial 01 · 全暗期軌跡</a></td><td>SVG</td></tr>
 <tr data-kind="同尺度軌跡與時程" data-sid="A01"><th scope="row">同尺度軌跡與時程</th><td>A01 · test 00</td><td><a href="landmark/A01/test-00/detail/trial-01-bearing-time.svg">行為攝影 · trial 01 · 條紋方位時程</a></td><td>SVG</td></tr>

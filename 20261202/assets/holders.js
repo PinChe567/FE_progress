@@ -43,8 +43,21 @@
     read('turn-caption').textContent=turn==='turn'?'取轉向段內的 |角速度|，單位 °/s。':'取刺激呈現期間全部有效時間的 |角速度|，含停轉，單位 °/s。';
     const pick=f=>cond==='all'?f.all:cond==='bars'?(f.byCond.grid?(f.byCond.bright||f.byCond.dark):f.all):f.byCond[cond];
     const v=db.flies.filter(f=>pick(f)).sort((a,b)=>a.holder.localeCompare(b.holder)||specimenId(a.date,a.sid).localeCompare(specimenId(b.date,b.sid),undefined,{numeric:true}));
-    const individualRows=v.map(f=>{const x=pick(f);return [specimenLabel(f.date, f.sid),holderName[f.holder],...(x.walk||[null,null,null]).map(n=>num(n)),...(x[turn]||[null,null,null]).map(n=>num(n,1))];});
-    table('hold-indiv',['樣本編號','holder','走速平均','走速前 50%','走速前 20%','轉速平均','轉速前 50%','轉速前 20%'],individualRows);
+    const walkingByFly=new Map();
+    for(const session of db.sessions){
+      if(cond!=='all' && session.cond!==cond && !(cond==='bars' && session.cond!=='grid'))continue;
+      const total=walkingByFly.get(session.id) || {seconds:0,trials:0};
+      total.seconds+=session.walkS;
+      total.trials+=session.n;
+      walkingByFly.set(session.id,total);
+    }
+    const fractions=new Map(FEInference.walkingProportionInputs.filter(row=>row.condition===cond).map(row=>[row.sample,row.mean_walk_pct]));
+    const individualRows=v.map(f=>{
+      const x=pick(f),duration=walkingByFly.get(f.id);
+      return [specimenLabel(f.date,f.sid),holderName[f.holder],...(x.walk||[null,null,null]).map(n=>num(n)),
+        ...(x[turn]||[null,null,null]).map(n=>num(n,1)),num(fractions.get(specimenId(f.date,f.sid)),1),num(duration.seconds/duration.trials,2)];
+    });
+    table('hold-indiv',['樣本編號','holder','走速平均','走速前 50%','走速前 20%','轉速平均','轉速前 50%','轉速前 20%','有效行走比例（%）','有效行走（秒／trial）'],individualRows);
   }
   ['hold-cond','turn-denominator'].forEach(id=>read(id).addEventListener('change',holder));
   const sameSession=(t,s)=>t.id===s.id&&t.test===s.test;

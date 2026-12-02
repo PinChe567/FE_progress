@@ -63,9 +63,28 @@ def subset(fly, stimulus):
     return fly["byCond"].get(stimulus)
 
 
-def holder_tests():
+def holder_data():
     lines = (ROOT/"assets/analysis-data.js").read_text(encoding="utf8").splitlines()
-    payload = json.loads(next(line for line in lines if line.startswith("const FEData="))[13:-1])
+    return json.loads(next(line for line in lines if line.startswith("const FEData="))[13:-1])
+
+
+def bootstrap_mean_difference(new, old, rng):
+    # Resample whole flies. All measurements from each selected fly stay together.
+    bnew = new[rng.integers(len(new), size=(20000, len(new)))].mean(axis=1)
+    bold = old[rng.integers(len(old), size=(20000, len(old)))].mean(axis=1)
+    return np.percentile(bnew-bold, [2.5, 97.5], axis=0)
+
+
+def adjust_holder_tests(records):
+    tested = [r for r in records if r["raw_p"] is not None]
+    for row, adjusted in zip(tested, holm([r["raw_p"] for r in tested])):
+        row["holm_p"] = adjusted
+        row["marker"] = p_marker(adjusted)
+
+
+def holder_tests(payload=None):
+    if payload is None:
+        payload = holder_data()
     flies = payload["holder-data"]["flies"]
     catalog = payload["sample-catalog"]["flies"]
     records, inputs = [], []
@@ -92,10 +111,7 @@ def holder_tests():
                     assert np.allclose(values[:,3*j:3*j+3].mean(axis=0),plotted["mean"])
         if len(new) and len(old):
             p, permutations = exact_group_test(new, old)
-            # Resample whole flies, keeping all nine speed measurements together.
-            bnew = new[rng.integers(len(new),size=(20000,len(new)))].mean(axis=1)
-            bold = old[rng.integers(len(old),size=(20000,len(old)))].mean(axis=1)
-            lo, hi = np.percentile(bnew-bold, [2.5,97.5], axis=0)
+            lo, hi = bootstrap_mean_difference(new, old, rng)
         for i,(mode,col) in enumerate(product(MODES,COLUMNS)):
             comparable = bool(len(new) and len(old))
             unit = "mm_s" if mode == "walk" else "deg_s"
@@ -108,16 +124,103 @@ def holder_tests():
             record.update(raw_p=float(p[i]) if comparable else None, holm_p=None,
                           assignments=permutations if comparable else 0, marker="NA")
             records.append(record)
-    tested=[r for r in records if r["raw_p"] is not None]
-    for r,adj in zip(tested,holm([r["raw_p"] for r in tested])):
-        r["holm_p"]=adj
-        r["marker"]=p_marker(adj)
+    adjust_holder_tests(records)
     for name, modes in [("walking", ("walk",)), ("turning", ("turn", "turnAll"))]:
         tests = [r for r in records if r["window"] in modes]
         columns = ["condition", "sample", "holder"] + [f"{m}_{c}" for m,c in product(modes,COLUMNS)]
         write_table(f"holder_{name}_tests.csv", tests)
         write_table(f"holder_{name}_inputs.csv", [{key: row[key] for key in columns} for row in inputs])
     return records
+
+
+def holder_walking_time_tests(payload):
+    """Average state-1 walking seconds per recorded trial within each fly."""
+    catalog = payload["sample-catalog"]["flies"]
+    sessions = payload["holder-data"]["sessions"]
+    rng = np.random.default_rng(1201)
+    inputs, records = [], []
+    for condition in CONDITIONS:
+        by_fly = defaultdict(list)
+        for s in sessions:
+            if matches_stimulus(condition, s["cond"]):
+                by_fly[s["id"]].append(s)
+        grouped = {"new": [], "old": []}
+        for fly_id, included in by_fly.items():
+            group = included[0]["holder"]
+            n = sum(s["n"] for s in included)
+            walked = sum(s["walkS"] for s in included)
+            valid = sum(s["valid"] for s in included)
+            assert n > 0 and 0 <= walked <= valid
+            grouped[group].append(walked / n)
+            inputs.append(dict(condition=condition, sample=catalog[fly_id], holder=group, n_trials=n,
+                               total_walk_s=walked, total_valid_s=valid, mean_walk_s=walked/n, mean_valid_s=valid/n))
+        records.append(walking_outcome_row(condition, grouped, "s", "s", rng))
+    # Duration is reported as its own outcome family across comparable stimulus filters.
+    adjust_holder_tests(records)
+    write_table("holder_walking_time_inputs.csv", inputs)
+    write_table("holder_walking_time_tests.csv", records)
+    return records
+
+
+def matches_stimulus(condition, stimulus):
+    return condition == "all" or condition == stimulus or (condition == "bars" and stimulus in ("bright", "dark"))
+
+
+def walking_outcome_row(condition, grouped, unit, difference_unit, rng):
+    row = dict(condition=condition, n_new=len(grouped["new"]), n_old=len(grouped["old"]))
+    for group, values in grouped.items():
+        row[f"{group}_mean_{unit}"] = float(np.mean(values)) if values else None
+        row[f"{group}_sem_{unit}"] = float(np.std(values, ddof=1)/np.sqrt(len(values))) if len(values)>1 else None
+    delta = f"delta_new_minus_old_{difference_unit}"
+    ci_low, ci_high = f"ci95_low_{difference_unit}", f"ci95_high_{difference_unit}"
+    row.update({delta: None, ci_low: None, ci_high: None}, raw_p=None, holm_p=None, assignments=0, marker="NA")
+    if grouped["new"] and grouped["old"]:
+        new, old = (np.asarray(grouped[g]) for g in ("new", "old"))
+        p, assignments = exact_group_test(new[:, None], old[:, None])
+        low, high = bootstrap_mean_difference(new, old, rng)
+        row.update({delta: float(new.mean()-old.mean()), ci_low: float(low), ci_high: float(high)},
+                   raw_p=float(p[0]), assignments=assignments)
+    return row
+
+
+def holder_walking_proportion_tests(payload):
+    """Trial percent = 100 × walking / valid state-1 seconds; average trials per fly."""
+    sessions = defaultdict(dict)
+    for trial in read_table("holder_walking_time_trials.csv"):
+        key = trial["sample"], trial["test"], trial["condition"], trial["holder"]
+        number = int(trial["trial"])
+        walked, valid = float(trial["walk_s"]), float(trial["valid_s"])
+        assert number not in sessions[key] and 0 <= walked <= valid and math.isfinite(valid)
+        sessions[key][number] = walked, valid
+
+    catalog = payload["sample-catalog"]["flies"]
+    expected = {(catalog[s["id"]], s["test"], s["cond"], s["holder"]): s for s in payload["holder-data"]["sessions"]}
+    assert sessions.keys() == expected.keys()
+    for key, durations in sessions.items():
+        session = expected[key]
+        assert set(durations) == set(range(1, session["n"] + 1))
+        for column, metric in enumerate(("walkS", "valid")):
+            assert math.isclose(sum(v[column] for v in durations.values()), session[metric], abs_tol=1e-8)
+
+    records, inputs = [], []
+    rng = np.random.default_rng(1201)
+    for condition in CONDITIONS:
+        by_fly = defaultdict(list)
+        for (sample, test, stimulus, group), durations in sessions.items():
+            if matches_stimulus(condition, stimulus):
+                by_fly[sample, group].extend(100 * walk / valid for walk, valid in durations.values() if valid > 0)
+        grouped = {"new": [], "old": []}
+        for (sample, group), percentages in by_fly.items():
+            if percentages:
+                mean = float(np.mean(percentages))
+                grouped[group].append(mean)
+                inputs.append(dict(condition=condition, sample=sample, holder=group,
+                                   n_trials=len(percentages), mean_walk_pct=mean))
+        records.append(walking_outcome_row(condition, grouped, "pct", "pp", rng))
+    adjust_holder_tests(records)
+    write_table("holder_walking_proportion_inputs.csv", inputs)
+    write_table("holder_walking_proportion_tests.csv", records)
+    return records, inputs
 
 
 def positive_effect_test(effects):
@@ -263,7 +366,13 @@ def render_holder_figures(records):
 
 
 if __name__=="__main__":
-    results={"holder":holder_tests(),"behavior":behavior_tests()}
+    from holder_matched_activity import matched_activity_tests
+    from holder_walking_time_figures import render_all
+    payload = holder_data()
+    results={"holder":holder_tests(payload),"behavior":behavior_tests(),"walkingTime":holder_walking_time_tests(payload)}
+    results["walkingProportion"], results["walkingProportionInputs"] = holder_walking_proportion_tests(payload)
+    results["matchedWalking"] = matched_activity_tests()
     render_holder_figures(results["holder"])
+    render_all()
     (ROOT/"assets/quantitative-results.js").write_text("const FEInference="+json.dumps(results,ensure_ascii=False,allow_nan=False,separators=(",",":"))+";\n",encoding="utf8")
 

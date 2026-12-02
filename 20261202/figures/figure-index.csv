@@ -241,18 +241,29 @@ figures/landmark/B06/test-06/radar/trial-10-on.png,雷達與軌跡,B06,test 06,�
 figures/holder/all-walk.svg,Holder 速度,,,全部刺激 · 行走
 figures/holder/all-turn.svg,Holder 速度,,,全部刺激 · 轉向段
 figures/holder/all-turnAll.svg,Holder 速度,,,全部刺激 · 全程轉向
+figures/holder/all-walking-time.svg,Holder 行走時間,,,全部刺激 · 平均有效行走時間
+figures/holder/all-walking-proportion.svg,Holder 行走比例,,,全部刺激 · 平均有效行走比例
 figures/holder/bars-walk.svg,Holder 速度,,,全部單條 · 行走
 figures/holder/bars-turn.svg,Holder 速度,,,全部單條 · 轉向段
 figures/holder/bars-turnAll.svg,Holder 速度,,,全部單條 · 全程轉向
+figures/holder/bars-walking-time.svg,Holder 行走時間,,,全部單條 · 平均有效行走時間
+figures/holder/bars-walking-proportion.svg,Holder 行走比例,,,全部單條 · 平均有效行走比例
 figures/holder/bright-walk.svg,Holder 速度,,,單亮條 · 行走
 figures/holder/bright-turn.svg,Holder 速度,,,單亮條 · 轉向段
 figures/holder/bright-turnAll.svg,Holder 速度,,,單亮條 · 全程轉向
+figures/holder/bright-walking-time.svg,Holder 行走時間,,,單亮條 · 平均有效行走時間
+figures/holder/bright-walking-proportion.svg,Holder 行走比例,,,單亮條 · 平均有效行走比例
 figures/holder/dark-walk.svg,Holder 速度,,,單暗條 · 行走
 figures/holder/dark-turn.svg,Holder 速度,,,單暗條 · 轉向段
 figures/holder/dark-turnAll.svg,Holder 速度,,,單暗條 · 全程轉向
+figures/holder/dark-walking-time.svg,Holder 行走時間,,,單暗條 · 平均有效行走時間
+figures/holder/dark-walking-proportion.svg,Holder 行走比例,,,單暗條 · 平均有效行走比例
 figures/holder/grid-walk.svg,Holder 速度,,,光柵 · 行走
 figures/holder/grid-turn.svg,Holder 速度,,,光柵 · 轉向段
 figures/holder/grid-turnAll.svg,Holder 速度,,,光柵 · 全程轉向
+figures/holder/grid-walking-time.svg,Holder 行走時間,,,光柵 · 平均有效行走時間
+figures/holder/grid-walking-proportion.svg,Holder 行走比例,,,光柵 · 平均有效行走比例
+figures/holder/matched-walking-proportion.svg,Holder 行走比例,,,單條刺激程序配對 · 新舊 holder 平均有效行走比例
 figures/landmark/A01/test-00/detail/trial-01-path-on.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 01 · 刺激期軌跡
 figures/landmark/A01/test-00/detail/trial-01-path-off.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 01 · 全暗期軌跡
 figures/landmark/A01/test-00/detail/trial-01-bearing-time.svg,同尺度軌跡與時程,A01,test 00,行為攝影 · trial 01 · 條紋方位時程

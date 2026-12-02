@@ -1,15 +1,15 @@
 # 果蠅浮球行為與治具設計
 
-本機開啟 [index.html](index.html)。報告最前面是新舊 holder 的速度比較與 B01 的雙鏡頭影片。
+本機開啟 [index.html](index.html)。報告先比較相同刺激程序下新舊 holder 的有效行走比例，再列出每個 trial 的平均有效行走秒數、行走與轉向速度，以及 B01 的雙鏡頭影片。
 
 | 入口 | 內容 |
 | --- | --- |
-| [互動報告](index.html) | 行走與轉向速度、樣本判讀、單條 ON/OFF、光柵跟隨、治具設計 |
+| [互動報告](index.html) | 依刺激程序比對有效行走比例、行走秒數與速度、樣本判讀、單條 ON/OFF、光柵跟隨、治具設計 |
 | [預期與實測](index.html#evidence) | 暗條前方停留、亮條熄滅與光柵跟隨。列出效應大小、逐隻結果和檢定 |
 | [單條 ON/OFF 與有效行走 R₁](index.html#states) | 群體圖、單隻圖和逐 trial 表並列全時段與有效行走 R₁ |
 | [單亮條逐 trial 集中度與偏好角](index.html#light-trials) | B03、B06 的逐 trial R₁、偏好角，以及逐 trial 平均和合併時間的比較 |
 | [光柵刺激散點](index.html#grating) | 移到點上查看刺激時程，可切換三種逐 trial 統計量 |
-| [分析圖庫](figures/index.html) | 822 張 PNG／SVG。可依圖別、樣本或 trial 篩選 |
+| [分析圖庫](figures/index.html) | 833 張 PNG／SVG。可依圖別、樣本或 trial 篩選 |
 | [分析數據表](data/index.html) | 逐隻、逐 trial、逐刺激段及雙鏡頭畫格對照 CSV |
 | [實驗分析交接](HANDOFF.md) | 樣本對照、統計單位、時間窗、打亂檢定、檔案位置 |
 | [治具設計與列印](designs/index.html) | 冷台、MC-35A 與 AP90 的組裝圖、列印件與數量 |

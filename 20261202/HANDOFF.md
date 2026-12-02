@@ -100,7 +100,27 @@ Holm 法把 p 值由小到大排列，依序乘以 36、35、…、1。每一項
 
 [逐隻行走輸入](data/holder_walking_inputs.csv) · [行走檢定與 CI](data/holder_walking_tests.csv) · [逐隻轉向輸入](data/holder_turning_inputs.csv) · [轉向檢定與 CI](data/holder_turning_tests.csv) · [亮條配對值](data/light_bar_r1_pairs.csv) · [光柵逐 trial](data/grating_by_trial.csv) · [群體檢定表](data/behavior_group_tests.csv)
 
-重算時使用 Python 3.10 以上與 NumPy。在本資料夾執行 `python analysis/quantify.py` 可更新上述統計表、互動資料與行走、轉向圖的標記。[檢定程式](analysis/quantify.py)
+### 有效行走比例與每個 trial 的行走秒數
+
+比較 holder 時，主圖分開看三種正式單條程序。兩組皆有 60 秒刺激和 20 秒熄燈，各 trial 取刺激期的有效行走秒數 ÷ 有效追蹤秒數 × 100%。先平均同一隻在該條件下的 trial 百分比，再平均各隻果蠅。缺追蹤時間不計入分母，有效追蹤但完全沒走的 trial 計為 0%。兩組共 19 隻、190 個 trial，每隻 10 個。
+
+| 正式單條 | 新 holder 樣本 | 舊 holder 樣本 | 平均行走比例（新／舊） | 平均秒數／trial（新／舊） | 原始 p | Holm p |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 固定起始亮條 | B03、B06 | S1、S3、S4 | 45.2%／20.4% | 26.6／12.0 | 0.300 | 0.600 |
+| 固定起始暗條 | B02、B05 | D1、D2、D3、D4、D6、D7、D10 | 36.0%／39.4% | 21.2／23.2 | 0.861 | 0.861 |
+| 隨機起始暗條（±90°） | B01、B04 | D8、D9、D11 | 59.0%／28.9% | 34.7／17.1 | 0.100 | 0.300 |
+
+新組排除兩場亮條攝影，B01 僅採正式暗條場。舊組 S2、J0 的刺激仍為 60 秒，但熄燈後只有 2 秒，因此未納入主圖。兩代使用相同條紋控制參數；較早的 S1、S3、S4、D1、D2 未在場次紀錄直接標示角寬。三種程序的新組室溫皆記為 28.5°C、舊組 25°C，實驗日期與禁食時長也不同。三項按隻的雙尾精確置換檢定一起做 Holm 校正。新組每個條件只有兩隻，按隻重抽的 95% 百分位區間僅供描述，顯著性以精確檢定的校正 p 判定。[同條件比較圖](index.html#holder-walking-time) · [正式樣本與數值](data/holder_matched_activity_inputs.csv) · [比例差與檢定](data/holder_matched_activity_tests.csv)
+
+下方保留範圍較廣的五種篩選。60 秒單條合計（含攝影及不同暗條起始規則）為新組 41.0%、舊組 34.4%，相差 +6.6 個百分點（95% CI −14.1 至 +26.0，原始 p = 0.537，Holm p = 1.000）。三隻光柵果蠅只在新組，平均 40.1%。全部刺激的比例已換算有效追蹤時長，刺激種類仍不平衡。四個可比較的廣義篩選共用一組 Holm 校正，與主圖三種正式程序的檢定分開。[各條件圖表](index.html#holder-activity-overview) · [全部 239 個 trial 的分子與分母](data/holder_walking_time_trials.csv) · [各隻比例](data/holder_walking_proportion_inputs.csv) · [各條件比例檢定](data/holder_walking_proportion_tests.csv)
+
+每個 trial 取刺激呈現期（state 1），加總所有達到行走定義的片段秒數。每隻在所選條件下，用總行走秒數除以記錄的 trial 數，包含行走為零的有效 trial，再對每隻果蠅等權平均。B01 的單條合計包含兩場共 20 個 trial，在組間檢定只計一隻。光柵的 255 秒包括適應、靜止與移動期。
+
+在相同 60 秒單條刺激下，新 holder 7 隻為 **24.10 ± 5.29 秒／trial**，舊 holder 15 隻為 **20.27 ± 3.47 秒／trial**（平均 ± SEM）。新減舊為 +3.83 秒，逐項 95% CI 為 −8.32 至 +15.21 秒，雙尾精確置換原始 p = 0.544，Holm 校正 p = 1.000。全部刺激的均值為新 47.43、舊 20.27 秒／trial（原始 p = 0.0186，校正 p = 0.0745）。只有新組含 255 秒光柵 trial，因此以 60 秒單條比較解讀兩組的行走時長。
+
+行走時間以全部刺激、單條合計、單亮條和單暗條四項作 Holm 校正，四項均未達 0.05。速度另有原訂的 36 項校正。單獨光柵只有新組三隻，可報告平均與 SEM。[行走時間圖](index.html#holder-activity-overview) · [逐隻數值](data/holder_walking_time_inputs.csv) · [組間差、95% CI 與檢定](data/holder_walking_time_tests.csv)
+
+重算時使用 Python 3.10 以上與 NumPy。在本資料夾執行 `python analysis/quantify.py` 可從隨附的逐 trial 秒數表重算行走比例和同程序比較，並更新統計表、互動資料與 holder 圖。[檢定程式](analysis/quantify.py) · [正式單條的納入條件](analysis/holder_matched_activity.py)
 
 ## 資料表與回查
 
