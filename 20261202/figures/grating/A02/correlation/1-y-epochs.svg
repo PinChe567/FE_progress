@@ -1,1 +1,414 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="644" height="418" viewBox="0 0 644 418" font-family="Arial, Microsoft JhengHei, sans-serif"><title>A02 · trial 01 · 移動時轉速</title><desc>每點一個刺激段。● A02　◇ A03　▲ B07。正負號表示方向。</desc><style>.tick,.axis-label{font-family:Arial,"Microsoft JhengHei",sans-serif;fill:#494949;font-size:12px}.axis-label{fill:#282828;font-weight:600}.gridline{stroke:#dadada;stroke-width:1}.zeroline{stroke:#858585;stroke-width:1}.halo{fill:none;stroke:#111;opacity:0}.selected .halo{opacity:1}</style><rect width="100%" height="100%" fill="white"/><text x="16" y="23" font-size="17" font-weight="650" fill="#20383a">A02 · trial 01 · 移動時轉速</text><text x="16" y="46" font-size="12" fill="#425152">每點一個刺激段。● A02　◇ A03　▲ B07。正負號表示方向。</text><svg aria-label="光柵移動方向與果蠅轉速" class="chart" id="scatter" role="group" viewBox="0 0 644 342" width="644" height="342" x="0" y="59"><text x="58" y="15" class="axis-label" text-anchor="start">果蠅平均轉速（°/s）</text><line x1="58" y1="295" x2="626" y2="295" class="gridline"/><text x="51" y="299" class="tick" text-anchor="end">−300</text><line x1="58" y1="241.8" x2="626" y2="241.8" class="gridline"/><text x="51" y="245.8" class="tick" text-anchor="end">−200</text><line x1="58" y1="188.6" x2="626" y2="188.6" class="gridline"/><text x="51" y="192.6" class="tick" text-anchor="end">−100</text><line x1="58" y1="135.4" x2="626" y2="135.4" class="zeroline"/><text x="51" y="139.4" class="tick" text-anchor="end">0</text><line x1="58" y1="82.19999999999999" x2="626" y2="82.19999999999999" class="gridline"/><text x="51" y="86.19999999999999" class="tick" text-anchor="end">100</text><line x1="58" y1="29" x2="626" y2="29" class="gridline"/><text x="51" y="33" class="tick" text-anchor="end">200</text><text x="86.4" y="313" class="tick" text-anchor="middle">−36</text><text x="171.60000000000002" y="313" class="tick" text-anchor="middle">−24</text><text x="256.79999999999995" y="313" class="tick" text-anchor="middle">−12</text><line x1="342" y1="29" x2="342" y2="295" class="gridline"/><text x="342" y="313" class="tick" text-anchor="middle">0</text><text x="427.2" y="313" class="tick" text-anchor="middle">+12</text><text x="512.4000000000001" y="313" class="tick" text-anchor="middle">+24</text><text x="597.6" y="313" class="tick" text-anchor="middle">+36</text><text x="342" y="337" class="axis-label" text-anchor="middle">光柵設定速度（°/s，正負號表示方向）</text><defs><clipPath id="fe-fit-clip"><rect x="58" y="29" width="568" height="266"/></clipPath></defs><line x1="86.4" y1="209.69563824779812" x2="597.6" y2="89.35692592529915" class="" stroke="#4f595d" stroke-width="1.4" stroke-dasharray="none" clip-path="url(#fe-fit-clip)"/><g class="pt" transform="translate(171.60000000000002 224.39976294167695)" role="button" aria-label="A02 · trial 01 · 刺激 01，光柵 −24，果蠅 −167.3 °/s" data-key="2-1-1" tabindex="0"><title>A02 · trial 01 · 刺激 01，光柵 −24，果蠅 −167.3 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(597.6 51.05905820494473)" role="button" aria-label="A02 · trial 01 · 刺激 02，光柵 +36，果蠅 +158.5 °/s" data-key="2-1-2" tabindex="-1"><title>A02 · trial 01 · 刺激 02，光柵 +36，果蠅 +158.5 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(86.4 257.7154948885019)" role="button" aria-label="A02 · trial 01 · 刺激 03，光柵 −36，果蠅 −229.9 °/s" data-key="2-1-3" tabindex="-1"><title>A02 · trial 01 · 刺激 03，光柵 −36，果蠅 −229.9 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(427.2 124.40398795358723)" role="button" aria-label="A02 · trial 01 · 刺激 04，光柵 +12，果蠅 +20.7 °/s" data-key="2-1-4" tabindex="-1"><title>A02 · trial 01 · 刺激 04，光柵 +12，果蠅 +20.7 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(469.8 64.90098043948566)" role="button" aria-label="A02 · trial 01 · 刺激 05，光柵 +18，果蠅 +132.5 °/s" data-key="2-1-5" tabindex="-1"><title>A02 · trial 01 · 刺激 05，光柵 +18，果蠅 +132.5 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(256.79999999999995 161.32784384972436)" role="button" aria-label="A02 · trial 01 · 刺激 06，光柵 −12，果蠅 −48.7 °/s" data-key="2-1-6" tabindex="-1"><title>A02 · trial 01 · 刺激 06，光柵 −12，果蠅 −48.7 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(512.4000000000001 134.57318472548118)" role="button" aria-label="A02 · trial 01 · 刺激 07，光柵 +24，果蠅 +1.6 °/s" data-key="2-1-7" tabindex="-1"><title>A02 · trial 01 · 刺激 07，光柵 +24，果蠅 +1.6 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(214.20000000000002 140.60833434993046)" role="button" aria-label="A02 · trial 01 · 刺激 08，光柵 −18，果蠅 −9.8 °/s" data-key="2-1-8" tabindex="-1"><title>A02 · trial 01 · 刺激 08，光柵 −18，果蠅 −9.8 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(299.4 166.38459015123772)" role="button" aria-label="A02 · trial 01 · 刺激 09，光柵 −6，果蠅 −58.2 °/s" data-key="2-1-9" tabindex="-1"><title>A02 · trial 01 · 刺激 09，光柵 −6，果蠅 −58.2 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(384.59999999999997 114.5287837668094)" role="button" aria-label="A02 · trial 01 · 刺激 10，光柵 +6，果蠅 +39.2 °/s" data-key="2-1-10" tabindex="-1"><title>A02 · trial 01 · 刺激 10，光柵 +6，果蠅 +39.2 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(555 135.10583096591884)" role="button" aria-label="A02 · trial 01 · 刺激 11，光柵 +30，果蠅 +0.6 °/s" data-key="2-1-11" tabindex="-1"><title>A02 · trial 01 · 刺激 11，光柵 +30，果蠅 +0.6 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(129 150.3336610580025)" role="button" aria-label="A02 · trial 01 · 刺激 12，光柵 −30，果蠅 −28.1 °/s" data-key="2-1-12" tabindex="-1"><title>A02 · trial 01 · 刺激 12，光柵 −30，果蠅 −28.1 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(512.4000000000001 143.0062020576913)" role="button" aria-label="A02 · trial 01 · 刺激 13，光柵 +24，果蠅 −14.3 °/s" data-key="2-1-13" tabindex="-1"><title>A02 · trial 01 · 刺激 13，光柵 +24，果蠅 −14.3 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(299.4 209.23372305724558)" role="button" aria-label="A02 · trial 01 · 刺激 14，光柵 −6，果蠅 −138.8 °/s" data-key="2-1-14" tabindex="-1"><title>A02 · trial 01 · 刺激 14，光柵 −6，果蠅 −138.8 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(171.60000000000002 141.11604504905335)" role="button" aria-label="A02 · trial 01 · 刺激 15，光柵 −24，果蠅 −10.7 °/s" data-key="2-1-15" tabindex="-1"><title>A02 · trial 01 · 刺激 15，光柵 −24，果蠅 −10.7 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(427.2 134.91997387412206)" role="button" aria-label="A02 · trial 01 · 刺激 16，光柵 +12，果蠅 +0.9 °/s" data-key="2-1-16" tabindex="-1"><title>A02 · trial 01 · 刺激 16，光柵 +12，果蠅 +0.9 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(129 221.33463792978822)" role="button" aria-label="A02 · trial 01 · 刺激 17，光柵 −30，果蠅 −161.5 °/s" data-key="2-1-17" tabindex="-1"><title>A02 · trial 01 · 刺激 17，光柵 −30，果蠅 −161.5 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(597.6 51.54679579860871)" role="button" aria-label="A02 · trial 01 · 刺激 18，光柵 +36，果蠅 +157.6 °/s" data-key="2-1-18" tabindex="-1"><title>A02 · trial 01 · 刺激 18，光柵 +36，果蠅 +157.6 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(256.79999999999995 137.27643981611797)" role="button" aria-label="A02 · trial 01 · 刺激 19，光柵 −12，果蠅 −3.5 °/s" data-key="2-1-19" tabindex="-1"><title>A02 · trial 01 · 刺激 19，光柵 −12，果蠅 −3.5 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(555 134.88731293718956)" role="button" aria-label="A02 · trial 01 · 刺激 20，光柵 +30，果蠅 +1.0 °/s" data-key="2-1-20" tabindex="-1"><title>A02 · trial 01 · 刺激 20，光柵 +30，果蠅 +1.0 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(469.8 135.3802564299994)" role="button" aria-label="A02 · trial 01 · 刺激 21，光柵 +18，果蠅 +0.0 °/s" data-key="2-1-21" tabindex="-1"><title>A02 · trial 01 · 刺激 21，光柵 +18，果蠅 +0.0 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(384.59999999999997 136.74231644701464)" role="button" aria-label="A02 · trial 01 · 刺激 22，光柵 +6，果蠅 −2.5 °/s" data-key="2-1-22" tabindex="-1"><title>A02 · trial 01 · 刺激 22，光柵 +6，果蠅 −2.5 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(86.4 194.0230529839214)" role="button" aria-label="A02 · trial 01 · 刺激 23，光柵 −36，果蠅 −110.2 °/s" data-key="2-1-23" tabindex="-1"><title>A02 · trial 01 · 刺激 23，光柵 −36，果蠅 −110.2 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g><g class="pt" transform="translate(214.20000000000002 223.82250040111427)" role="button" aria-label="A02 · trial 01 · 刺激 24，光柵 −18，果蠅 −166.2 °/s" data-key="2-1-24" tabindex="-1"><title>A02 · trial 01 · 刺激 24，光柵 −18，果蠅 −166.2 °/s</title><circle r="8.5" class="halo" stroke-width="1.2"/><circle r="4.5" fill="#4f595d" fill-opacity="0.78" stroke="#4f595d" stroke-width="0.7"/><circle r="7.5" fill="transparent"/></g></svg></svg>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="756pt" height="388.8pt" viewBox="0 0 756 388.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>A02 trial 01 移動時的果蠅轉速</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>A02 trial 01 移動時的果蠅轉速</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 388.8 
+L 756 388.8 
+L 756 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 64.26 289.656 
+L 744.66 289.656 
+L 744.66 85.536 
+L 64.26 85.536 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m6367a50bb3" d="M 0 0 
+L 0 3 
+" style="stroke: #7d8e88; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m6367a50bb3" x="98.28" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="98.28" y="304.16723" transform="rotate(-0 98.28 304.16723)">−36</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="149.31" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="149.31" y="304.16723" transform="rotate(-0 149.31 304.16723)">−30</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="200.34" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="200.34" y="304.16723" transform="rotate(-0 200.34 304.16723)">−24</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="251.37" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="251.37" y="304.16723" transform="rotate(-0 251.37 304.16723)">−18</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="302.4" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="302.4" y="304.16723" transform="rotate(-0 302.4 304.16723)">−12</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="353.43" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="353.43" y="304.16723" transform="rotate(-0 353.43 304.16723)">−6</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="404.46" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="404.46" y="304.16723" transform="rotate(-0 404.46 304.16723)">0</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="455.49" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="455.49" y="304.16723" transform="rotate(-0 455.49 304.16723)">6</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="506.52" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="506.52" y="304.16723" transform="rotate(-0 506.52 304.16723)">12</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="557.55" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="557.55" y="304.16723" transform="rotate(-0 557.55 304.16723)">18</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="608.58" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="608.58" y="304.16723" transform="rotate(-0 608.58 304.16723)">24</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="659.61" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="659.61" y="304.16723" transform="rotate(-0 659.61 304.16723)">30</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m6367a50bb3" x="710.64" y="289.656" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="710.64" y="304.16723" transform="rotate(-0 710.64 304.16723)">36</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="404.46" y="318.057367" transform="rotate(-0 404.46 318.057367)">光柵設定速度（°/s）</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_14">
+      <path d="M 64.26 266.08677 
+L 744.66 266.08677 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #e0e7e3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <defs>
+       <path id="m972b87c8d0" d="M 0 0 
+L -3 0 
+" style="stroke: #7d8e88; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m972b87c8d0" x="64.26" y="266.08677" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: end" x="57.76" y="270.092385" transform="rotate(-0 57.76 270.092385)">−200</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_16">
+      <path d="M 64.26 242.201752 
+L 744.66 242.201752 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #e0e7e3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m972b87c8d0" x="64.26" y="242.201752" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: end" x="57.76" y="246.207367" transform="rotate(-0 57.76 246.207367)">−150</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_18">
+      <path d="M 64.26 218.316734 
+L 744.66 218.316734 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #e0e7e3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m972b87c8d0" x="64.26" y="218.316734" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: end" x="57.76" y="222.322349" transform="rotate(-0 57.76 222.322349)">−100</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_20">
+      <path d="M 64.26 194.431716 
+L 744.66 194.431716 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #e0e7e3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m972b87c8d0" x="64.26" y="194.431716" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: end" x="57.76" y="198.437331" transform="rotate(-0 57.76 198.437331)">−50</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_22">
+      <path d="M 64.26 170.546698 
+L 744.66 170.546698 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #e0e7e3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m972b87c8d0" x="64.26" y="170.546698" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: end" x="57.76" y="174.552313" transform="rotate(-0 57.76 174.552313)">0</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_24">
+      <path d="M 64.26 146.66168 
+L 744.66 146.66168 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #e0e7e3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m972b87c8d0" x="64.26" y="146.66168" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: end" x="57.76" y="150.667295" transform="rotate(-0 57.76 150.667295)">50</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_26">
+      <path d="M 64.26 122.776661 
+L 744.66 122.776661 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #e0e7e3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m972b87c8d0" x="64.26" y="122.776661" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: end" x="57.76" y="126.782277" transform="rotate(-0 57.76 126.782277)">100</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_28">
+      <path d="M 64.26 98.891643 
+L 744.66 98.891643 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #e0e7e3; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m972b87c8d0" x="64.26" y="98.891643" style="fill: #7d8e88; stroke: #7d8e88; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 9px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: end" x="57.76" y="102.897259" transform="rotate(-0 57.76 102.897259)">150</text>
+     </g>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: middle" x="28.852188" y="187.596" transform="rotate(-90 28.852188 187.596)">移動時的果蠅轉速（°/s）</text>
+    </g>
+   </g>
+   <g id="line2d_30">
+    <path d="M 404.46 289.656 
+L 404.46 85.536 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #bac9c5; stroke-width: 0.75; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_31">
+    <path d="M 64.26 170.546698 
+L 744.66 170.546698 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #9daba6; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_32">
+    <path d="M 98.28 237.259204 
+L 710.64 129.203101 
+" clip-path="url(#pf6ce6aa168)" style="fill: none; stroke: #4f595d; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 64.26 289.656 
+L 64.26 85.536 
+" style="fill: none; stroke: #a1b1ad; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 64.26 289.656 
+L 744.66 289.656 
+" style="fill: none; stroke: #a1b1ad; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m8bdf131c98" d="M 0 2.54951 
+C 0.676138 2.54951 1.324674 2.280877 1.802776 1.802776 
+C 2.280877 1.324674 2.54951 0.676138 2.54951 0 
+C 2.54951 -0.676138 2.280877 -1.324674 1.802776 -1.802776 
+C 1.324674 -2.280877 0.676138 -2.54951 0 -2.54951 
+C -0.676138 -2.54951 -1.324674 -2.280877 -1.802776 -1.802776 
+C -2.280877 -1.324674 -2.54951 -0.676138 -2.54951 0 
+C -2.54951 0.676138 -2.280877 1.324674 -1.802776 1.802776 
+C -1.324674 2.280877 -0.676138 2.54951 0 2.54951 
+z
+" style="stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+    </defs>
+    <g clip-path="url(#pf6ce6aa168)">
+     <use xlink:href="#m8bdf131c98" x="200.34" y="250.462523" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="710.64" y="94.814182" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="98.28" y="280.377818" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="506.52" y="160.673015" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="557.55" y="107.243301" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="302.4" y="193.828164" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="608.58" y="169.804273" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="251.37" y="175.223433" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="353.43" y="198.368784" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="455.49" y="151.805744" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="659.61" y="170.282554" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="149.31" y="183.956125" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="608.58" y="177.376558" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="353.43" y="236.844435" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="200.34" y="175.679323" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="506.52" y="170.115666" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="149.31" y="247.710246" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="710.64" y="95.252138" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="302.4" y="172.231615" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="659.61" y="170.086339" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="557.55" y="170.528969" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="455.49" y="171.752008" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="98.28" y="223.186272" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+     <use xlink:href="#m8bdf131c98" x="251.37" y="249.94418" style="fill: #4f595d; fill-opacity: 0.78; stroke: #4f595d; stroke-opacity: 0.78; stroke-width: 1.15"/>
+    </g>
+   </g>
+  </g>
+  <g id="line2d_33">
+   <defs>
+    <path id="m43d47e1d6b" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: #4f595d"/>
+   </defs>
+   <g>
+    <use xlink:href="#m43d47e1d6b" x="41.58" y="348.7536" style="fill: #4f595d; stroke: #4f595d"/>
+   </g>
+  </g>
+  <g id="text_24">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: start; fill: #173b39" x="36.288" y="25.272" transform="rotate(-0 36.288 25.272)">A02  ·  trial 01  ·  移動時的果蠅轉速</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 10px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: start; fill: #536b67" x="36.288" y="48.6" transform="rotate(-0 36.288 48.6)">每點為一段 5 秒光柵刺激，直線為各隻的線性迴歸。</text>
+  </g>
+  <g id="text_26">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: start; fill: #4f595d" x="52.164" y="353.0304" transform="rotate(-0 52.164 353.0304)">A02   ·   24 段</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 9.5px; font-family: 'Microsoft JhengHei', 'DejaVu Sans'; text-anchor: start; fill: #4f595d" x="37.8" y="370.1376" transform="rotate(-0 37.8 370.1376)">r  0.757     ρ  0.804     R²  0.573</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf6ce6aa168">
+   <rect x="64.26" y="85.536" width="680.4" height="204.12"/>
+  </clipPath>
+ </defs>
+</svg>

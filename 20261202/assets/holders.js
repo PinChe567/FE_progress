@@ -51,12 +51,17 @@
   function inspection(s){
     const metric=read('session-rate').value, rows=db.trials.filter(t=>sameSession(t,s)).sort((a,b)=>a.trial-b.trial);
     read('trial-session').textContent=sessionLabelFor(s)+' · '+(s.description.toLowerCase().includes('film')?'行為攝影':condName[s.cond])+' · test '+code(s.test);
-    const bar=s.cond!=='grid',header=['trial','有效秒數','行走占比','轉向占比',rateName[metric]+'平均','最快 50%','最快 20%',...(bar?['起始角（°）','航向 R₁','平均有號轉速（°/s）']:[])];
-    table('trial-details',header,rows.map(t=>[String(t.trial).padStart(2,'0'),num(t.valid,1),num(100*t.walkS/t.valid,1)+'%',num(100*t.turnS/t.valid,1)+'%',...(t[metric]||[null,null,null]).map(v=>num(v,metric==='turn'?1:2)),...(bar?[num(t.init,1),num(t.R,2),num(t.net/60,1)]:[])]));
+    const bar=FEData['landmark-data'].sessions.find(b=>b.date===s.date && b.test===s.test);
+    const byTrial=new Map(bar?.rows.map(r=>[r.trial,r]));
+    const header=['trial','有效秒數','行走占比','轉向占比',rateName[metric]+'平均','最快 50%','最快 20%',...(bar?['起始角（°）','航向 R₁','有效行走 R₁','平均有號轉速（°/s）']:[])];
+    table('trial-details',header,rows.map(t=>[String(t.trial).padStart(2,'0'),num(t.valid,1),num(100*t.walkS/t.valid,1)+'%',num(100*t.turnS/t.valid,1)+'%',...(t[metric]||[null,null,null]).map(v=>num(v,metric==='turn'?1:2)),...(bar?[num(t.init,1),num(t.R,2),num(byTrial.get(t.trial).full.on.Rwalk),num(t.net/60,1)]:[])]));
     let info='每份光柵 trial 含 24 個移動段。移動方向與果蠅轉速可在光柵散點圖逐段檢視。';
     if(bar){
       const paired=rows.filter(t=>t.paired);
       info=paired.length?'配對時間窗共 '+paired.length+' 個 trial。刺激末 20 秒／暗期首 20 秒的行走時間占比為 '+num(100*avg(paired.map(t=>t.on.walk)),1)+'%／'+num(100*avg(paired.map(t=>t.off.walk)),1)+'%，方向集中度 R₁ 為 '+num(avg(paired.map(t=>t.on.angle)))+'／'+num(avg(paired.map(t=>t.off.angle)))+'。':'沒有同時滿足兩個 20 秒時間窗的 trial。';
+      const walking=bar.rows.filter(walkingPair);
+      const pairValues=['on','off'].map(stage=>num(avg(walking.map(r=>r.win[stage].Rwalk)))).join('／');
+      info+=' 有效行走 R₁ 為 '+pairValues+'（'+walking.length+'/'+rows.length+' 個 trial 符合配對門檻）。整段行走未滿 5 秒時，表中以 — 表示。';
     }
     read('trial-extra').textContent=info;
   }

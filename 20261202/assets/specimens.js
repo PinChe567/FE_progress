@@ -16,3 +16,10 @@ function sessionLabelFor(s) {
   const id = specimenId(s.date, s.sid);
   return specimenCatalog.operators[s.date + '|' + s.test] ? id + '（學弟操作）' : id;
 }
+
+function walkingPair(trial) {
+  return trial.paired && ['on', 'off'].every(stage => {
+    const w = trial.win[stage];
+    return w.valid >= 18 && w.walkS >= 3 && Number.isFinite(w.Rwalk);
+  });
+}

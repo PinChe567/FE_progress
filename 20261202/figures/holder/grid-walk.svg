@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns2="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xlink="http://www.w3.org/1999/xlink" width="360pt" height="248.4pt" viewBox="0 0 360 248.4" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns2="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xlink="http://www.w3.org/1999/xlink" width="360pt" height="283.4pt" viewBox="0 -35 360 283.4" version="1.1">
  <metadata>
   <rdf:RDF>
    <ns2:Work>
@@ -173,4 +173,4 @@
    <rect x="59.4" y="12.42" width="291.6" height="195.4908" />
   </clipPath>
  </defs>
-</svg>
+<!--inference-start--><g id="holder-inference" font-family="Arial,Microsoft JhengHei,sans-serif" text-anchor="middle"><rect x="0" y="-35" width="360" height="35" fill="white"/><text x="180" y="-11" font-size="10" fill="#41514b">僅新 holder 有光柵資料，無法比較兩組。</text></g><!--inference-end--></svg>

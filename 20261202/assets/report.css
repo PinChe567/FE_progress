@@ -23,4 +23,25 @@ body{background:#e9efec}main{width:min(1180px,100%);padding-bottom:3rem}header{b
 .calc-note details{margin:.45rem 0 0;padding:.2rem 0 0}.calc-note .row-link{margin-top:.35rem}
 .calc-note [id=random-outcome]{font-weight:600}
 
+.grating-explorer{position:relative;margin:18px 0 12px}
+.grating-explorer .plot-box{width:100%}
+.fit-legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:650;margin:3px 0 5px}
+.grid-tooltip[hidden]{display:none!important}
+.grid-tooltip.detail{position:fixed;z-index:15;pointer-events:none;width:304px;padding:10px 13px 8px;
+  background:white;border:1px solid #b5c6c0;border-radius:6px;box-shadow:0 4px 18px #173b3921;margin:0}
+.grid-tooltip.detail h3{font-size:.94rem;margin:0 0 4px;color:var(--ink)}
+.grid-tooltip.detail dl{font-size:.76rem;line-height:1.34;column-gap:8px;margin:4px 0}
+.grid-tooltip.detail dt,.grid-tooltip.detail dd{padding:2px 0}
+.grid-tooltip.detail .trace-title{font-size:.7rem;line-height:1.35;margin:6px 0 1px}
+.grid-tooltip .trace{height:91px;width:100%}
+@media(max-width:680px),(pointer:coarse){
+  .grid-tooltip.detail{position:static;width:100%;margin:10px 0;pointer-events:auto;box-shadow:none}
+  .grid-tooltip .trace{max-width:420px;height:116px}
+}
+@media(max-height:500px) and (min-width:681px) and (pointer:fine){
+  .grid-tooltip.detail dl{font-size:.7rem}.grid-tooltip.detail dt,.grid-tooltip.detail dd{padding:1px 0}
+  .grid-tooltip .trace{height:62px}
+}
+@media print{.grid-tooltip{display:none!important}}
+
 .design-grid .mc35{grid-column:1/-1}.clip-downloads{display:flex;flex-wrap:wrap;gap:8px}.clip-downloads button{padding:.32rem .65rem}.design-grid .file{display:inline-block;margin-right:12px}.resource-links{display:flex;flex-wrap:wrap;gap:8px 18px}

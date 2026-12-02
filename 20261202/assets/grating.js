@@ -3,7 +3,8 @@ const report = FEData["day-data"];
 const epochs = report.epochs;
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
-const state = {view:'trials', fly:'all', trial:'all', metric:'y', pick:null};
+const state = {view:'epochs', fly:'all', trial:'all', metric:'y'};
+let marks = [], activeMark = null, pinned = false;
 const gridSamples = Array.from(new Set(epochs.map(e=>e.fly)));
 const gridSpecimens = new Map(epochs.map(e => [e.fly, specimenId(e.date, e.fly)]));
 const symbolStyle = {2:{color:'#4f595d',dash:'none',offset:-.11},3:{color:'#935f42',dash:'6 4',offset:0},7:{color:'#315f91',dash:'2 3',offset:.11}};
@@ -30,14 +31,15 @@ function ranks(values){
   return result;
 }
 function regression(x,y){
-  if(x.length<2)return {r:NaN,m:NaN,b:NaN};
+  if(x.length<2)return {r:NaN,r2:NaN,m:NaN,b:NaN};
   const mx=mean(x),my=mean(y);
   let xx=0, yy=0, xy=0;
   for(let i=0;i<x.length;i++){
     const dx=x[i]-mx,dy=y[i]-my;
     xx+=dx*dx; yy+=dy*dy; xy+=dx*dy;
   }
-  return {r:xx&&yy?xy/Math.sqrt(xx*yy):NaN,m:xx?xy/xx:NaN,b:xx?my-xy/xx*mx:NaN};
+  const r=xx&&yy?Math.max(-1,Math.min(1,xy/Math.sqrt(xx*yy))):NaN;
+  return {r,r2:r*r,m:xx?xy/xx:NaN,b:xx?my-xy/xx*mx:NaN};
 }
 function stats(rows){
   const x=rows.map(e=>e.x),y=rows.map(e=>e[state.metric]);
@@ -46,7 +48,8 @@ function stats(rows){
   return {...fit,rho:regression(ranks(x),ranks(y)).r,aligned:mean(aligned),n:rows.length,positive:aligned.filter(v=>v>0).length};
 }
 function filtered(){
-  return epochs.filter(e=>(state.fly==='all'||e.fly===+state.fly) &&
+  return epochs.filter(e=>Number.isFinite(e.x) && Number.isFinite(e[state.metric]) &&
+    (state.fly==='all'||e.fly===+state.fly) &&
     (state.trial==='all'||e.trial===+state.trial));
 }
 function trialRows(rows){
@@ -67,7 +70,7 @@ function measure(table,rows,caption){
   table.replaceChildren();
   const c=table.createCaption();c.textContent=caption;
   const thead=table.createTHead().insertRow();
-  ['樣本','刺激段','Pearson r','Spearman ρ','斜率','同向段數'].forEach(x=>{
+  ['樣本','刺激段','Pearson r','Spearman ρ','R²','斜率','同向段數'].forEach(x=>{
     const th=document.createElement('th');th.scope='col';th.textContent=x;thead.append(th);
   });
   const body=table.createTBody();
@@ -75,7 +78,7 @@ function measure(table,rows,caption){
     const group=rows.filter(e=>e.fly===fly);
     if(!group.length)continue;
     const s=stats(group), tr=body.insertRow();
-    [fly,s.n,fmt(s.r,3),fmt(s.rho,3),fmt(s.m,2),s.positive+' / '+s.n].forEach((v,i)=>{
+    [fly,s.n,fmt(s.r,3),fmt(s.rho,3),fmt(s.r2,3),fmt(s.m,2),s.positive+' / '+s.n].forEach((v,i)=>{
       if(i){tr.insertCell().textContent=v;}else{const h=document.createElement('th');h.scope='row';h.textContent=sampleName(v);tr.append(h);}
     });
   }
@@ -89,77 +92,120 @@ function makePlot(host,width,height){
   host.replaceChildren();host.setAttribute('viewBox','0 0 '+width+' '+height);
   host.setAttribute('width',width);host.setAttribute('height',height);
 }
-function drawPlot(rows,points){
-  const host=$('scatter');
-  const width=Math.max(270,Math.round(host.parentElement.clientWidth));
-  const height=width<460?294:342;
+function point(host,p,x,y,stat,description){
+  const style=symbolStyle[p.fly], radius=p.epoch?4.5:5.3;
+  const mark=svg('g',{class:'pt',transform:'translate('+x+' '+y+')','data-key':key(p),'data-stat':stat,
+    role:'button',tabindex:marks.length?'-1':'0','aria-label':label(p)+'，'+description});
+  mark.append(svg('circle',{r:radius+3.2,class:'halo','stroke-width':1.5}));
+  const attrs={stroke:style.color,'stroke-width':1.15,fill:p.fly===3?'white':style.color,'fill-opacity':.86};
+  if(p.fly===2)mark.append(svg('circle',{r:radius,...attrs}));
+  else if(p.fly===3)mark.append(svg('path',{d:'M0,-6 L6,0 L0,6 L-6,0Z',...attrs}));
+  else mark.append(svg('path',{d:'M0,-6 L6,5 L-6,5Z',...attrs}));
+  mark.append(svg('circle',{r:radius+3,fill:'transparent'}));
+  const item={p,node:mark,x,y};
+  marks.push(item);host.append(mark);
+  mark.addEventListener('focus',()=>showPoint(item));
+  mark.addEventListener('blur',()=>{if(activeMark===item&&!pinned)hidePoint();});
+  mark.addEventListener('keydown',event=>{
+    const i=marks.indexOf(item);
+    if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+      event.preventDefault();
+      marks[(i+(event.key==='ArrowRight'?1:-1)+marks.length)%marks.length].node.focus({preventScroll:true});
+    }else if(event.key==='Enter'||event.key===' '){
+      event.preventDefault();activate(item);
+    }else if(event.key==='Escape'){
+      event.preventDefault();hidePoint();
+    }
+  });
+}
+
+// Keep coincident-looking stimuli individually targetable while preserving the fitted x values.
+function spreadColumn(column,limit){
+  const gap=10, placed=[];
+  const candidates=[0];
+  for(let v=.8;v<=limit;v+=.8)candidates.push(v,-v);
+  for(const item of column.sort((a,b)=>a.y-b.y)){
+    const neighbors=placed.filter(p=>item.y-p.y<gap);
+    let best=0,score=-1;
+    for(const dx of candidates){
+      const clearance=Math.min(gap,...neighbors.map(p=>Math.hypot(dx-p.dx,item.y-p.y)));
+      if(clearance>score){best=dx;score=clearance;}
+      if(clearance>=gap)break;
+    }
+    item.dx=best; placed.push(item);
+  }
+  return placed;
+}
+function chartText(host,x,y,value,attrs={}){
+  host.append(svg('text',{x,y,class:'tick','text-anchor':'middle',...attrs},value));
+}
+function chartLine(host,x1,y1,x2,y2,cls,attrs={}){
+  host.append(svg('line',{x1,y1,x2,y2,class:cls,...attrs}));
+}
+function drawEpochPlot(host,width,rows){
+  const height=width<460?325:380, left=width<400?45:56, right=width-23, top=33, bottom=height-49;
   makePlot(host,width,height);
-  const title=state.view==='epochs'?'光柵移動方向與果蠅轉速':'每個完整 trial 的相關係數';
-  host.setAttribute('aria-label',title);
-  const P={left:width<400?49:58,top:29,right:18,bottom:height-47};
-  const isEpoch=state.view==='epochs';
-  const xlo=isEpoch?-40:.62,xhi=isEpoch?40:3.38;
-  let ymin=-1,ymax=1,step=.5;
-  if(isEpoch){
-    const vals=rows.map(e=>e[state.metric]);
-    const lo=Math.min(0,...vals),hi=Math.max(0,...vals);
-    step=niceStep(Math.max(5,hi-lo),5);
-    ymin=Math.floor((lo-step*.03)/step)*step;
-    ymax=Math.ceil((hi+step*.03)/step)*step;
-  }
-  const X=x=>P.left+(x-xlo)/(xhi-xlo)*(width-P.right-P.left);
-  const Y=y=>P.bottom-(y-ymin)/(ymax-ymin)*(P.bottom-P.top);
-  const text=(x,y,val,attrs={})=>host.append(svg('text',{x,y,class:'tick','text-anchor':'middle',...attrs},val));
-  const line=(x1,y1,x2,y2,cls,attrs={})=>host.append(svg('line',{x1,y1,x2,y2,class:cls,...attrs}));
-  const yLabel=isEpoch?(state.metric==='y'?'果蠅平均轉速（°/s）':'果蠅轉速變化（°/s）'):'Pearson r';
-  text(P.left,15,yLabel,{'text-anchor':'start',class:'axis-label'});
+  host.setAttribute('aria-label','每個點是一個光柵移動段。移到點上或使用方向鍵查看刺激明細。');
+  const values=rows.map(e=>e[state.metric]);
+  const lo=Math.min(0,...values),hi=Math.max(0,...values);
+  const step=niceStep(Math.max(5,hi-lo),5);
+  const ymin=Math.floor((lo-step*.03)/step)*step, ymax=Math.ceil((hi+step*.03)/step)*step;
+  const X=x=>left+(x+40)/80*(right-left), Y=y=>bottom-(y-ymin)/(ymax-ymin)*(bottom-top);
+  chartText(host,left,17,state.metric==='y'?'移動期果蠅平均轉速（°/s）':'相對移動前的轉速變化（°/s）',{'text-anchor':'start',class:'axis-label'});
   for(let tick=ymin;tick<=ymax+step/10;tick+=step){
-    line(P.left,Y(tick),width-P.right,Y(tick),Math.abs(tick)<.0001?'zeroline':'gridline');
-    text(P.left-7,Y(tick)+4,fmt(tick,isEpoch?0:1),{'text-anchor':'end'});
+    chartLine(host,left,Y(tick),right,Y(tick),tick===0?'zeroline':'gridline');
+    chartText(host,left-7,Y(tick)+4,fmt(tick,0),{'text-anchor':'end'});
   }
-  let ticks=isEpoch?[-36,-24,-12,0,12,24,36]:[1,2,3];
-  if(width<420&&isEpoch)ticks=[-36,-18,0,18,36];
-  for(const tick of ticks){
-    if(!isEpoch||tick===0)line(X(tick),P.top,X(tick),P.bottom,'gridline');
-    text(X(tick),P.bottom+18,isEpoch?signed(tick,0):id2(tick));
+  chartLine(host,X(0),top,X(0),bottom,'gridline');
+  const tickStep=width<560?12:6;
+  for(let v=-36;v<=36;v+=tickStep)chartText(host,X(v),bottom+18,signed(v,0));
+  chartText(host,(left+right)/2,height-4,'光柵設定速度（°/s）',{class:'axis-label'});
+  if(!rows.length){chartText(host,(left+right)/2,(top+bottom)/2,'目前條件沒有資料');return;}
+  const defs=svg('defs'),clip=svg('clipPath',{id:'fe-fit-clip'});
+  clip.append(svg('rect',{x:left,y:top,width:right-left,height:bottom-top}));defs.append(clip);host.append(defs);
+  for(const fly of gridSamples){
+    const batch=rows.filter(e=>e.fly===fly), fit=stats(batch);
+    if(!Number.isFinite(fit.m))continue;
+    const speeds=batch.map(e=>e.x), x1=Math.min(...speeds),x2=Math.max(...speeds);
+    chartLine(host,X(x1),Y(fit.m*x1+fit.b),X(x2),Y(fit.m*x2+fit.b),'',{
+      stroke:symbolStyle[fly].color,'stroke-width':1.5,'stroke-dasharray':symbolStyle[fly].dash,'clip-path':'url(#fe-fit-clip)'});
   }
-  text((P.left+width-P.right)/2,height-5,isEpoch?'光柵設定速度（°/s，正負號表示方向）':'trial 編號', {class:'axis-label'});
-  if(!points.length){text((P.left+width-P.right)/2,(P.top+P.bottom)/2,'目前條件沒有資料');return;}
-  const defs=svg('defs');const cp=svg('clipPath',{id:'fe-fit-clip'});
-  cp.append(svg('rect',{x:P.left,y:P.top,width:width-P.left-P.right,height:P.bottom-P.top}));defs.append(cp);host.append(defs);
-  if(isEpoch){
-    for(const fly of gridSamples){
-      const subset=rows.filter(e=>e.fly===fly);
-      if(subset.length<2)continue;
-      const f=stats(subset);
-      line(X(-36),Y(f.m*-36+f.b),X(36),Y(f.m*36+f.b),'',{'stroke':symbolStyle[fly].color,'stroke-width':1.4,'stroke-dasharray':symbolStyle[fly].dash,'clip-path':'url(#fe-fit-clip)'});
+  const columns=new Map();
+  for(const p of rows){
+    if(!columns.has(p.x))columns.set(p.x,[]);
+    columns.get(p.x).push({p,y:Y(p[state.metric])});
+  }
+  for(const [speed,column] of columns){
+    for(const item of spreadColumn(column,Math.min(22,(X(6)-X(0))*.39))){
+      point(host,item.p,X(speed)+item.dx,item.y,state.metric,'光柵 '+signed(speed,0)+'、果蠅 '+signed(item.p[state.metric])+' °/s');
     }
   }
-  const ordered=[...points].sort((a,b)=>
-    Number(key(a)===state.pick)-Number(key(b)===state.pick));
-  for(const p of ordered){
-    const px=isEpoch?p.x:p.trial+symbolStyle[p.fly].offset;
-    const py=isEpoch?p[state.metric]:p.fit.r;
-    const selected=key(p)===state.pick;
-    const radius=isEpoch?4.5:6.5;
-    const desc=label(p)+'，'+(isEpoch?'光柵 '+signed(p.x,0)+'，果蠅 '+signed(py)+' °/s':'Pearson r '+fmt(py,3));
-    const node=svg('g',{class:'pt'+(selected?' selected':''),transform:'translate('+X(px)+' '+Y(py)+')',role:'button','aria-label':desc,'data-key':key(p),tabindex:(selected||(!state.pick&&p===points[0]))?'0':'-1'});
-    node.append(svg('title',{},desc));
-    node.append(svg('circle',{r:radius+4,class:'halo','stroke-width':1.2}));
-    const style=symbolStyle[p.fly];
-    if(p.fly===2)node.append(svg('circle',{r:radius,fill:style.color,'fill-opacity':.78,stroke:style.color,'stroke-width':.7}));
-    else if(p.fly===3)node.append(svg('path',{d:'M 0 '+(-radius-1)+' L '+(radius+1)+' 0 L 0 '+(radius+1)+' L '+(-radius-1)+' 0 Z',fill:'#fff','fill-opacity':.85,stroke:style.color,'stroke-width':1.35}));
-    else node.append(svg('path',{d:'M 0 '+(-radius-1)+' L '+(radius+1)+' '+radius+' L '+(-radius-1)+' '+radius+' Z',fill:style.color,'fill-opacity':.72,stroke:style.color,'stroke-width':.8}));
-    node.append(svg('circle',{r:radius+3,fill:'transparent'}));
-    node.addEventListener('click',()=>choose(key(p)));
-    node.addEventListener('keydown',e=>{
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(key(p));$('pick').focus();}
-      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-        e.preventDefault();const i=points.indexOf(p);
-        choose(key(points[(i+(e.key==='ArrowRight'?1:-1)+points.length)%points.length]));$('pick').focus();
-      }
-    });
-    host.append(node);
+}
+const coefficients=[
+  {name:'Pearson r',field:'r',low:-1},
+  {name:'Spearman ρ',field:'rho',low:-1},
+  {name:'線性迴歸 R²',field:'r2',low:0}
+];
+function drawTrialPlot(host,width,trials){
+  const stacked=width<690, panelHeight=stacked?175:273;
+  const height=stacked?3*panelHeight:panelHeight, panelWidth=stacked?width:width/3;
+  makePlot(host,width,height);
+  host.setAttribute('aria-label','每個 trial 的 Pearson r、Spearman ρ 及線性迴歸 R²。');
+  for(const [i,coef] of coefficients.entries()){
+    const ox=stacked?0:i*panelWidth, oy=stacked?i*panelHeight:0;
+    const left=ox+36,right=ox+panelWidth-12,top=oy+30,bottom=oy+panelHeight-42;
+    const X=t=>left+(t-.63)/2.74*(right-left),Y=v=>bottom-(v-coef.low)/(1-coef.low)*(bottom-top);
+    chartText(host,left,oy+16,coef.name,{'text-anchor':'start',class:'axis-label'});
+    for(let v=coef.low;v<=1;v+=.5){
+      chartLine(host,left,Y(v),right,Y(v),v===0?'zeroline':'gridline');
+      chartText(host,left-5,Y(v)+4,fmt(v,1),{'text-anchor':'end'});
+    }
+    for(const t of [1,2,3])chartText(host,X(t),bottom+17,id2(t));
+    chartText(host,(left+right)/2,bottom+35,'trial 編號',{class:'axis-label'});
+    for(const t of trials){
+      const value=t.fit[coef.field];
+      if(Number.isFinite(value))point(host,t,X(t.trial+symbolStyle[t.fly].offset),Y(value),coef.field,coef.name+' '+fmt(value,3));
+    }
   }
 }
 function itemList(pairs){
@@ -199,56 +245,118 @@ function trace(parent,e){
 }
 function detail(p){
   const dest=$('detail-body');dest.replaceChildren();
-  if(!p){
-    addText(dest,'p',state.view==='epochs'?'點一個刺激段即可查看移動時與移動前的果蠅轉速、行走時間，以及逐 0.25 秒的轉向時程。':'點選一個完整 trial，可查看相關係數與行走速度，再展開其中的 24 個刺激段。','hint');
-    return;
-  }
   addText(dest,'h3',label(p));
   if(p.epoch){
-    dest.append(itemList([['試次時鐘',fmt(p.start,1)+'–'+fmt(p.start+5,1)+' s'],
-      ['設定光柵速度',signed(p.x,0)+' °/s'],['控制器位置推算的光柵速度',signed(p.speedAck,1)+' °/s'],
-      ['移動期果蠅平均轉速',signed(p.y)+' °/s'],['光柵移動前 1 秒的果蠅轉速',signed(p.base)+' °/s'],
-      ['轉速變化（移動時 − 移動前）',signed(p.delta)+' °/s'],['沿刺激方向的校正反應',signed(p.aligned)+' °/s'],
+    dest.append(itemList([['trial 內時間',fmt(p.start,1)+'–'+fmt(p.start+5,1)+' s'],
+      ['光柵設定速度',signed(p.x,0)+' °/s'],['控制器位置推算速度',signed(p.speedAck)+' °/s'],
+      ['移動期果蠅平均轉速',signed(p.y)+' °/s'],['移動前 1 秒果蠅轉速',signed(p.base)+' °/s'],
+      ['轉速變化',signed(p.delta)+' °/s'],['沿刺激方向的校正反應',signed(p.aligned)+' °/s'],
       ['移動段有效時間',fmt(p.valid,2)+' s'],['行走時間占比',fmt(p.walk)+'%'],
-      ['行走時平均前進速度',p.walkSpeed===null?'無行走':fmt(p.walkSpeed,2)+' mm/s']]));
+      ['行走時平均前進速度',Number.isFinite(p.walkSpeed)?fmt(p.walkSpeed,2)+' mm/s':'無行走']]));
     trace(dest,p);
   }else{
     const file=report.trials.find(t=>t.cond==='grid'&&t.date===p.rows[0].date&&t.fly===p.fly&&t.trial===p.trial);
-    dest.append(itemList([['刺激段',p.n],['Pearson r',fmt(p.fit.r,3)],['Spearman ρ',fmt(p.fit.rho,3)],['線性回歸斜率',fmt(p.fit.m,2)],['R²',fmt(p.fit.r**2,3)],['同向段數',p.fit.positive+' / '+p.n],['平均同向反應',signed(p.fit.aligned)+' °/s'],['整個 trial 的行走占比',fmt(100*file.walkS/file.valid)+'%'],['行走時平均前進速度',fmt(file.walk?.[0],2)+' mm/s']]));
-    const btn=addText(dest,'button','查看這個 trial 的 '+p.n+' 段刺激','action');btn.type='button';btn.id='drill';
-    btn.addEventListener('click',()=>{
-      state.view='epochs';state.fly=String(p.fly);state.trial=String(p.trial);state.pick=key(p.rows[0]);
-      render();$('pick').focus();
-    });
+    dest.append(itemList([['刺激段',p.n],['Pearson r',fmt(p.fit.r,3)],['Spearman ρ',fmt(p.fit.rho,3)],
+      ['線性迴歸 R²',fmt(p.fit.r2,3)],['線性迴歸斜率',fmt(p.fit.m,2)],['同向段數',p.fit.positive+' / '+p.n],
+      ['平均同向反應',signed(p.fit.aligned)+' °/s'],['整個 trial 的行走占比',fmt(100*file.walkS/file.valid)+'%'],
+      ['行走時平均前進速度',fmt(file.walk?.[0],2)+' mm/s']]));
+    addText(dest,'p','點選這個點可展開 '+p.n+' 段刺激。','hint');
   }
 }
-function choose(k){state.pick=k||null;render();}
+function placeTooltip(){
+  if(!activeMark||window.matchMedia('(max-width: 680px), (pointer: coarse)').matches)return;
+  const tip=$('grid-tooltip'), box=activeMark.node.getBoundingClientRect();
+  const cx=(box.left+box.right)/2,cy=(box.top+box.bottom)/2;
+  if(cy<0||cy>window.innerHeight){hidePoint();return;}
+  const gap=15,pad=8;
+  const left=cx+gap+tip.offsetWidth<=window.innerWidth-pad?cx+gap:cx-gap-tip.offsetWidth;
+  tip.style.left=Math.max(pad,Math.min(left,window.innerWidth-tip.offsetWidth-pad))+'px';
+  tip.style.top=Math.max(pad,Math.min(cy-34,window.innerHeight-tip.offsetHeight-pad))+'px';
+}
+function showPoint(item){
+  if(activeMark!==item){
+    if(activeMark){activeMark.node.classList.remove('selected');activeMark.node.removeAttribute('aria-describedby');}
+    const previous=$('scatter').querySelector('[tabindex="0"]');
+    if(previous)previous.setAttribute('tabindex','-1');
+    activeMark=item;
+    item.node.setAttribute('tabindex','0');item.node.setAttribute('aria-describedby','grid-tooltip');
+    item.node.classList.add('selected');
+    $('grid-tooltip').hidden=false;
+    detail(item.p);
+  }
+  placeTooltip();
+}
+function hidePoint(){
+  if(activeMark){activeMark.node.classList.remove('selected');activeMark.node.removeAttribute('aria-describedby');}
+  activeMark=null;pinned=false;$('grid-tooltip').hidden=true;
+}
+function nearestMark(event){
+  const host=$('scatter'),pt=host.createSVGPoint();
+  pt.x=event.clientX;pt.y=event.clientY;
+  const local=pt.matrixTransform(host.getScreenCTM().inverse());
+  let best=null,dist=event.pointerType==='touch'?19:10;
+  for(const item of marks){
+    const d=Math.hypot(item.x-local.x,item.y-local.y);
+    if(d<dist){dist=d;best=item;}
+  }
+  return best;
+}
+function activate(item){
+  if(item.p.epoch){pinned=true;showPoint(item);return;}
+  state.view='epochs';state.fly=String(item.p.fly);state.trial=String(item.p.trial);
+  render();
+  const first=marks.find(m=>m.p.epoch===1);
+  if(first){first.node.focus({preventScroll:true});pinned=true;showPoint(first);}
+}
 function render(){
-  const rows=filtered(),trials=trialRows(rows);
-  const points=state.view==='epochs'?rows:trials;
-  if(!points.some(p=>key(p)===state.pick))state.pick=null;
+  hidePoint();marks=[];
+  const rows=filtered(),trials=trialRows(rows),byEpoch=state.view==='epochs';
   for(const k of ['fly','trial','metric'])$(k).value=state[k];
-  $('view-epochs').setAttribute('aria-pressed',String(state.view==='epochs'));
-  $('view-trials').setAttribute('aria-pressed',String(state.view==='trials'));
-  $('plot-title').textContent=state.view==='epochs'?'每點一個 5 秒移動段':'每點一個完整 trial';
+  $('view-epochs').setAttribute('aria-pressed',String(byEpoch));
+  $('view-trials').setAttribute('aria-pressed',String(!byEpoch));
+  $('plot-title').textContent=byEpoch?'每點一個 5 秒移動段':'各 trial 的相關與迴歸';
   $('plot-count').textContent=trials.length+' 個 trial · '+rows.length+' 段';
-  $('graph-note').textContent=state.view==='epochs'?'直線為各隻的線性回歸。正、負值沿用 LED 欄號與球面追蹤座標。點選圖點或從清單選取重疊點。':'每點是同一份 trial 內 24 個刺激段的 Pearson r。點選後可展開該 trial。';
-  const select=$('pick');select.replaceChildren(new Option(state.view==='epochs'?'選擇刺激段…':'選擇 trial…',''));
-  for(const p of points)select.add(new Option(label(p),key(p)));
-  select.value=state.pick||'';
-  drawPlot(rows,points);
-  detail(points.find(p=>key(p)===state.pick));
-  measure($('stats'),rows,'目前範圍的個體內相關');
+  $('graph-note').textContent=byEpoch?
+    '直線為各隻的線性迴歸。同速且轉速接近的點在橫向略微錯開，明細顯示實際設定速度。':
+    '每點使用同一 trial 內的刺激段。點選可展開該 trial，方向鍵可逐點查看。';
+  const host=$('scatter'),width=Math.max(250,Math.round(host.parentElement.clientWidth));
+  if(byEpoch)drawEpochPlot(host,width,rows);else drawTrialPlot(host,width,trials);
+  const legend=$('fit-legend');legend.replaceChildren();
+  for(const fly of gridSamples){
+    const group=rows.filter(e=>e.fly===fly);
+    if(!group.length)continue;
+    const symbol={2:'●',3:'◇',7:'▲'}[fly],s=stats(group);
+    const entry=addText(legend,'span',symbol+' '+sampleName(fly)+(byEpoch?'　R² '+fmt(s.r2,3):''));
+    entry.style.color=symbolStyle[fly].color;
+  }
+  measure($('stats'),rows,'目前範圍的個體內相關與線性迴歸');
 }
 for(const name of ['fly','trial','metric']){
-  $(name).addEventListener('change',e=>{state[name]=e.target.value;render();});
+  $(name).addEventListener('change',event=>{state[name]=event.target.value;render();});
 }
-$('view-epochs').addEventListener('click',()=>{state.view='epochs';state.pick=null;render();});
-$('view-trials').addEventListener('click',()=>{state.view='trials';state.pick=null;render();});
-$('pick').addEventListener('change',e=>choose(e.target.value));
+$('view-epochs').addEventListener('click',()=>{state.view='epochs';render();});
+$('view-trials').addEventListener('click',()=>{state.view='trials';render();});
 $('show-all').addEventListener('click',()=>{
-  Object.assign(state,{view:'trials',fly:'all',trial:'all',metric:'y',pick:null});render();
+  Object.assign(state,{view:'epochs',fly:'all',trial:'all',metric:'y'});render();
 });
+const scatter=$('scatter');
+scatter.addEventListener('pointermove',event=>{
+  if(event.pointerType==='touch')return;
+  const item=nearestMark(event);
+  if(item){
+    if(item!==activeMark)pinned=false;
+    showPoint(item);
+  }else if(!pinned)hidePoint();
+});
+scatter.addEventListener('pointerleave',()=>{if(!pinned)hidePoint();});
+scatter.addEventListener('click',event=>{
+  const item=nearestMark(event);
+  if(item)activate(item);else hidePoint();
+});
+document.addEventListener('pointerdown',event=>{
+  if(activeMark&&!scatter.contains(event.target)&&!$('grid-tooltip').contains(event.target))hidePoint();
+});
+window.addEventListener('scroll',()=>{if(activeMark)placeTooltip();},{passive:true});
 let prevWidth=0;
 new ResizeObserver(entries=>{
   const width=Math.round(entries[0].contentRect.width);
@@ -256,9 +364,10 @@ new ResizeObserver(entries=>{
 }).observe($('plot-box'));
 render();
 
-$('baseline-example').addEventListener('click', () => {
-  Object.assign(state, {view:'epochs', fly:'2', trial:'1', metric:'delta', pick:'2-1-2'});
+$('baseline-example').addEventListener('click',()=>{
+  Object.assign(state,{view:'epochs',fly:'2',trial:'1',metric:'delta'});
   render();
-  $('pick').focus({preventScroll:true});
-  $('plot-box').scrollIntoView({block:'start'});
+  $('plot-box').scrollIntoView({block:'center',behavior:'instant'});
+  const example=marks.find(m=>m.p.epoch===2);
+  if(example){example.node.focus({preventScroll:true});pinned=true;showPoint(example);}
 });

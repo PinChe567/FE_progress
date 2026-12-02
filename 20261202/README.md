@@ -6,6 +6,8 @@
 | --- | --- |
 | [互動報告](index.html) | 行走與轉向速度、樣本判讀、單條 ON/OFF、光柵跟隨、治具設計 |
 | [預期與實測](index.html#evidence) | 暗條前方停留、亮條熄滅與光柵跟隨。列出效應大小、逐隻結果和檢定 |
+| [單條 ON/OFF 與有效行走 R₁](index.html#states) | 群體圖、單隻圖和逐 trial 表並列全時段與有效行走 R₁ |
+| [光柵刺激散點](index.html#grating) | 移到點上查看刺激時程，可切換三種逐 trial 統計量 |
 | [分析圖庫](figures/index.html) | 822 張 PNG／SVG。可依圖別、樣本或 trial 篩選 |
 | [分析數據表](data/index.html) | 逐隻、逐 trial、逐刺激段及雙鏡頭畫格對照 CSV |
 | [實驗分析交接](HANDOFF.md) | 樣本對照、統計單位、時間窗、打亂檢定、檔案位置 |

@@ -61,11 +61,11 @@ function cohort(){
   id+='-'+k+'-'+scope;
   const cs=Object.values(screen.bar).filter(s=>(s.group===k||s.group==='light')&&(scope==='all'||s.tier==='pass'));
   const counts='亮條 '+cs.filter(s=>s.group==='light').length+' 隻，暗條 '+cs.filter(s=>s.group===k).length+' 隻。';
-  if(summary==='pairs'){alt='兩欄分別為單亮條與單暗條，上排為全有效時段 R₁，下排為行走比例';cap=counts+' ON 為刺激末 20 秒，OFF 為全暗首 20 秒。細線與圓點是單隻果蠅；粗線與菱形是組平均。';}
-  else{alt='各角度停留時間分布與刺激期 R₁ 散點圖';cap=counts+' 左圖為刺激期條紋方位，0° 為正前方。色帶為 trial 間 ±1 SEM。右圖每點一個 trial，黑線是中位數。';}
+  if(summary==='pairs'){alt='單亮條與暗條關燈前後的全時段 R₁、有效行走 R₁ 與行走時間比例';cap=counts+' 由左至右為全時段 R₁、有效行走 R₁ 及行走時間。圖上標示各指標的配對 trial 數。細線與圓點代表單隻，粗線與菱形代表各隻等權平均。';}
+  else{alt='刺激期條紋方位分布、全時段 R₁ 與有效行走 R₁';cap=counts+' 左圖的 0° 為正前方，色帶為 trial 間 ±1 SEM。中、右圖每點一個 trial，黑線為中位數。分母為記錄數，分子為可計算的 trial 數。';}
  }else if(summary==='fixation'){
-  alt='六個實驗樣本的實際前方時間與方向集中度，對照保留起始角的隨機軌跡';
-  cap='藍色為實際記錄，灰色為保留起始角的 1,000 次打亂。橫軸為樣本編號。綠圈與星號標出 B01 的前方停留通過 BH 校正（p = 0.018）。';
+  alt='六隻果蠅的前方時間、全時段 R₁ 及有效行走 R₁ 與各自的打亂對照';
+  cap='左、中圖的藍線與右圖的綠線為實測，灰線為 1,000 次打亂的平均。右圖用同一批合格 trial 比較實測與打亂後的有效行走 R₁。左圖的星號是 B01 前方停留的 BH 校正結果（p = 0.018）。';
  }else{
   id+='-'+rand;alt='起始角與刺激末 20 秒方位的散點圖，以及條紋距正前方的角度時程';
   cap='每點一個 trial。右圖色帶為 10 個 trial 間的 ±1 SEM。0° 代表暗條位於果蠅正前方。';
@@ -77,16 +77,17 @@ document.querySelectorAll('[data-summary]').forEach(b=>b.addEventListener('click
 function trialList(s,a){
  const tab=document.createElement('table');tab.className='data-table';
  const row=tab.createTHead().insertRow();
- for(const col of ['trial','行走時間','刺激期偏好角','刺激期 R₁','行走 R₁（ON → OFF）','繞圈']){
+ for(const col of ['trial','行走時間','刺激期偏好角','整段刺激 R₁','整段刺激有效行走 R₁','配對窗 R₁（ON → OFF）','配對窗有效行走 R₁（ON → OFF）','繞圈']){
   const h=document.createElement('th');h.scope='col';h.textContent=col;row.append(h);
  }
  const body=tab.createTBody();
- s.rows.forEach((r,i)=>{
-  const x=a.byTrial[i],rw=[r.win.on?.Rwalk,r.win.off?.Rwalk],tr=body.insertRow();tr.dataset.trial=String(r.trial);
+ s.rows.forEach(r=>{
+  const x=a.byTrial.find(v=>v.no===r.trial),tr=body.insertRow();tr.dataset.trial=String(r.trial);
   const button=document.createElement('button');button.className='row-link';button.type='button';button.textContent=pad(r.trial);
   button.addEventListener('click',()=>{panel='radar';selectValue('track-trial',String(r.trial));$('direction').scrollIntoView({block:'start'});});
   const head=document.createElement('th');head.scope='row';head.append(button);tr.append(head);
-  const vals=[f(x.walk)+'%'+(x.walk>=20?' ✓':''),f(r.full.on.angle)+'°',f(r.full.on.R,2),rw.every(Number.isFinite)?rw.map(v=>f(v,2)).join(' → '):'—',x.circle?'是':'否'];
+  const pair=field=>['on','off'].map(stage=>f(r.win[stage][field],2)).join(' → ');
+  const vals=[f(x.walk)+'%'+(x.walk>=20?' ✓':''),f(r.full.on.angle)+'°',f(r.full.on.R,2),f(r.full.on.Rwalk,2),r.paired?pair('R'):'—',walkingPair(r)?pair('Rwalk'):'—',x.circle?'是':'否'];
   vals.forEach(v=>{const c=tr.insertCell();c.textContent=v;});
  });
  const wrap=document.createElement('div');wrap.className='scroll';wrap.append(tab);$('screen-trials').replaceChildren(wrap);
@@ -99,19 +100,25 @@ function individual(){
  const host=$('notebook-figs');host.replaceChildren();
  host.className='notebook-figs '+(panel==='heat'&&stages.length===2?'two-heat':'');
  const sessionLabel=sessionLabelFor(s)+' · '+kind[s.group]+' · test '+s.test.slice(-2);
- const add=(id,alt)=>{
+ const add=(id,alt,details)=>{
    const fig=document.createElement('figure'),b=document.createElement('button'),im=new Image();
    b.type='button';b.className='chart-zoom';b.dataset.zoom='';b.setAttribute('aria-label','放大'+alt);inject(im,id,alt);b.append(im);fig.append(b);host.append(fig);
+   if(details){const cap=document.createElement('figcaption');cap.textContent=details;fig.append(cap);}
  };
  let caption;
  if(panel==='poster'){
   add('poster-'+key,sessionLabel+'，ON/OFF 配對散點與時間熱圖');
-  caption='A、B 每點一個 trial，虛線為 ON = OFF。C 為 ON/OFF 比值（行走加 1 個百分點）。D、E 每列一個 trial、每格 2 秒，0 秒關燈。灰格為資料不足。';
+  caption='A、C 的空心圓是全時段 R₁，綠色菱形是有效行走 R₁。B 為行走時間，C 為 ON/OFF 比值（行走各加 1 個百分點）。D–F 每格 2 秒，0 秒關燈。E、F 使用相同 R₁ 色階，有效行走時間為零的格子顯示灰色。';
  }else if(panel==='heat'){
   for(const st of stages)add('heat-'+key+'-'+metric+'-'+st,sessionLabel+'，'+stateName(st)+' 的速度機率熱圖');
   caption='上圖為每 5° 的航向停留比例。下圖色階為該狀態總有效時間的百分比（對數）。ON、OFF 共用速度範圍與色階，圖內標示超過顯示上限的時間。';
  }else{
-  for(const st of stages)add('radar-'+key+'-'+pad(t)+'-'+st,sessionLabel+'，trial '+pad(t)+'，'+stateName(st)+' 的方位、航向與軌跡');
+  const full=s.rows.find(r=>r.trial===t).full;
+  for(const st of stages){
+   const v=full[st];
+   add('radar-'+key+'-'+pad(t)+'-'+st,sessionLabel+'，trial '+pad(t)+'，'+stateName(st)+' 的方位、航向與軌跡',
+       stateName(st)+'　全時段 R₁ '+f(v.R,2)+'　有效行走 R₁ '+f(v.Rwalk,2)+'（行走 '+f(v.walkS,1)+' 秒）');
+  }
   const v=a.byTrial[t-1];caption='trial '+pad(t)+' 行走 '+f(v.walk)+'%。左為條紋方位停留比例（OFF 為虛擬方位），中央為航向隨時間的變化，右為平面軌跡。淺藍是原始值，深藍是 LOWESS。';
  }
  $('notebook-cap').textContent=sessionLabel+'。'+caption;

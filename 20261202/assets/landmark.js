@@ -94,7 +94,7 @@ function track(){
  const s=data.sessions.find(s=>s.key===$('track-session').value),tr=s.rows.find(r=>r.trial===+$('track-trial').value),lim=limits([tr.path.on,tr.path.off]);
  for(const stage of ['on','off']){
   plane($('path-'+stage),tr.path[stage],lim,stage==='on'?on:off);const k=tr.full[stage];
-  $('path-info-'+stage).textContent='有效 '+fmt(k.valid,1)+' s · 路程 '+fmt(k.distance,1)+' mm · R₁ '+fmt(k.R,2)+' · 平均方位 '+fmt(k.angle,0)+'°';
+  $('path-info-'+stage).textContent='有效 '+fmt(k.valid,1)+' s · 路程 '+fmt(k.distance,1)+' mm · R₁ '+fmt(k.R,2)+' · 有效行走 R₁ '+fmt(k.Rwalk,2)+'（行走 '+fmt(k.walkS,1)+' s） · 平均方位 '+fmt(k.angle,0)+'°';
  }
  timeline(tr);
 }
