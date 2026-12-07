@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="以鐵氟龍支撐的浮球比較果蠅正立與倒立時的行走、角度學習和橢球體活動峰，檢驗傾斜方位角編碼的預測。另附 CAJAL 成像課程簡介和實驗時程。">
+  <title>碩士論文計畫討論｜非正立姿態果蠅的航向編碼</title>
+  <style>
+    :root {
+      --paper: #faf9f5;
+      --ink: #202f33;
+      --body: #344448;
+      --muted: #526461;
+      --teal: #175d59;
+      --line: #c5cfc7;
+      --tint: #e9f0e9;
+      --ochre: #824620;
+      --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --sans: "Segoe UI", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.8;
+      line-break: strict;
+      overflow-wrap: break-word;
+    }
+    h1, h2, h3, p, dl, dd, figure, ol, ul { margin: 0; }
+    a { color: var(--teal); text-underline-offset: .21em; }
+    a:focus-visible, [tabindex="-1"]:focus-visible {
+      outline: 2px solid var(--ochre);
+      outline-offset: 3px;
+    }
+    .sheet {
+      width: min(100%, 1000px);
+      margin: 0 auto;
+      padding: 34px clamp(20px, 5vw, 62px) 64px;
+    }
+    .masthead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--teal);
+    }
+    .masthead h1 {
+      font: 700 clamp(1.35rem, 2.7vw, 1.85rem)/1.45 var(--serif);
+      color: var(--ink);
+    }
+    .masthead time, .period, .phase-date {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: .9rem;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 26px;
+    }
+    .toc {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--paper);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+    .toc a { padding: 2px 0; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .chapter {
+      padding: clamp(32px, 5vw, 58px) 0;
+      scroll-margin-top: 56px;
+    }
+    .chapter + .chapter { border-top: 1px solid var(--ink); }
+    .chapter:last-child { padding-bottom: 0; }
+    .chapter h2 {
+      font: 700 clamp(1.8rem, 3.7vw, 2.55rem)/1.45 var(--serif);
+      letter-spacing: -.025em;
+      text-wrap: balance;
+      color: #193e3c;
+    }
+    .section-label {
+      margin: 0 0 5px;
+      color: var(--teal);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+    .chapter h3 {
+      margin: 0 0 8px;
+      color: #244a46;
+      font-size: clamp(1.14rem, 2.2vw, 1.36rem);
+      line-height: 1.55;
+    }
+    .chapter p { color: var(--body); }
+    .chapter .section-label { color: var(--teal); }
+    .prose { max-width: 46em; }
+    .prose p + p { margin-top: 9px; }
+    .lead {
+      margin: 14px 0 10px;
+      font-size: 1.15rem;
+      line-height: 1.75;
+      font-weight: 550;
+    }
+    .part { margin-top: clamp(26px, 4vw, 38px); }
+    .reading-link { font-size: .87em; white-space: nowrap; }
+
+    .chapter .current {
+      margin: 19px 0 0;
+      padding: 12px 16px;
+      border-left: 3px solid #8ca49b;
+      background: #eff2eb;
+      font-size: .96rem;
+    }
+    .current strong { color: var(--teal); }
+    .matrix {
+      width: 100%;
+      margin: 14px 0;
+      border-collapse: collapse;
+      font-size: .95rem;
+      line-height: 1.55;
+      table-layout: fixed;
+    }
+    .matrix caption {
+      padding-bottom: 6px;
+      color: var(--muted);
+      font-size: .86rem;
+      text-align: left;
+    }
+    .matrix th, .matrix td {
+      padding: 10px 13px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    .matrix thead th { color: var(--teal); background: var(--tint); }
+    .matrix th:first-child { width: 21%; }
+    .matrix tbody th { font-weight: 650; }
+    .discussion {
+      margin-top: 26px;
+      padding: 14px 19px;
+      border-left: 3px solid var(--teal);
+      background: var(--tint);
+    }
+    .discussion h3 { margin-bottom: 3px; font-size: 1.03rem; }
+    .course-name {
+      margin: 7px 0 2px;
+      font: 500 clamp(1.2rem, 2.8vw, 1.65rem)/1.5 Georgia, serif;
+    }
+    .period { color: var(--muted); }
+    .course-copy { margin-top: 19px; }
+    .schedule-head .period { margin-top: 4px; }
+    /* Five Dec–Feb phase widths in days. The final arrow is open-ended. */
+    .calendar {
+      position: relative;
+      isolation: isolate;
+      margin: 25px 0 31px;
+      padding-top: 63px;
+    }
+    .month {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      padding-left: 7px;
+      border-left: 1px solid var(--line);
+      color: var(--muted);
+      font: 600 .78rem/1.4 var(--sans);
+    }
+    .dec { left: 0; }
+    .jan { left: 33.75%; }
+    .feb { left: 72.5%; }
+    .arrival {
+      position: absolute;
+      z-index: 1;
+      top: 26px;
+      left: var(--at);
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: .85rem;
+      color: var(--ochre);
+      line-height: 20px;
+      background: var(--paper);
+    }
+    .arrival strong { font-weight: 700; }
+    .arrival::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 20px;
+      height: 17px;
+      border-left: 1px solid var(--ochre);
+    }
+    .arrival::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 37px;
+      width: 7px;
+      height: 7px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      background: var(--ochre);
+      box-shadow: 0 0 0 1px var(--paper);
+    }
+    .holder-arrival { --at: 38.75%; }
+    .atr-arrival { --at: 77.5%; }
+    .bands {
+      position: relative;
+      display: grid;
+      grid-template-columns: 35fr 9fr 5fr 22fr 9fr;
+      gap: 2px;
+    }
+    .bands a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 27px;
+      background: #dfe7df;
+      color: #34524a;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: .76rem;
+      font-weight: 650;
+      letter-spacing: .05em;
+    }
+    .bands .away { background: #296661; color: white; }
+    .bands .after {
+      padding-right: 6px;
+      background: #dfe7df;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+    }
+    .bands a:is(:hover, :focus-visible) {
+      background: #153e3a;
+      color: white;
+      text-decoration: underline;
+    }
+    .agenda { margin: 0; padding: 0 0 0 8px; list-style: none; }
+    .phase {
+      position: relative;
+      padding: 0 0 29px 27px;
+      border-left: 1px solid var(--line);
+      scroll-margin-top: 64px;
+    }
+    .phase::before {
+      content: "";
+      position: absolute;
+      top: .75em;
+      left: -4.5px;
+      width: 8px;
+      height: 8px;
+      background: var(--teal);
+      border-radius: 50%;
+    }
+    .phase:last-child { padding-bottom: 0; border-color: transparent; }
+    .phase > div {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 3px 15px;
+      margin-bottom: 5px;
+    }
+    .phase .phase-date { color: var(--teal); font: 600 .89rem/1.5 var(--mono), var(--sans); }
+    .phase h3 { font-size: 1.14rem; margin: 0; }
+    .tasks { padding-left: 1.25em; color: var(--body); }
+    .tasks li::marker { color: #607c71; }
+    .tasks li + li { margin-top: 2px; }
+    .phase:target h3 { text-decoration: underline; text-underline-offset: .25em; }
+
+    @media (max-width: 600px) {
+      .sheet { padding: 22px 18px 38px; }
+      body { font-size: 16px; }
+      .masthead { align-items: center; }
+      .masthead time { white-space: nowrap; font-size: .78rem; }
+      .toc { gap: 5px 22px; }
+      .lead { font-size: 1.06rem; }
+      .matrix th, .matrix td { padding: 8px 5px; }
+      .matrix th:first-child { width: 25%; }
+      .matrix { font-size: .86rem; }
+      .discussion { padding: 11px 13px; }
+      .calendar { padding-top: 64px; margin: 20px 0 26px; }
+      .arrival { top: 19px; font-size: .71rem; line-height: 15px; text-align: center; }
+      .arrival strong { display: block; }
+      .arrival::before { top: 30px; height: 15px; }
+      .arrival::after { top: 45px; }
+      .month { font-size: .72rem; }
+      .bands a { min-height: 25px; font-size: .68rem; letter-spacing: 0; }
+      .bands .short span { font-size: .62rem; }
+      .bands .after { padding-right: 4px; }
+      .wide-label { display: none; }
+      .phase { padding-left: 19px; }
+    }
+    @media (max-width: 354px) {
+      .bands .short span { display: none; }
+      .bands .short::after { content: "返"; }
+    }
+    @page { size: A4 portrait; margin: 17mm 18mm; }
+    @media print {
+      :root { --paper: white; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { font-size: 12pt; line-height: 1.65; }
+      .sheet { width: 100%; max-width: none; padding: 0; }
+      .masthead { padding-bottom: 2mm; }
+      .masthead h1 { font-size: 13pt; }
+      .masthead time { font-size: 9pt; }
+      .toc { display: none; }
+      .chapter { padding: 4mm 0 0; }
+      .chapter + .chapter { break-before: page; border: 0; padding-top: 0; }
+      .chapter h2 { font-size: 19pt; }
+      .chapter h3 { font-size: 13pt; margin-bottom: 2mm; break-after: avoid; }
+      .section-label, .period, .matrix caption { font-size: 9pt; }
+      .prose p + p { margin-top: 1.5mm; }
+      .lead { font-size: 12pt; margin: 1.8mm 0; }
+      .chapter .current { margin-top: 2mm; padding: 2mm 3mm; font-size: 10pt; }
+      .part { margin-top: 5mm; break-inside: avoid; }
+      .learning { break-before: page; margin-top: 0; }
+      .matrix { margin: 3mm 0; font-size: 11pt; break-inside: avoid; }
+      .matrix th, .matrix td { padding: 1.5mm 2.5mm; }
+      .discussion { margin-top: 3mm; padding: 2mm 3mm; break-inside: avoid; }
+      .discussion h3 { font-size: 11pt; }
+      .course-name { font-size: 15pt; }
+      .phase { padding-bottom: 4mm; break-inside: avoid; }
+      .phase h3 { font-size: 12pt; }
+      .phase .phase-date { font-size: 9pt; }
+      .tasks li + li { margin-top: 0; }
+      p { orphans: 2; widows: 2; }
+    }
+    @media (forced-colors: active) {
+      .arrival::after, .phase::before { border: 1px solid CanvasText; }
+      .bands a { border: 1px solid LinkText; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead">
+      <h1>碩士論文計畫討論</h1>
+      <time datetime="2026-12">2026 年 12 月</time>
+    </header>
+    <nav class="toc" aria-label="討論主題">
+      <a href="#proposal">碩論提案</a>
+      <a href="#cajal">CAJAL 課程</a>
+      <a href="#schedule">實驗時程</a>
+    </nav>
+
+    <main>
+      <section class="chapter" id="proposal" aria-labelledby="research-question">
+        <p class="section-label">碩論提案 · 暫定題目</p>
+        <h2 id="research-question">果蠅倒立時，腦內如何編碼航向？</h2>
+        <div class="prose">
+          <p class="lead">果蠅從葉面爬到葉背，身體相對於重力翻轉了 180°。我們想知道，牠還能不能維持學過的方向，以及腦內代表航向的活動峰在翻轉後會怎麼變。</p>
+          <p>小鼠的頭部方向細胞支持傾斜方位角（tilted azimuth, TA）編碼。在這套座標中，可以把地球水平面的羅盤想成順著頭部一起傾斜，藉此描述頭部平面內的航向。到完全倒立時，水平羅盤可以沿不同軸翻到頭部平面，方位的對應失去唯一解。大鼠倒掛行走時，部分細胞也會失去方向調諧。 <a class="reading-link" href="https://doi.org/10.1038/s41467-020-15566-5" target="_blank" rel="noopener noreferrer">Angelaki 等（2020）</a>、<a class="reading-link" href="https://doi.org/10.1523/JNEUROSCI.3511-04.2005" target="_blank" rel="noopener noreferrer">Calton 與 Taube（2005）</a></p>
+          <p>在正立行走的果蠅腦內，橢球體（ellipsoid body, EB）環上的活動峰（activity bump）會隨航向移動。我們預測<strong>正立時能辨認出跟隨航向的活動峰，完全倒立時則偵測不到清楚的峰。</strong>另一種可能是峰仍在，卻開始漂移，或改在環上的另一個位置代表同一方位。逐幀量測能把這幾種結果分開。 <a class="reading-link" href="https://doi.org/10.1038/nature14446" target="_blank" rel="noopener noreferrer">Seelig 與 Jayaraman（2015）</a></p>
+
+          <div class="part">
+            <h3>一、把氣流浮球改成能倒立操作的鐵氟龍支撐</h3>
+            <p>用三點聚四氟乙烯（polytetrafluoroethylene, PTFE，俗稱鐵氟龍）支撐球體，讓它在整組支架翻轉後仍能自由轉動。先在正立與倒立時人工推球，核對相機算出的轉向、角度和螢幕上亮條的位移。若球碰到上蓋或卡在接點，先調整球窩間隙，再讓果蠅上球。</p>
+          </div>
+
+          <div class="part">
+            <h3>二、用顯微鏡錄影確認果蠅確實能走球</h3>
+            <p>將足部與球接觸時的側面影像和球面追蹤同步，逐段標出連續步行、原地轉向、腳滑或球卡住的情形。每隻統計行走時間比例、步行段長度與走速，再看左右移動的光柵能否引起同向轉動。先在正立時和氣流浮球比較，接著用同樣的方法評估倒立。</p>
+            <p class="current"><strong>目前進度</strong>　11/30–12/3 共 16 隻果蠅，其中 12 隻達到預設行走門檻（各試次行走比例的中位數至少 30%）。光柵組 4 隻中有 3 隻平均順著光柵轉。10 月另有一隻倒立果蠅，30 次試驗的淨轉向全偏同一側，下一輪需先核對支撐摩擦和轉向記錄。</p>
+          </div>
+
+          <div class="part learning">
+            <h3>三、用獎勵比較正立與倒立的角度學習</h3>
+            <p>先量果蠅自然偏好的地標角度，再把單一亮條的某一段方位設為目標區。果蠅把亮條帶進目標區時，以紅光活化獎勵相關神經元。撤去獎勵後，計算每隻果蠅在目標區的停留比例比訓練前改變多少。跨姿態測試同時保留實際偏好角，以辨認翻轉後移到另一方位的學習表現。</p>
+            <table class="matrix">
+              <caption>訓練姿態 × 無獎勵測試姿態</caption>
+              <thead><tr><th scope="col">訓練姿態</th><th scope="col">正立測試</th><th scope="col">倒立測試</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">正立訓練</th><td>正立時能否學會目標角？</td><td>正立學到的角度能否帶到倒立？</td></tr>
+                <tr><th scope="row">倒立訓練</th><td>倒立學到的角度能否帶回正立？</td><td>倒立時能否學會目標角？</td></tr>
+              </tbody>
+            </table>
+            <p>左右目標在個體間配平。同姿態組也做相同的取放操作。另設配對對照，讓另一隻果蠅收到完全相同的紅光時序，但給光時間與牠自己的轉向無關。</p>
+          </div>
+
+          <div class="part">
+            <h3>四、量出正立與倒立時 EB 活動峰的強度和位置</h3>
+            <p>用雙光子鈣成像（two-photon calcium imaging）或 lightsheet實驗（light-sheet fluorescence microscopy）同步記錄 EB 活動、球的轉動與亮條方位。用正立資料和打亂對照訂出可辨認活動峰的門檻，再套用到倒立資料。每隻比較行走時可辨峰的時間比例、峰強度，以及峰相對於地標的角度差。</p>
+            <p>若倒立時峰減弱或消失，先檢查 EB 是否仍在焦面內、整體螢光是否清楚，並核對當時果蠅有沒有在走。若峰仍清楚但位置漂移，逐幀記錄其相位。翻回正立後再做一次相同量測，檢查活動峰能否恢復。</p>
+          </div>
+
+          <aside class="discussion" aria-labelledby="scope-question">
+            <h3 id="scope-question">下一步比較不同的翻轉角度與路徑</h3>
+            <p>先沿同一條軸逐步傾斜。選擇 TA 與「只累加身體平面內轉角」兩種模型預測不同的中間角度，比較哪一個更能預測活動峰的位置。之後改變翻轉方式，例如側滾（roll）或俯仰（pitch）。要測「怎麼翻」本身的影響，兩條路徑需從相同起點出發，停在相同的頭部姿態與地標方位，再比較活動峰是否回到相同位置。</p>
+            <p>若日後要找類似位置細胞（place cell）或網格細胞（grid cell）的空間表徵，下一步需讓果蠅沿不同路徑重訪同一地點，同步記錄位置與神經活動。</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="chapter" id="cajal" aria-labelledby="course-heading">
+        <h2 id="course-heading">CAJAL 成像課程</h2>
+        <p class="course-name" lang="en">Advanced Imaging in Neuroscience</p>
+        <div class="prose course-copy">
+          <p>CAJAL 是歐洲的神經科學進階實作訓練計畫。這門課學習用顯微成像觀察神經細胞的結構與活動，涵蓋 lightsheet、雙光子鈣成像與超解析顯微術。</p>
+          <p>課程以現場小組實驗為主，從準備樣本、顯微鏡取像做到影像分析，搭配研究人員的專題講座。 <a class="reading-link" href="https://cajal-training.org/on-site/advanced-imaging-techniques/" target="_blank" rel="noopener noreferrer">官方課程介紹</a></p>
+        </div>
+      </section>
+
+      <section class="chapter schedule" id="schedule" aria-labelledby="schedule-heading">
+        <div class="schedule-head">
+          <h2 id="schedule-heading">實驗時程</h2>
+          <p class="period">2026 年 12 月 — 2027 年 2 月以後</p>
+        </div>
+        <figure class="calendar" aria-label="實驗與預計到貨時程">
+          <span class="month dec" aria-hidden="true">12 月</span>
+          <span class="month jan" aria-hidden="true">1 月</span>
+          <span class="month feb" aria-hidden="true">2 月</span>
+          <p class="arrival holder-arrival"><strong>1 月初</strong> 倒立 holder 預計到貨</p>
+          <p class="arrival atr-arrival"><strong>2 月初</strong> ATR 預計到貨</p>
+          <nav class="bands" aria-label="依實驗階段跳轉">
+            <a href="#before" aria-label="出國前，12 月 5 日至 1 月 8 日">出國前</a>
+            <a class="away" href="#korea" aria-label="韓國，1 月 9 日至 1 月 17 日">韓國</a>
+            <a class="short" href="#between" aria-label="韓國返台當週，1 月 18 日至 1 月 22 日"><span>返台</span></a>
+            <a class="away" href="#usa" aria-label="美國，1 月 23 日至 2 月 13 日">美國</a>
+            <a class="after" href="#home" aria-label="美國返台後，2 月 13 日後">返台<span class="wide-label">後</span></a>
+          </nav>
+        </figure>
+
+        <ol class="agenda">
+          <li class="phase" id="before" tabindex="-1">
+            <div>
+              <p class="phase-date"><time datetime="2026-12-05">12/5</time>–<time datetime="2027-01-08">1/8</time></p>
+              <h3>出國前</h3>
+            </div>
+            <ul class="tasks">
+              <li>黏蠅零件正在列印，印好後組裝、試黏。</li>
+              <li>用原本的 holder 做 lightsheet實驗，測試能否調整角度。</li>
+              <li>加做正立光柵與一維實驗，完成光柵資料分析。</li>
+              <li>帶學弟多跑幾次浮球實驗，再試倒立。</li>
+              <li>和 Geonil 討論怎麼改 holder。</li>
+              <li>修好紅光接線。</li>
+            </ul>
+          </li>
+          <li class="phase" id="korea" tabindex="-1">
+            <div>
+              <p class="phase-date"><time datetime="2027-01-09">1/9</time>–<time datetime="2027-01-17">1/17</time></p>
+              <h3>在韓國</h3>
+            </div>
+            <ul class="tasks">
+              <li>我在韓國做雙光子實驗。</li>
+              <li>學弟在台灣跑倒立一維實驗，同步錄影。</li>
+            </ul>
+          </li>
+          <li class="phase" id="between" tabindex="-1">
+            <div>
+              <p class="phase-date"><time datetime="2027-01-18">1/18</time>–<time datetime="2027-01-22">1/22</time></p>
+              <h3>韓國返台當週</h3>
+            </div>
+            <ul class="tasks">
+              <li>報告在韓國學到的方法與實驗進度。</li>
+              <li>試做倒立光柵實驗。</li>
+              <li>決定後續成像是否從 lightsheet 改回雙光子。</li>
+            </ul>
+          </li>
+          <li class="phase" id="usa" tabindex="-1">
+            <div>
+              <p class="phase-date"><time datetime="2027-01-23">1/23</time>–<time datetime="2027-02-13">2/13</time></p>
+              <h3>在美國</h3>
+            </div>
+            <ul class="tasks">
+              <li>分析這段時間累積的實驗結果。</li>
+              <li>準備返台後的實驗。</li>
+            </ul>
+          </li>
+          <li class="phase" id="home" tabindex="-1">
+            <div>
+              <p class="phase-date"><time datetime="2027-02-13">2/13</time> 後</p>
+              <h3>美國返台後</h3>
+            </div>
+            <ul class="tasks">
+              <li>完成正立與倒立兩種姿態的光柵及一維實驗。</li>
+              <li>配好 ATR 後，開始測正立與倒立的獎勵學習。</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
