@@ -1,0 +1,306 @@
+[
+  {
+    "id": 1,
+    "authors": "Loesche & Reiser",
+    "year": 2021,
+    "journal": "Frontiers in Behavioral Neuroscience",
+    "title": "An Inexpensive, High-Precision, Modular Spherical Treadmill Setup Optimized for Drosophila Experiments",
+    "doi": "10.3389/fnbeh.2021.689573",
+    "url": "https://www.frontiersin.org/journals/behavioral-neuroscience/articles/10.3389/fnbeh.2021.689573/full",
+    "location": "Fig. 1、4、5A–F",
+    "kinds": [
+      "grid"
+    ],
+    "design": "球上行走，開迴路左右移動光柵。改變時間頻率，另在固定頻率改變空間週期。以已知運動和顯示量測另做儀器驗證。",
+    "finding": "Fig. 5B 先畫單隻多次刺激對齊的轉速時程，再對齊左右方向、跨隻平均，畫調諧曲線。對稱刺激引出近似對稱的轉向，反應隨頻率上升至約 4 Hz，最快刺激受顯示刷新限制。",
+    "application": "前兩區顯示 1 Hz 兩個方向的刺激對齊有號轉速與六個頻率的移動期間的實測順向轉速。原文 3 秒、90° 空間週期，本地 5 秒、36°、0.17–1 Hz，未涵蓋其完整調諧。在同試次、同速度、同隨機區塊內比對順逆向刺激，檢定實測轉速。"
+  },
+  {
+    "id": 2,
+    "authors": "Green et al.",
+    "year": 2019,
+    "journal": "Nature Neuroscience",
+    "title": "A neural heading estimate is compared with an internal goal to guide oriented navigation",
+    "doi": "10.1038/s41593-019-0444-x",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7688015/",
+    "location": "Fig. 1b–d、2、3；Supplementary Fig. 1",
+    "kinds": [
+      "light"
+    ],
+    "design": "球上步行時可控制單一亮條。比較地標可見與黑暗中的航向，並在另一些試次中瞬移地標，檢查是否主動回到先前航向。",
+    "finding": "將前進速度至少 0.5 mm/s 的航向投為單位向量，60 秒窗每秒滑動，向量方向和長度同畫於極座標。可見地標時能在任意角直行；位移後的修正轉向則另以跳前角度、角誤差與轉速量化。",
+    "application": "逐 trial 取 60 秒行走向量。另在 5、10、20、40、60 秒窗每秒滑動，排除前進 <0.5 mm/s 的時點，先試次、後果蠅等權。OFF 僅 20 秒，另列本地 20 秒 ON/OFF 配對與偏好角差。"
+  },
+  {
+    "id": 3,
+    "authors": "Groschner et al.",
+    "year": 2022,
+    "journal": "Nature",
+    "title": "A biophysical account of multiplication by a single neuron",
+    "doi": "10.1038/s41586-022-04428-3",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8891015/",
+    "location": "Fig. 5g–i、Extended Data Fig. 10；Methods, Behavioural experiments",
+    "kinds": [
+      "dark",
+      "random"
+    ],
+    "design": "T4 細胞生理、模型與基因干預之外，行為測試另設 10° 暗條、全周隨機起點、閉迴路 20 秒。主實驗 180 試次，略去前 40 次。",
+    "finding": "每試次以 5° 分箱，前方中央 60°（±30°）加總後在每隻內平均。合格試次前進至少 4 mm/s，主圖每隻至少 50 次，特定補圖至少 20 次，另排除平均有號轉速偏差 >10°/s 的果蠅。對照組朝前，特定 T4/T5 GluClα 下調組接近機率基準。",
+    "application": "前兩區按各 trial 前 20 秒的逐幀方位累積 5° 分箱，畫全部試次及平均前進 ≥4 mm/s 試次的分布，另列前方 ±30° 與本地 60 秒同起點打亂。條寬 18°、每隻 10 次；起點為 0° 或 ±90°，無隻數可完整符合原作主圖的試次門檻。"
+  },
+  {
+    "id": 4,
+    "authors": "Bahl et al.",
+    "year": 2013,
+    "journal": "Nature Neuroscience",
+    "title": "Object tracking in motion-blind flies",
+    "doi": "10.1038/nn.3386",
+    "url": "https://d-nb.info/1333191847/34",
+    "location": "Fig. 1b–i、2–5；Online Methods",
+    "kinds": [
+      "grid",
+      "dark",
+      "random"
+    ],
+    "design": "分別做大視野運動與單一黑條追蹤。閉迴路用灰背景、10° 黑條，從全周隨機位置開始，控制 20 秒；另用開迴路把位置反應與局部運動反應拆開。",
+    "finding": "Fig. 1 畫條中心的方位分布與前方 ±10° 的比例（均勻時 5.6%）。原文將資料降至 20 Hz，以 5° 分箱，並依整場走速與偏轉門檻納入。阻斷 T4/T5 使視動轉向消失，黑條 fixation 減弱但仍可出現，支持位置和運動兩種輸入。",
+    "application": "將每個 trial 前 20 秒的有效方位作 20 Hz 圓周插值、5° 分箱，積分 ±10°，再逐隻等權。另列全場平均平移速度 ≥1 mm/s 且平均有號轉速在 ±10°/s 內的本地納入名單，並提供改用有號前進速度時的敏感度。固定起點與 ±90° 起點均與原作不同。"
+  },
+  {
+    "id": 5,
+    "authors": "Creamer, Mano & Clark",
+    "year": 2018,
+    "journal": "Neuron",
+    "title": "Visual Control of Walking Speed in Drosophila",
+    "doi": "10.1016/j.neuron.2018.10.028",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6405217/",
+    "location": "Fig. 1；時空頻率與速度調諧分析",
+    "kinds": [
+      "grid"
+    ],
+    "design": "在球上量前進和轉向，跨越多種光流方向、空間週期與時間頻率，檢查同一角速度在不同紋理下是否有相似效應。",
+    "finding": "比較刺激對齊的走速變化及調諧曲線。視覺運動可造成減速，前進減速較受圖樣速度調諧；旋轉轉向具有不同的調諧。",
+    "application": "額外計算每段前 5 秒靜止減去後 5 秒移動的有號前進速度，保留停步時間。正值表示減速。本批只有單一空間週期的旋轉光柵，無法把時間頻率與角速度的效應分開。"
+  },
+  {
+    "id": 6,
+    "authors": "Collie et al.",
+    "year": 2026,
+    "journal": "Neuron",
+    "title": "Specialized parallel pathways for adaptive control of visual object pursuit",
+    "doi": "10.1016/j.neuron.2026.01.001",
+    "url": "https://wilson.hms.harvard.edu/publication/specialized-parallel-pathways-adaptive-control-visual-object-pursuit",
+    "location": "Fig. 1D–E、3、5A–D、6",
+    "kinds": [
+      "dark",
+      "random"
+    ],
+    "design": "開／閉迴路物體追逐，雄蠅刺激 P1、雌蠅刺激 aIPg。Fig. 1 以 >1 mm/s 取行走時段。Fig. 5 在追逐時比較前進速度最高與最低三分之一，另以 ±60° 途中跳位測修正。",
+    "finding": "快跑時目標更靠近中線，前方視野內旋轉速度對目標偏角的斜率增加。整合方向、視野位置與神經操弄後，原作區分了中央視野可調增益與周邊路徑。",
+    "application": "逐隻重算慢／快走時的絕對條位置中位數與 |偏角|<60° 位置–轉速斜率，並看其後 250 ms 的轉向。本批雌蠅控制單條，沒有追逐目標擾動或喚起操弄，因此這些是可比較的運動量。"
+  },
+  {
+    "id": 7,
+    "authors": "Haberkern et al.",
+    "year": 2019,
+    "journal": "Current Biology",
+    "title": "Visually Guided Behavior and Optogenetically Induced Learning in Head-Fixed Flies Exploring a Virtual Landscape",
+    "doi": "10.1016/j.cub.2019.04.033",
+    "url": "https://bahanonu.com/publications/pdf/Haberkern_2019_1-s2.0-S0960982219304312-main.pdf",
+    "location": "Fig. 2、3D–G、S3；STAR Methods",
+    "kinds": [
+      "light",
+      "dark",
+      "random"
+    ],
+    "design": "比較 1D 條紋與 2D 地標環境。在 VR 以平移速度 >2 mm/s 判為移動，一個 trial 有 >20% 時間移動才進入定向分析；另以熱感覺或糖感覺神經元的活化研究經驗效應。",
+    "finding": "相對角以 20° 分箱。先作單峰 von Mises 擬合（KS p>0.1、κ>0.5），PVA 長度 >0.5 亦可列入單峰；再對剩餘者檢查雙峰。暗條常在前方，亮條的選角散佈較廣。",
+    "application": "實算移動門檻、20° 方位分布、全時及移動時 PVA，另對單峰／雙峰作本地擬合。逐隻列各類試次數，逐 test 可查峰角、κ 與擬合 p。60 秒的本地試次短於原作，擬合的每秒取樣、重抽校準與邊界處理均明列。"
+  },
+  {
+    "id": 8,
+    "authors": "Seelig et al.",
+    "year": 2010,
+    "journal": "Nature Methods",
+    "title": "Two-photon calcium imaging from head-fixed Drosophila during optomotor walking behavior",
+    "doi": "10.1038/nmeth.1468",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2945246/",
+    "location": "Fig. 3a–d；Data analysis: Optomotor behavior",
+    "kinds": [
+      "grid"
+    ],
+    "design": "頭部固定行走，交替顯示左右移動的圖樣，同步量球的旋轉和運動敏感神經元的鈣反應，另以對照排查腦運動造成的螢光變化。",
+    "finding": "以左右刺激時有號轉速之差，除以兩條件絕對轉速總和，得到 OI。先看個體重複反應，再看跨隻分布。兩套程序平均 OI 約 0.48、0.45；原文沒有以這兩個群體平均定義合格個體。",
+    "application": "依逐幀轉角實算 3 個 trial 的 OI，再給各隻等權。OI>0 僅表示淨順向。列出各 trial 的 OI，與隨機排程配對檢定並讀；目前只有球運動，無同步鈣訊號。"
+  },
+  {
+    "id": 9,
+    "authors": "Mano et al.",
+    "year": 2023,
+    "journal": "eLife",
+    "title": "Long-timescale anti-directional rotation in Drosophila optomotor behavior",
+    "doi": "10.7554/eLife.86076",
+    "url": "https://elifesciences.org/articles/86076/figures",
+    "location": "Fig. 1a–c、2a–b",
+    "kinds": [
+      "grid"
+    ],
+    "design": "比較漂移 5 秒的正弦光柵，操弄對比、空間週期及時間頻率。先把順逆時針反應對齊，再比較起動後前 0.5 秒與末 4 秒。",
+    "finding": "在部分高對比、慢速條件下，早期順向反應數秒後減弱或反向。晚段逆轉依刺激條件而變，並非所有果蠅都應始終順向。",
+    "application": "本批在 1 Hz（36°/s、36° 週期）取相同兩窗的實測順向轉速。逐隻列出早期正、晚期負的時序。顯示對比未在本批校光或系統性改變，無法歸因於原作的適應機制。"
+  },
+  {
+    "id": 10,
+    "authors": "Moore et al.",
+    "year": 2014,
+    "journal": "Journal of Neuroscience Methods",
+    "title": "FicTrac: A visual method for tracking spherical motion and generating fictive animal paths",
+    "doi": "10.1016/j.jneumeth.2014.01.010",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24491637/",
+    "location": "追蹤方法、已知運動驗證與虛擬軌跡比較",
+    "kinds": [
+      "system"
+    ],
+    "design": "以相機影像和球表面圖樣估計三維旋轉，轉換到動物座標、重建路徑，並比較追蹤方法。另以視覺定向展示系統用途。",
+    "finding": "在其測試條件，FicTrac 的路徑重建比光學滑鼠方式準確。球的已知運動與獨立參照用於驗證量測誤差。",
+    "application": "本批記錄 DIS 推估的球位移。可檢查追蹤時間、左右可轉及顯示回報；缺同一段球運動的獨立真值，不以果蠅行為判定 DIS 精度或與 FicTrac 等效。"
+  },
+  {
+    "id": 11,
+    "authors": "Seelig & Jayaraman",
+    "year": 2015,
+    "journal": "Nature",
+    "title": "Neural dynamics for landmark orientation and angular path integration",
+    "doi": "10.1038/nature14446",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4704792/",
+    "location": "Fig. 1–3；地標與黑暗條件",
+    "kinds": [
+      "light",
+      "posture"
+    ],
+    "design": "行走果蠅看視覺地標並經歷黑暗，同步量橢球體環狀神經群體活動與球轉角，追蹤群體活動峰的位置。",
+    "finding": "比較地標角、神經群體相位、兩者的相對位移；黑暗中再以累積自我轉角檢查漂移。群體活動可結合地標與自我運動訊息，在黑暗中追蹤航向。",
+    "application": "可列亮條 ON/OFF 的行為偏好角差與隨機重配比較。關燈後的虛擬條角由球轉動推算，無神經群體相位。行為 R₁ 無法代替神經活動峰的讀出。"
+  },
+  {
+    "id": 12,
+    "authors": "Silies et al.",
+    "year": 2013,
+    "journal": "Neuron",
+    "title": "Modular Use of Peripheral Input Channels Tunes Motion-Detecting Circuitry",
+    "doi": "10.1016/j.neuron.2013.04.029",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3713415/",
+    "location": "Fig. 5–6、8–9",
+    "kinds": [
+      "grid"
+    ],
+    "design": "分別改變亮、暗邊緣與運動刺激，對 L1、L2、L3 輸入作基因操弄，分別量行走果蠅的轉向和前進速度。",
+    "finding": "亮、暗邊緣依賴不同組合的輸入。轉向與走速調節亦可依賴不同輸入組合，因此兩項行為需分讀。",
+    "application": "同一隻光柵果蠅並列順向轉速和移動前後的前進速度。這批無邊緣極性分離與基因型對照，因此可比較行為讀出，無法為單隻判定通路機制。"
+  },
+  {
+    "id": 13,
+    "authors": "Mathejczyk & Wernet",
+    "year": 2020,
+    "journal": "Journal of Neuroscience Methods",
+    "title": "Modular assays for the quantitative study of visually guided navigation in both flying and walking flies",
+    "doi": "10.1016/j.jneumeth.2020.108747",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32339523/",
+    "location": "模組化 arena 與視覺刺激驗證實驗",
+    "kinds": [
+      "grid",
+      "system"
+    ],
+    "design": "建立可配置的飛行 arena 和球上步行裝置，分別展示移動條紋與改變線性偏振紫外光方向的刺激。",
+    "finding": "兩類裝置能誘出可量化的視覺定向反應。文章以具體刺激與行為驗證裝置用途，沒有通用的單隻行走正常值。",
+    "application": "本地僅以移動光柵順向反應作功能對照。裝置圖、顯示命令回報、轉向讀出分開呈現。缺偏振光程序與飛行紀錄。"
+  },
+  {
+    "id": 14,
+    "authors": "Dan et al.",
+    "year": 2024,
+    "journal": "Neuron",
+    "title": "A neural circuit architecture for rapid learning in goal-directed navigation",
+    "doi": "10.1016/j.neuron.2024.04.036",
+    "url": "https://doi.org/10.1016/j.neuron.2024.04.036",
+    "location": "Fig. 1C–K、3；訓練與探測",
+    "kinds": [
+      "light",
+      "dark",
+      "random"
+    ],
+    "design": "繫留飛行，視野兩個對向區域在訓練期有熱懲罰，另外兩區安全。比較訓練前、訓練期，以及移除懲罰後的偏好，並結合模型與神經操弄。",
+    "finding": "看停留於安全方位的時間與個體偏好強度。頭方向系統及可塑的目標表徵支持快速學會避開受罰方位。",
+    "application": "現有重複暗條試次可做前、中、後期與每隻的斜率。缺安全區指派、條件性增強與無增強 probe，重複 trial 間的改變只作經驗趨勢。"
+  },
+  {
+    "id": 15,
+    "authors": "Green et al.",
+    "year": 2017,
+    "journal": "Nature",
+    "title": "A neural circuit architecture for angular integration in Drosophila",
+    "doi": "10.1038/nature22343",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6320684/",
+    "location": "Fig. 2–3；轉向起點與相位分析",
+    "kinds": [
+      "light",
+      "posture"
+    ],
+    "design": "在單條或黑暗中量球的角速度、左右橋區 P-EN 神經活動及 E-PG 相位。將左、右轉向起點對齊並比較神經訊號的先後。",
+    "finding": "左右活動差隨有號轉速改變。P-EN1 與 P-EN2 的活動峰對旋轉中的 E-PG 相位有不同時間關係，支持角度更新的迴路模型。",
+    "application": "可計算正、反轉動及共同暗窗的連續轉角。歷史正立／倒立組未同步測量左右橋區訊號，姿態組也非逐隻配對，無法檢驗神經積分機制。"
+  },
+  {
+    "id": 16,
+    "authors": "Fisher et al.",
+    "year": 2019,
+    "journal": "Nature",
+    "title": "Sensorimotor experience remaps visual input to a heading-direction network",
+    "doi": "10.1038/s41586-019-1772-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7753972/",
+    "location": "Fig. 4–5；單線索／雙線索訓練與探測",
+    "kinds": [
+      "light",
+      "posture"
+    ],
+    "design": "在閉迴路用一個或兩個相同地標訓練，並在前後以不同位置閃現的視覺線索探測單細胞接受野。",
+    "finding": "比較訓練前後的航向調諧、視覺接受野及 E-PG 群體活動峰。視覺與自身旋轉的關係可重塑地標與指南針相位的對應。",
+    "application": "歷史雙亮條可用倍角 R₂ 描述軸向定向，需配合條紋軸位置解讀。當前未在同隻上做線索重映射訓練、接受野探測與神經記錄。"
+  },
+  {
+    "id": 17,
+    "authors": "Paulk et al.",
+    "year": 2015,
+    "journal": "Journal of Neuroscience",
+    "title": "Closed-Loop Behavioral Control Increases Coherence in the Fly Brain",
+    "doi": "10.1523/JNEUROSCI.0691-15.2015",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6605338/",
+    "location": "Fig. 1、5；Table 1、closed loop / replay",
+    "kinds": [
+      "light",
+      "dark",
+      "random"
+    ],
+    "design": "先讓步行果蠅閉迴路控制帶頻率標記的視覺物體，再向同隻重播同一段視覺序列，並以多點電極量腦內反應。",
+    "finding": "比較相同刺激在主動控制與重播的誘發反應、步行狀態及區域間 LFP coherence。部分訊號強度相似，但主動控制時的腦區間同步性增加。",
+    "application": "光柵開迴路使用另一種刺激及不同個體，不能充當單條的同刺激 replay。可展示閉迴路方位分布，無法判定主動控制引起的腦區相干性變化。"
+  },
+  {
+    "id": 18,
+    "authors": "Grabowska et al.",
+    "year": 2020,
+    "journal": "PNAS",
+    "title": "Oscillations in the central brain of Drosophila are phase locked to attended visual features",
+    "doi": "10.1073/pnas.2010749117",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7703559/",
+    "location": "Fig. 1；Behavioral fixation、神經頻率標記",
+    "kinds": [
+      "light",
+      "dark",
+      "random"
+    ],
+    "design": "在閉迴路呈現相隔 180° 的視覺物體，變更物體特徵，並引入左右 60° 位移。以中央 60° 視野及帶頻率標記的刺激評估偏好和注意。",
+    "finding": "較大的吸引性物體與較小的迴避性物體引出不同偏好；用 5.9 與 6.6 Hz 標記可分讀兩物的神經反應。內源振盪與被注意刺激的相位有關，同一任務中的物體選擇提供關鍵對照。",
+    "application": "我們也能量前方 ±30°，但單一寬度、單一物體的前方停留無法測量兩物競爭、最佳 bar 寬或注意力。10 月雙條姿態試驗也未使用該頻率標記設計。"
+  }
+]

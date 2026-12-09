@@ -1,0 +1,68 @@
+#new-bars {
+  --bar-ink: #233b36;
+  --bar-muted: #526760;
+  --bar-grid: #dce5df;
+  --bar-on: #126e66;
+  --bar-off: #a14d2e;
+  color: var(--bar-ink);
+  min-width: 0;
+}
+#new-bars .bar-toolbar, #new-bars .bar-legend, #new-bars .bar-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .55rem 1.1rem;
+}
+#new-bars .bar-toolbar {margin: .6rem 0 1rem}
+#new-bars .bar-toolbar label {display: grid; gap: .25rem; font-size: .88rem; font-weight: 600}
+#new-bars .bar-toolbar select, #new-bars .bar-toolbar button {
+  border: 1px solid #a8b9b0; border-radius: .35rem; color: var(--bar-ink);
+  background: #fff; font: inherit; min-height: 2.4rem; padding: .25rem .65rem;
+}
+#new-bars .bar-toolbar button {cursor: pointer; min-width: 2.4rem; font-size: 1rem}
+#new-bars .bar-toolbar button:disabled {opacity: .4; cursor: default}
+#new-bars .bar-stepper {gap: .3rem}
+#new-bars .bar-legend {align-items: center; font-size: .84rem; color: var(--bar-muted)}
+#new-bars .bar-key {display: inline-flex; align-items: center; gap: .35rem}
+#new-bars .bar-key::before {content: ""; width: 1.35rem; border-top: 2.5px solid var(--bar-on)}
+#new-bars .bar-key.off::before {border-top: 2.5px dashed var(--bar-off)}
+#new-bars .bar-views {display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); gap: .85rem; margin: .7rem 0}
+#new-bars .bar-views figure {margin: 0; min-width: 0; background: #fff; padding: .6rem; border: 1px solid var(--bar-grid); border-radius: .45rem}
+#new-bars .bar-views h4 {margin: .2rem .5rem .35rem; font-size: 1rem; color: var(--bar-ink)}
+#new-bars .bar-plot {display: block; width: 100%; height: auto}
+#new-bars .bar-plot text {fill: var(--bar-muted); font: 12px system-ui,"Microsoft JhengHei",sans-serif}
+#new-bars .bar-plot .bar-phase {font-size: 11px; font-weight: 650}
+#new-bars .bar-plot .bar-gridline {stroke: var(--bar-grid); stroke-width: 1}
+#new-bars .bar-plot .bar-axis {stroke: #71857c; stroke-width: 1.15}
+#new-bars .bar-plot .bar-on-line, #new-bars .bar-plot .bar-off-line {
+  fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+#new-bars .bar-on-line {stroke: var(--bar-on)}
+#new-bars .bar-off-line {stroke: var(--bar-off); stroke-dasharray: 4 3}
+#new-bars .bar-views figcaption, #new-bars .bar-method {margin: .3rem .3rem 0; color: var(--bar-muted); font-size: .83rem}
+#new-bars .bar-table-scroll {max-width: 100%; overflow-x: auto}
+#new-bars table {width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .89rem}
+#new-bars th, #new-bars td {border-bottom: 1px solid var(--bar-grid); padding: .42rem .55rem; text-align: right; white-space: nowrap}
+#new-bars th:first-child {text-align: left}
+#new-bars thead th {background: #f2f6f3; color: var(--bar-ink)}
+#new-bars .bar-method {margin-top: .65rem}
+#new-bars [hidden] {display:none}
+#new-bars .bar-modes {display:flex;flex-wrap:wrap;gap:.35rem;border-bottom:1px solid var(--bar-grid);padding-bottom:.65rem;margin-bottom:.7rem}
+#new-bars .bar-modes button {background:#f4f7f4;color:var(--bar-ink);font:inherit;font-size:.88rem;font-weight:650;border:1px solid #b8c7be;padding:.4rem .75rem;border-radius:.4rem;cursor:pointer}
+#new-bars .bar-modes button[aria-pressed="true"] {background:#17685c;color:white;border-color:#17685c}
+#new-bars .bar-workpane {min-width:0}
+#new-bars .bar-extra {margin-top:.85rem}
+#new-bars .bar-workpane > h4 {margin:.8rem .2rem .4rem}
+#new-bars .bar-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+#new-bars .bar-minis {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin-top:.7rem}
+#new-bars .bar-minis button {background:white;border:1px solid var(--bar-grid);border-radius:.3rem;cursor:pointer;color:var(--bar-muted);padding:.16rem}
+#new-bars .bar-minis button:hover {border-color:var(--bar-on)}
+#new-bars .bar-minis svg {display:block;width:100%;max-height:154px}
+#new-bars .bar-minis svg text {fill:var(--bar-muted);font:10px system-ui,sans-serif}
+#new-bars .bar-minis polyline {fill:none;stroke-width:1.35px}
+#new-bars .bar-minis .bar-off-line {stroke-dasharray:2.5 1.5}
+@media(max-width: 720px) {
+  #new-bars .bar-views, #new-bars .bar-pair {grid-template-columns: minmax(0,1fr)}
+  #new-bars .bar-minis {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #new-bars .bar-toolbar {gap: .5rem .7rem}
+}

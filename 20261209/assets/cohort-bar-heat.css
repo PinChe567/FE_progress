@@ -1,0 +1,12 @@
+.cbh-root{margin-block:20px 12px;min-width:0}
+.cbh-tools,.cbh-legend,.cbh-source{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-block:9px;font-size:.88rem;color:var(--muted)}
+.cbh-tools label{font-weight:600}
+.cbh-tools select{font:inherit;padding:3px 6px;border:1px solid #a7b9af;border-radius:5px;color:var(--ink);background:#fff}
+.cbh-legend span{display:inline-flex;align-items:center;gap:4px}
+.cbh-legend i{width:14px;height:12px;border:1px solid #c4d0c9;border-radius:2px}
+.cbh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cbh-figure{min-width:0;border:1px solid var(--line);border-radius:7px;padding:9px;background:#fff}
+.cbh-figure figcaption{font-size:.88rem;font-weight:700}
+.cbh-figure svg{display:block;width:100%;font:13px 'Microsoft JhengHei',Arial,sans-serif;fill:#31473e}
+.cbh-readout{color:var(--muted);font-size:.81rem;min-height:1.5em}
+@media(max-width:760px){.cbh-grid{grid-template-columns:minmax(0,1fr)}.cbh-legend{gap:5px 9px}}

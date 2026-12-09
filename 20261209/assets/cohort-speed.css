@@ -1,0 +1,20 @@
+.cs-view { min-width:0; margin:24px 0 20px; }
+.cs-pickers { display:flex; flex-wrap:wrap; gap:9px 20px; margin:12px 0 18px; }
+.cs-pickers label { font-size:.91rem; font-weight:650; }
+.cs-pickers select { max-width:100%; padding:3px 5px; font:inherit; color:var(--ink); }
+.cs-view h4 { margin:12px 0 7px; }
+.cs-facets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:8px; }
+.cs-card { min-width:0; border:1px solid var(--line); padding:8px; border-radius:6px; background:white; }
+.cs-card figcaption { font-size:.88rem; line-height:1.55; color:var(--muted); }
+.cs-card svg { display:block; width:100%; max-height:212px; }
+.cs-view svg text { fill:var(--muted); font:11px "Microsoft JhengHei",sans-serif; }
+.cs-gridline { stroke:#d5e0da; stroke-width:1; }
+.cs-test { stroke:#8cb1ad; stroke-width:1.1; }
+.cs-mean { stroke:#125f54; stroke-width:3; stroke-linecap:round; }
+.cs-view polyline,.cs-error { fill:none; }
+.cs-view circle.cs-test { fill:#a1beb8; }
+.cs-view circle.cs-mean { fill:#125f54; stroke-width:1.5; }
+.cs-error { stroke:#345e54; stroke-width:1.5; }
+.cs-activity-test { stroke:#7b9d93; fill:#b3cec3; }
+.cs-view details { margin-top:10px; }
+.cs-view summary { cursor:pointer; font-weight:650; }

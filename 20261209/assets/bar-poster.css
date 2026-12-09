@@ -1,0 +1,18 @@
+.bar-poster { margin: 1.1rem 0 1.4rem; color: #20332e; }
+.bar-poster > h4 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.bar-poster .bp-note { margin: .3rem 0 .8rem; font-size: .86rem; line-height: 1.65; color: #475951; }
+.bar-poster .bp-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
+.bar-poster .bp-panel { background: #fff; color: #20332e; margin: 0; min-width: 0; border: 1px solid #dbe3de; border-radius: .65rem; padding: .65rem .7rem .3rem; }
+.bar-poster .bp-panel h5 { font: inherit; font-weight: 650; font-size: .94rem; margin: .1rem 0 .25rem; }
+.bar-poster svg { display: block; width: 100%; max-width: 100%; height: auto; font-family: inherit; font-variant-numeric: tabular-nums; }
+.bar-poster svg text { font-size: 11px; fill: #45564e; }
+.bar-poster svg:focus-visible { outline: 2px solid #397d75; outline-offset: 2px; border-radius: 3px; }
+.bar-poster svg .bp-active { stroke: #1b2b26; stroke-width: 2; }
+.bar-poster .bp-detail { display: block; min-height: 2.65em; padding: .5rem .7rem; margin: .7rem 0 .3rem; border-left: 3px solid #569486; background: #f0f5f2; font-size: .84rem; line-height: 1.55; }
+.bar-poster .bp-legend { margin: .45rem 0 .8rem; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .83rem; align-items: center; }
+.bar-poster .bp-key { display: inline-flex; align-items: center; gap: .45rem; }
+.bar-poster .bp-key::before { content: ''; display: inline-block; width: .65rem; height: .65rem; box-sizing: border-box; border: 2px solid #42648b; border-radius: 50%; }
+.bar-poster .bp-walk::before { width: .54rem; height: .54rem; border: 0; border-radius: 0; transform: rotate(45deg); background: #ae512a; }
+@media (max-width: 940px) { .bar-poster .bp-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 650px) { .bar-poster .bp-grid { grid-template-columns: minmax(0,1fr); } }
+@media print { .bar-poster .bp-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .bar-poster .bp-detail { display: none; } .bar-poster .bp-panel { break-inside: avoid; } }

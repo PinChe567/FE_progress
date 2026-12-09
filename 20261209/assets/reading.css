@@ -1,0 +1,79 @@
+[hidden]{display:none!important}
+.report-section>p,.report-note,.heat-method{line-height:1.55}
+.cohort-verdict,.test-verdict{background:#f0f5f1;border-left:3px solid #276453;padding:.72rem .95rem;margin:.55rem 0 1rem;line-height:1.55}
+.cohort-verdict strong,.test-verdict strong{color:#143e32}
+.scope-switch,.paper-head{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .55rem}
+.scope-switch{margin:.6rem 0 .25rem}
+.scope-switch button,.figure-zoom,.fold-paper,.zoom-close{font:inherit;cursor:pointer;border:1px solid #bac9c1;background:#fff;color:#224f43;border-radius:.3rem;padding:.28rem .68rem;font-size:.85rem}
+.scope-switch [aria-pressed="true"]{background:#24574b;color:white;border-color:#24574b}
+.scope-summary,.heat-method{font-size:.87rem;color:#4a6159;margin:.3rem 0 .65rem}
+.report-heat{margin:.5rem 0 1rem}
+.report-heat h4,.direction-heat h4,.assay-plot h4,.pop-chart h4,.report-heat h5{margin:.2rem 0 .4rem}
+.report-heat .ba-figure,.report-heat .cbh-figure{margin:0;padding:.5rem .65rem;border:1px solid #d9e3dd;border-radius:4px}
+.report-heat .ba-heat-row{gap:.8rem}
+.report-heat .ba-figure h5,.report-heat .cbh-figure h5{font-size:.94rem}
+.report-heat .ba-controls{gap:.45rem;align-items:center;margin:0}
+.report-heat .ba-controls label{display:flex;align-items:center;gap:.5rem;font-size:.84rem}
+.report-heat svg{max-height:255px;display:block;width:100%;height:auto}
+.report-heat .cbh-readout,.report-heat .ba-cell{min-height:1.4em;margin:.2rem 0;font-size:.8rem;color:#50665c}
+.report-heat .cbh-figure figcaption{margin:.25rem 0}
+.assay-figures .assay-plot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.55rem}
+.assay-figures .assay-plot-grid>*{min-width:0}
+.assay-figures{border-top:1px solid #c6d7cf;margin:.7rem 0;padding-top:.6rem}
+.assay-figures .assay-plot h4,.pop-chart h4{font-size:1rem;font-weight:680}
+.plot-result{display:block;color:#163f34;font-size:.94rem;font-weight:680;line-height:1.48;margin:.2rem 0}
+.assay-plot figcaption small{font-size:.80rem;line-height:1.4;color:#53645c}
+.assay-plot figcaption a,.assay-plot figcaption .local-origin{font-size:.76rem;color:#4e655a;margin-left:.3rem}
+.paper-head{justify-content:space-between}
+.paper-head h2{margin:.4rem 0}
+details.methods,details.paper-details,details.numeric-table{padding:.42rem 0;border-top:1px solid #dce4df;margin:.3rem 0;font-size:.86rem}
+details>summary{cursor:pointer;color:#3a574e;font-weight:600;line-height:1.5}
+.assay-plot-select{margin-left:.3rem}
+figure:has(> .figure-zoom){position:relative}
+.figure-zoom{display:block;margin:.28rem 0 0 auto;font-size:.75rem;padding:.15rem .42rem}
+.figure-dialog{width:min(94vw,1000px);max-width:95vw;max-height:94dvh;box-sizing:border-box;border:1px solid #b9c6bd;border-radius:8px;padding:1rem 1.2rem;color:#20392e;overflow:auto}
+.figure-dialog::backdrop{background:#172c26b0}
+.figure-dialog figure{width:100%;max-width:none;margin:0}
+.figure-dialog figure>svg,.figure-dialog .cbh-figure>svg{width:100%;max-width:none;height:auto;max-height:68vh}
+.figure-dialog figure>img,.figure-dialog figure>a>img{width:100%;max-width:none}
+.figure-dialog figure>figcaption{margin:.35rem 0}
+.figure-dialog .zoom-close{display:block;margin:0 0 .5rem auto}
+.figure-dialog .figure-zoom{display:none}
+.report-heat-main .ba-key[hidden]{display:none}
+.speed-heat-legend,.polar-legend{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.77rem;color:#485c55}
+.speed-heat-legend span{display:inline-flex;align-items:center;gap:.22rem}
+.speed-heat-legend span:before{content:"";background:var(--cell);width:1rem;height:.6rem;border:1px solid #a3b2aa}
+.polar-legend span{width:4.2rem;height:.55rem;background:linear-gradient(90deg,#294898,#69b2d3,#ffec99,#a51f36)}
+.paper-reference-list{max-width:100%;margin:0}
+.paper-ref-picker{display:flex;align-items:center;gap:.65rem;margin:.6rem 0}
+.paper-ref-picker select{max-width:min(100%,52rem);font:inherit}
+.paper-reference-entry{margin:.7rem 0;max-width:95ch}
+.paper-reference-entry h4{margin:.35rem 0}
+.paper-reference-entry p,.paper-reference-entry li{margin:.25rem 0}
+.figure-dialog figure.stimulus-guide{display:block}
+.figure-dialog figure.stimulus-guide>svg{width:min(100%,840px);display:block;margin:auto}
+#daily-workbench{padding-top:.8rem;margin-top:.8rem;border-top:1px solid #d7e2dc}
+#daily-workbench .ss-layout{display:block}#daily-workbench .ss-figure{max-width:620px}
+#daily-workbench .ss-overview:empty{display:none}
+#paper-literature:target{scroll-margin-top:65px}
+@media(max-width:680px){
+ .assay-figures .assay-plot-grid,.assay-figures .assay-plot-grid:has(>figure:nth-child(4)){grid-template-columns:minmax(0,1fr)}
+ .paper-ref-picker{display:block}.paper-ref-picker select{display:block;width:100%}
+ .cohort-verdict,.test-verdict{padding:.55rem .7rem}.scope-switch{gap:.3rem}
+ .figure-dialog{padding:.6rem}
+}
+@media print{.figure-zoom,.fold-paper,.zoom-close,.scope-switch,.paper-ref-picker{display:none!important}}
+.notebook-section{margin:.8rem 0 1.45rem;padding:.8rem 0 1rem;border-bottom:1px solid #cbdad2}
+.nb-heading h4{font-size:1.1rem;color:#224c42;margin:.45rem 0 .15rem}.nb-heading p{margin:.12rem 0 .6rem;font-size:.86rem}
+.nb-figures .nb-slot{min-width:0;border-top:1px solid #d8e4de;padding:.65rem 0 0}
+.nb-controls,.nb-scope,.legacy-group>label,.pop-omit{display:flex;align-items:center;flex-wrap:wrap;gap:.28rem .66rem;font-size:.78rem;color:#365548}
+.nb-controls label,.nb-scope label{display:flex;gap:.24rem;align-items:center}
+.nb-controls select,.nb-scope select,.legacy-group select,.pop-omit select{font:inherit;min-width:0;max-width:100%;padding:.2rem .22rem;color:#224c42;background:white;border:1px solid #b9c9c0;border-radius:3px}
+.nb-controls{margin-top:.38rem}.nb-slot>.nb-controls{min-height:2rem}
+.nb-tip{display:block;font-size:.76rem;color:#50665b;min-height:1.2em}.nb-matrix svg{width:100%;height:auto}
+.nb-scope:empty{display:none}.legacy-group{margin:1rem 0}.legacy-mount{padding:.3rem 0}
+@media print{.nb-controls,.nb-scope,.pop-omit{display:none!important}}
+
+.plate-jumps{display:flex;gap:1rem;font-size:.82rem;margin:.2rem 0 .45rem}
+.nb-slot .assay-plot{border-top:none}.nb-slot .nb-tip{font-variant-numeric:tabular-nums}
+.notebook-section,[id^=published-]{scroll-margin-top:4rem}
