@@ -1,0 +1,490 @@
+{
+  "A02": {
+    "date": "20261130",
+    "test": "01",
+    "condition": "grid",
+    "directory": "light grid",
+    "folder": "light_grid_optomotor_test_01",
+    "n_trials": 3
+  },
+  "A03": {
+    "date": "20261130",
+    "test": "02",
+    "condition": "grid",
+    "directory": "light grid",
+    "folder": "light_grid_optomotor_test_02",
+    "n_trials": 3
+  },
+  "B01": {
+    "date": "20261201",
+    "test": "01",
+    "condition": "random",
+    "directory": "jump-bar experiment",
+    "folder": "one_d_test_01",
+    "n_trials": 10
+  },
+  "B02": {
+    "date": "20261201",
+    "test": "02",
+    "condition": "dark",
+    "directory": "dark-one dimensional experiment",
+    "folder": "one_d_test_02",
+    "n_trials": 10
+  },
+  "B03": {
+    "date": "20261201",
+    "test": "03",
+    "condition": "light",
+    "directory": "one dimensional experiment",
+    "folder": "one_d_test_03",
+    "n_trials": 10
+  },
+  "B04": {
+    "date": "20261201",
+    "test": "04",
+    "condition": "random",
+    "directory": "jump-bar experiment",
+    "folder": "one_d_test_04",
+    "n_trials": 10
+  },
+  "B05": {
+    "date": "20261201",
+    "test": "05",
+    "condition": "dark",
+    "directory": "dark-one dimensional experiment",
+    "folder": "one_d_test_05",
+    "n_trials": 10
+  },
+  "B06": {
+    "date": "20261201",
+    "test": "06",
+    "condition": "light",
+    "directory": "one dimensional experiment",
+    "folder": "one_d_test_06",
+    "n_trials": 10
+  },
+  "C01": {
+    "date": "20261202",
+    "test": "01",
+    "condition": "grid",
+    "directory": "light grid",
+    "folder": "light_grid_optomotor_test_01",
+    "n_trials": 3
+  },
+  "C02": {
+    "date": "20261202",
+    "test": "01",
+    "condition": "light",
+    "directory": "one dimensional experiment",
+    "folder": "one_d_test_01",
+    "n_trials": 10
+  },
+  "C03": {
+    "date": "20261202",
+    "test": "02",
+    "condition": "dark",
+    "directory": "dark-one dimensional experiment",
+    "folder": "one_d_test_02",
+    "n_trials": 10
+  },
+  "C04": {
+    "date": "20261202",
+    "test": "03",
+    "condition": "random",
+    "directory": "jump-bar experiment",
+    "folder": "one_d_test_03",
+    "n_trials": 10
+  },
+  "D01": {
+    "date": "20261203",
+    "test": "01",
+    "condition": "light",
+    "directory": "one dimensional experiment",
+    "folder": "one_d_test_01",
+    "n_trials": 10
+  },
+  "D02": {
+    "date": "20261203",
+    "test": "02",
+    "condition": "dark",
+    "directory": "dark-one dimensional experiment",
+    "folder": "one_d_test_02",
+    "n_trials": 10
+  },
+  "E01": {
+    "date": "20261207",
+    "test": "01",
+    "condition": "grid",
+    "directory": "light grid",
+    "folder": "light_grid_optomotor_test_01",
+    "n_trials": 3
+  },
+  "E02": {
+    "date": "20261207",
+    "test": "02",
+    "condition": "grid",
+    "directory": "light grid",
+    "folder": "light_grid_optomotor_test_02",
+    "n_trials": 3
+  },
+  "E03": {
+    "date": "20261207",
+    "test": "03",
+    "condition": "grid",
+    "directory": "light grid",
+    "folder": "light_grid_optomotor_test_03",
+    "n_trials": 3
+  },
+  "E04": {
+    "date": "20261207",
+    "test": "04",
+    "condition": "grid",
+    "directory": "light grid",
+    "folder": "light_grid_optomotor_test_04",
+    "n_trials": 3
+  },
+  "F01": {
+    "date": "20261208",
+    "test": "01",
+    "condition": "light",
+    "directory": "one dimensional experiment",
+    "folder": "one_d_test_01",
+    "n_trials": 10
+  },
+  "I05": {
+    "date": "20261217",
+    "test": "01",
+    "condition": "dark",
+    "directory": "dark-one dimensional experiment",
+    "folder": "one_d_test_01",
+    "n_trials": 10
+  },
+  "I06": {
+    "date": "20261217",
+    "test": "02",
+    "condition": "light",
+    "directory": "one dimensional experiment",
+    "folder": "one_d_test_02",
+    "n_trials": 10
+  },
+  "I07": {
+    "date": "20261217",
+    "test": "03",
+    "condition": "light",
+    "directory": "one dimensional experiment",
+    "folder": "one_d_test_03",
+    "n_trials": 10
+  },
+  "H01": {
+    "date": "20261216",
+    "test": "01",
+    "condition": "random",
+    "directory": "jump-bar experiment",
+    "folder": "one_d_test_01",
+    "n_trials": 10
+  },
+  "H02": {
+    "date": "20261216",
+    "test": "02",
+    "condition": "random",
+    "directory": "jump-bar experiment",
+    "folder": "one_d_test_02",
+    "n_trials": 10
+  },
+  "H03": {
+    "date": "20261216",
+    "test": "03",
+    "condition": "dark",
+    "directory": "dark-one dimensional experiment",
+    "folder": "one_d_test_03",
+    "n_trials": 10
+  },
+  "H05": {
+    "date": "20261216",
+    "test": "05",
+    "condition": "random",
+    "directory": "jump-bar experiment",
+    "folder": "one_d_test_05",
+    "n_trials": 10
+  },
+  "G01": {
+    "date": "20261215",
+    "test": "01",
+    "condition": "dark",
+    "directory": "dark-one dimensional experiment",
+    "folder": "one_d_test_01",
+    "n_trials": 10
+  },
+  "G02": {
+    "date": "20261215",
+    "test": "02",
+    "condition": "random",
+    "directory": "jump-bar experiment",
+    "folder": "one_d_test_02",
+    "n_trials": 10
+  },
+  "G03": {
+    "date": "20261215",
+    "test": "03",
+    "condition": "dark",
+    "directory": "dark-one dimensional experiment",
+    "folder": "one_d_test_03",
+    "n_trials": 10
+  },
+  "I04": {
+    "date": "20261217",
+    "test": "02",
+    "condition": "grid",
+    "directory": "light grid",
+    "folder": "light_grid_optomotor_test_02",
+    "n_trials": 3
+  },
+  "I01": {
+    "date": "20261217",
+    "test": "01",
+    "condition": "sweep",
+    "directory": "single light bar openloop",
+    "folder": "single_light_bar_openloop_test_01",
+    "n_trials": 3
+  },
+  "I02": {
+    "date": "20261217",
+    "test": "02",
+    "condition": "sweep",
+    "directory": "single light bar openloop",
+    "folder": "single_light_bar_openloop_test_02",
+    "n_trials": 3
+  },
+  "I08": {
+    "date": "20261217",
+    "test": "03",
+    "condition": "sweep",
+    "directory": "single light bar openloop",
+    "folder": "single_light_bar_openloop_test_03",
+    "n_trials": 3
+  },
+  "J02": {
+    "date": "20261218",
+    "test": "02",
+    "condition": "dark",
+    "directory": "dark-one dimensional experiment",
+    "folder": "one_d_test_02",
+    "n_trials": 10
+  },
+  "J04": {
+    "date": "20261218",
+    "test": "03",
+    "condition": "random",
+    "directory": "jump-bar experiment",
+    "folder": "one_d_test_03",
+    "n_trials": 10
+  },
+  "J01": {
+    "date": "20261218",
+    "test": "01",
+    "condition": "light",
+    "directory": "one dimensional experiment",
+    "folder": "one_d_test_01",
+    "n_trials": 10
+  },
+  "J05": {
+    "date": "20261218",
+    "test": "01",
+    "condition": "sweep",
+    "directory": "single light bar openloop",
+    "folder": "single_light_bar_openloop_test_01",
+    "n_trials": 3
+  },
+  "J06": {
+    "date": "20261218",
+    "test": "02",
+    "condition": "sweep",
+    "directory": "single light bar openloop",
+    "folder": "single_light_bar_openloop_test_02",
+    "n_trials": 3
+  },
+  "J07": {
+    "date": "20261218",
+    "test": "03",
+    "condition": "sweep",
+    "directory": "single light bar openloop",
+    "folder": "single_light_bar_openloop_test_03",
+    "n_trials": 3
+  },
+  "J08": {
+    "date": "20261218",
+    "test": "04",
+    "condition": "sweep",
+    "directory": "single light bar openloop",
+    "folder": "single_light_bar_openloop_test_04",
+    "n_trials": 3
+  },
+  "K02": {
+    "date": "20261220",
+    "test": "01",
+    "condition": "blank_dark",
+    "directory": "one dimensional control dark",
+    "folder": "one_d_control_dark_01",
+    "n_trials": 10
+  },
+  "K04": {
+    "date": "20261220",
+    "test": "01",
+    "condition": "blank_bright",
+    "directory": "one dimensional control bright",
+    "folder": "one_d_control_bright_01",
+    "n_trials": 10
+  },
+  "K05": {
+    "date": "20261220",
+    "test": "02",
+    "condition": "blank_dark",
+    "directory": "one dimensional control dark",
+    "folder": "one_d_control_dark_02",
+    "n_trials": 10
+  },
+  "K06": {
+    "date": "20261220",
+    "test": "01",
+    "condition": "sweep",
+    "directory": "single light bar openloop",
+    "folder": "single_light_bar_openloop_test_01",
+    "n_trials": 3
+  },
+  "K07": {
+    "date": "20261220",
+    "test": "02",
+    "condition": "blank_bright",
+    "directory": "one dimensional control bright",
+    "folder": "one_d_control_bright_02",
+    "n_trials": 10
+  },
+  "L01": {
+    "date": "20261221",
+    "test": "01",
+    "condition": "blank_dark",
+    "directory": "one dimensional control dark",
+    "folder": "one_d_control_dark_01",
+    "n_trials": 10
+  },
+  "L02": {
+    "date": "20261221",
+    "test": "01",
+    "condition": "blank_bright",
+    "directory": "one dimensional control bright",
+    "folder": "one_d_control_bright_01",
+    "n_trials": 10
+  },
+  "L03": {
+    "date": "20261221",
+    "test": "01",
+    "condition": "sweep",
+    "directory": "single light bar openloop",
+    "folder": "single_light_bar_openloop_test_01",
+    "n_trials": 3
+  },
+  "L04": {
+    "date": "20261221",
+    "test": "02",
+    "condition": "blank_dark",
+    "directory": "one dimensional control dark",
+    "folder": "one_d_control_dark_02",
+    "n_trials": 10
+  },
+  "L05": {
+    "date": "20261221",
+    "test": "02",
+    "condition": "blank_bright",
+    "directory": "one dimensional control bright",
+    "folder": "one_d_control_bright_02",
+    "n_trials": 10
+  },
+  "L06": {
+    "date": "20261221",
+    "test": "01",
+    "condition": "light",
+    "directory": "one dimensional experiment",
+    "folder": "one_d_test_01",
+    "n_trials": 10
+  },
+  "L07": {
+    "date": "20261221",
+    "test": "03",
+    "condition": "blank_dark",
+    "directory": "one dimensional control dark",
+    "folder": "one_d_control_dark_03",
+    "n_trials": 10
+  },
+  "L08": {
+    "date": "20261221",
+    "test": "03",
+    "condition": "blank_bright",
+    "directory": "one dimensional control bright",
+    "folder": "one_d_control_bright_03",
+    "n_trials": 10
+  },
+  "L09": {
+    "date": "20261221",
+    "test": "04",
+    "condition": "blank_dark",
+    "directory": "one dimensional control dark",
+    "folder": "one_d_control_dark_04",
+    "n_trials": 10
+  },
+  "L10": {
+    "date": "20261221",
+    "test": "04",
+    "condition": "blank_bright",
+    "directory": "one dimensional control bright",
+    "folder": "one_d_control_bright_04",
+    "n_trials": 10
+  },
+  "L11": {
+    "date": "20261221",
+    "test": "02",
+    "condition": "sweep",
+    "directory": "single light bar openloop",
+    "folder": "single_light_bar_openloop_test_02",
+    "n_trials": 3
+  },
+  "M01": {
+    "date": "20261222",
+    "test": "01",
+    "condition": "blank_dark",
+    "directory": "one dimensional control dark",
+    "folder": "one_d_control_dark_01",
+    "n_trials": 10
+  },
+  "M02": {
+    "date": "20261222",
+    "test": "01",
+    "condition": "blank_bright",
+    "directory": "one dimensional control bright",
+    "folder": "one_d_control_bright_01",
+    "n_trials": 10
+  },
+  "M03": {
+    "date": "20261222",
+    "test": "02",
+    "condition": "blank_dark",
+    "directory": "one dimensional control dark",
+    "folder": "one_d_control_dark_02",
+    "n_trials": 10
+  },
+  "M04": {
+    "date": "20261222",
+    "test": "03",
+    "condition": "blank_dark",
+    "directory": "one dimensional control dark",
+    "folder": "one_d_control_dark_03",
+    "n_trials": 10
+  },
+  "M05": {
+    "date": "20261222",
+    "test": "02",
+    "condition": "blank_bright",
+    "directory": "one dimensional control bright",
+    "folder": "one_d_control_bright_02",
+    "n_trials": 10
+  }
+}

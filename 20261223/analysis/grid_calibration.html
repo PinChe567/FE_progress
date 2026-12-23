@@ -1,0 +1,179 @@
+<style>
+#grid-calibration{--gc:#096a5a;scroll-margin-top:1rem;font-variant-numeric:tabular-nums}
+#grid-calibration .gc-lead{font-size:.97rem;line-height:1.73;margin:.45rem 0 1rem;color:#233f38}
+#grid-calibration .gc-controls,#grid-calibration .gc-key{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.1rem;font-size:.86rem}
+#grid-calibration .gc-controls{padding:.55rem .7rem;background:#f3f7f4;border-block:1px solid #dce6df}
+#grid-calibration button,#grid-calibration select{font:inherit;cursor:pointer;color:#1f5449;border:1px solid #baccbf;background:white;padding:.26rem .53rem;border-radius:4px;font-weight:600}
+#grid-calibration button:hover,#grid-calibration button:focus-visible{background:#e3efeb;outline:1px solid #659187}
+#grid-calibration .gc-controls button{margin-left:auto}
+#grid-calibration label{display:flex;align-items:center;gap:.48em}
+#grid-calibration .gc-key{justify-content:center;margin-top:.7rem;color:#42554f;gap:.4rem 1.25rem}
+#grid-calibration .gc-key span{display:flex;align-items:center;gap:.4rem}
+#grid-calibration .gc-key i{display:inline-block;width:1.6rem;border-top:3px solid var(--gc)}
+#grid-calibration .gc-key .gc-band{height:.8rem;border:none;background:#e4f2e9}
+#grid-calibration .gc-plot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4rem}
+#grid-calibration .gc-plot svg{display:block;width:100%;max-width:540px;height:auto;overflow:visible}
+#grid-calibration .gc-panel{min-width:0}
+#grid-calibration h6{color:#23473e;font-size:.97rem;font-weight:650;line-height:1.5;margin:1rem 0 .35rem}
+#grid-calibration .gc-panel h6{text-align:center;margin-top:.65rem}
+#grid-calibration .gc-reading{min-height:1.75rem;font-size:.86rem;color:#3b554b;text-align:center;margin:.32rem 0 .45rem}
+#grid-calibration .gc-summary{font-size:.82rem;text-align:center;line-height:1.5;color:#344d46}
+#grid-calibration .gc-wrap{max-width:100%;overflow-x:auto}
+#grid-calibration table{border-collapse:collapse;width:100%;text-align:right;font-size:.88rem;white-space:nowrap}
+#grid-calibration th,#grid-calibration td{padding:.3rem .65rem;border-bottom:1px solid #e0e7e3}
+#grid-calibration thead th{color:#35594f;font-size:.83rem;text-align:right;background:#f4f7f5}
+#grid-calibration th:first-child{text-align:left}
+#grid-calibration tbody button{color:var(--gc);border:0;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:.05rem .25rem;background:none}
+#grid-calibration tr.gc-selected{background:#e9f4ee}
+#grid-calibration td b{color:#0a6257}
+#grid-calibration .gc-note,#grid-calibration details p{margin:.4rem 0;font-size:.86rem;line-height:1.65;color:#415950}
+#grid-calibration .gc-tip{font-size:.85rem;font-weight:400;color:#5d7067}
+#grid-calibration summary{cursor:pointer;color:var(--gc);font-size:.9rem;font-weight:650;padding:.55rem 0}
+#grid-calibration details{margin-top:.3rem}
+#grid-calibration figcaption{max-width:none}
+@media(max-width:735px){
+ #grid-calibration .gc-plot{grid-template-columns:1fr}
+ #grid-calibration .gc-plot svg{margin:auto}
+ #grid-calibration .gc-controls{gap:.45rem;font-size:.81rem}
+ #grid-calibration .gc-controls button{margin-left:0}
+ #grid-calibration .gc-key{font-size:.78rem;gap:.35rem .65rem}
+ #grid-calibration th,#grid-calibration td{padding:.28rem .34rem}
+ #grid-calibration .gc-wrap th:first-child{position:sticky;left:0;background:#f3f7f4}
+}
+@media print{
+ #grid-calibration .gc-controls,#grid-calibration summary{display:none}
+ #grid-calibration .gc-plot{grid-template-columns:1fr 1fr;break-inside:avoid}
+ #grid-calibration .gc-wrap{overflow:visible;break-inside:avoid}
+ #grid-calibration td,#grid-calibration th{padding:.18rem .25rem}
+}
+</style>
+<figure class="read-figure" id="grid-calibration">
+<h5 class="sized"><span>光柵靜止時，果蠅的移動方向偏離正前方多少？</span><span class="sample-size"><span>N = {{N}} · n = {{TRIALS}}</span></span></h5>
+<p class="gc-lead"><strong>校正前</strong>　{{RESULT}}</p>
+<div class="gc-controls">
+<label>個體<select id="gc-fly"><option value="all">群體平均</option></select></label>
+<label>Trial<select id="gc-trial"><option value="all">三次平均</option><option value="0">Trial 1</option><option value="1">Trial 2</option><option value="2">Trial 3</option></select></label>
+<label>光柵速率<select id="gc-speed"><option value="all">全部速率</option></select></label>
+<button type="button" id="gc-export">下載逐 trial 摘要 CSV</button>
+</div>
+<div class="gc-key"><span><i></i>靜止</span><span><i style="border-color:#3164ab"></i>左移</span><span><i style="border-color:#c85926"></i>右移</span><span><i class="gc-band"></i>前方 ±30°</span></div>
+<div class="gc-plot">
+<div class="gc-panel"><h6>原始方向 · 身體正前方為 0°</h6><div id="gc-original"></div></div>
+<div class="gc-panel"><h6>校正後 · 三次共用同一個零點</h6><div id="gc-aligned"></div></div>
+</div>
+<p id="gc-read" class="gc-reading" aria-live="polite"></p>
+<p class="gc-note">每隻只用三次 trial 的靜止段估計主峰，設為 0°。靜止、左移、右移都扣掉同一角度。切換 trial 或光柵速率時，校正角不變。圖下方列出各狀態主峰和 ±30° 佔時。</p>
+<h6>每隻果蠅的靜止期偏角　<span class="gc-tip">點選編號查看該隻的分布</span></h6>
+<div class="gc-wrap" tabindex="0" role="region" aria-label="每隻果蠅的偏角和校正前方向分布">
+<table aria-label="前三欄峰值為原始方向。共同偏角適用於同隻所有 trial。"><thead><tr>
+<th>果蠅</th><th>原始 T1</th><th>原始 T2</th><th>原始 T3</th><th>共同偏角</th><th>原始 ±30°</th><th>原始前半圓</th><th>留一驗證誤差</th>
+</tr></thead><tbody>{{ROWS}}</tbody></table></div>
+<p class="gc-note">原始峰值和共同偏角都從完整 360° 分布找出。共同偏角取三次分布平均後的最高點。留一驗證誤差為三次驗證的絕對偏角中位數。</p>
+<figcaption>
+<p class="read-result"><b>留一驗證</b><span>{{CHECK}}</span></p>
+<p class="read-method"><b>個體差異</b><span>{{CAUTION}}</span></p>
+<p class="read-method"><b>解讀</b><span>原始分布支持整體往前移動，但無法區分自然側偏和量測偏差。三次平均後的靜止峰對齊 0° 是計算結果，不能用來證明追隨光柵的能力改善。<a href="#grid-normalized">回到轉速基線與光柵追隨分析</a>。</span></p>
+</figcaption>
+<details><summary>查看校正前的六個等寬方向區間</summary>
+<p>直接用原始移動秒數計算，未旋轉或平滑。欄名是各區中心，每區寬 60°，含左端、不含右端。粗體標出每隻佔時最多的方向區間，180° 代表正後方。</p>
+<div class="gc-wrap"><table aria-label="原始方向六等分"><thead><tr><th>果蠅</th><th>−120°</th><th>−60°</th><th>0° 正前</th><th>+60°</th><th>+120°</th><th>180°</th></tr></thead><tbody>{{SECTORS}}</tbody></table></div>
+</details>
+<details><summary>查看角度定義、門檻敏感度與靜止段重抽結果</summary>
+<p>以身體座標的平移方向 atan2(x_mm, y_mm) 計算偏角，+Y 為正前方，偏向 +X 為正角，角度範圍為 −180° 至 +180°。只要求平移速率大於 0.5 mm/s，不限制向前、向後或側移。各比例的分母為該時段符合速率條件的移動秒數。</p>
+<p>每次取 24 段移動前的 5 秒靜止期。最初 15 秒適應、光柵移動和全暗都不參與估計。每幀按有效秒數加權，方向解析度 1°，以圓周高斯平滑（σ = 10°）找峰。先讓每個 trial 的分布合計為 100%，再等權平均各次及各隻。佔時比例直接來自未平滑的方向資料，前半圓不含剛好 ±90° 的側移。</p>
+<p>下表每次只改一項參數，顯示重新估得的偏角。每次 trial 內另以 5 秒靜止段為單位，重抽 24 段，共 2,000 輪。重抽穩定率表示重抽主峰落在共同偏角 ±15° 內的比例。這項檢查保留三次 trial 的組成，和留一驗證的跨次穩定性不同。所有個體均保留。</p>
+<div class="gc-wrap"><table aria-label="估計靜止主峰的敏感度"><thead><tr><th>果蠅</th><th>σ 5°</th><th>σ 15°</th><th>&gt;1 mm/s</th><th>&gt;2 mm/s</th><th>重抽穩定率</th><th>靜止期移動時間</th></tr></thead><tbody>{{REVIEW}}</tbody></table></div>
+</details>
+</figure>
+<script>
+(()=>{
+ const flies={{DATA}};
+ const root=document.getElementById('grid-calibration'),get=id=>root.querySelector('#gc-'+id);
+ const fly=get('fly'),trial=get('trial'),speed=get('speed'),output=get('read');
+ const colors=['#096a5a','#3164ab','#c85926'],phases=['靜止','左移','右移'];
+ const avg=xs=>xs.reduce((x,y)=>x+y,0)/xs.length;
+ const deg=x=>(x>0?'+':'')+String(x).replace('-','−')+'°';
+ const peak=h=>h.indexOf(Math.max(...h))-180;
+ const wrap=x=>(x+540)%360-180;
+ const speeds=[6,12,18,24,30,36];
+ flies.forEach(f=>fly.add(new Option(f.id,f.id)));
+ speeds.forEach(v=>speed.add(new Option(v+' °/s',v)));
+ function trace(set,key,aligned){
+   const rows=set.map(f=>{
+     const parts=f.trials.filter((t,i)=>trial.value==='all'||+trial.value===i).map(t=>t[key]).filter(Boolean);
+     if(!parts.length)return null;
+     const offset=aligned?f.offset:0;
+     return {h:Array.from({length:360},(_,i)=>avg(parts.map(t=>t.h[(i+offset+360)%360]))),
+       front:avg(parts.map(t=>t[aligned?'cal':'raw'][0]))};
+   }).filter(Boolean);
+   if(!rows.length)return null;
+   return {h:Array.from({length:360},(_,i)=>avg(rows.map(v=>v.h[i]))),front:avg(rows.map(r=>r.front))};
+ }
+ const text=(x,y,val,size=12,anchor='middle',c='#395149')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'">'+val+'</text>';
+ const line=(x,y,x2,y2,c,w=.9)=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+ function plot(node,rows,top,title,status){
+   const X=d=>43+(d+180)*422/360,Y=v=>180-v*150/top;
+   let s='<svg role="img" viewBox="0 0 490 219" aria-label="'+title+'，'+status+'">'+text(8,15,'移動時間比例（% / °）',12,'start');
+   s+='<rect x="'+X(-30)+'" y="30" width="'+(X(30)-X(-30))+'" height="150" fill="#e4f2e9"/>';
+   for(let i=0;i<=4;i++){
+     let v=i*top/4,y=Y(v);
+     s+=line(43,y,465,y,i?'#d5e1dc':'#809990')+text(36,y+4,+v.toFixed(3),11,'end');
+   }
+   s+=line(43,30,43,180,'#829b93')+line(X(0),30,X(0),180,'#8ba89b');
+   for(let d=-180;d<=180;d+=45)s+=text(X(d),196,String(d).replace('-','−')+'°',11.5);
+   s+=text(254,215,title+'（°）');
+   for(const k of [1,2,0]){
+     const row=rows[k]; if(!row)continue;
+     const pts=[...row.h,row.h[0]].map((v,i)=>X(i-180).toFixed(2)+','+Y(v).toFixed(2)).join(' ');
+     s+='<polyline points="'+pts+'" fill="none" stroke="'+colors[k]+'" stroke-linejoin="round" stroke-width="'+(k===0?2.6:2)+'"/>';
+     let d=peak(row.h),v=row.h[d+180];
+     s+='<circle cx="'+X(d)+'" cy="'+Y(v)+'" r="3.5" stroke="white" fill="'+colors[k]+'"><title>'+phases[k]+'主峰 '+deg(d)+'</title></circle>';
+   }
+   s+='<line class="gc-track" y1="28" y2="180" stroke="#52695e" stroke-dasharray="3 2" visibility="hidden"/></svg>';
+   const summary=rows.map((r,k)=>'<span style="color:'+colors[k]+'">'+phases[k]+' '+(r?deg(peak(r.h))+' · '+r.front.toFixed(1)+'%':'—')+'</span>').join('　');
+   node.innerHTML=s+'<div class="gc-summary">'+summary+'</div>';
+   const svg=node.querySelector('svg'),cross=node.querySelector('.gc-track');
+   svg.onpointermove=e=>{
+     const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+     const i=Math.max(0,Math.min(359,Math.round((pos.x-43)*360/422)));
+     cross.setAttribute('visibility','visible');
+     for(const x of ['x1','x2'])cross.setAttribute(x,X(i-180));
+     output.textContent=title+' '+deg(i-180)+'　'+rows.map((r,j)=>phases[j]+' '+(r?r.h[i].toFixed(3)+'%/°':'—')).join('　');
+   };
+   svg.onpointerleave=()=>{cross.setAttribute('visibility','hidden');output.textContent=status;};
+ }
+ function draw(){
+   const set=flies.filter(f=>fly.value==='all'||fly.value===f.id);
+   const keys=speed.value==='all'?['0','left','right']:['0','-'+speed.value,speed.value];
+   const both=[false,true].map(aligned=>keys.map(key=>trace(set,key,aligned)));
+   const high=Math.max(...both.flat().filter(Boolean).map(r=>Math.max(...r.h)));
+   const top=Math.max(.4,Math.ceil(high*1.04*5)/5);
+   const status=(set.length===1?set[0].id+' · 共同偏角 '+deg(set[0].offset):'各隻等權平均 · N = '+set.length)+'　'+trial.selectedOptions[0].text+'　'+speed.selectedOptions[0].text;
+   plot(get('original'),both[0],top,'原始偏角',status);
+   plot(get('aligned'),both[1],top,'相對個體靜止主峰的偏角',status);
+   output.textContent=status;
+   root.querySelectorAll('[data-fly]').forEach(tr=>tr.classList.toggle('gc-selected',tr.dataset.fly===fly.value));
+ }
+ for(const box of [fly,trial,speed])box.addEventListener('change',draw);
+ root.querySelectorAll('[data-id]').forEach(btn=>btn.onclick=()=>{
+   fly.value=btn.dataset.id;trial.value='all';speed.value='all';draw();
+   root.querySelector('.gc-controls').scrollIntoView({block:'start'});
+ });
+ get('export').onclick=()=>{
+   const csv=['fly,trial,phase,grating_deg_s,eligible_s,offset_deg,peak_raw_deg,peak_aligned_deg,mean_raw_deg,mean_aligned_deg,R,front30_raw_pct,front30_aligned_pct,front90_raw_pct,front90_aligned_pct,heldout_offset_deg,heldout_static_error_deg,heldout_static_front30_pct'];
+   for(const f of flies)f.trials.forEach((t,i)=>{
+     for(const k of ['0','left','right',...speeds.flatMap(s=>[-s,s]),'adapt']){
+       const r=t[k];if(!r)continue;
+       const kind=k==='0'?'pre_static':k==='adapt'?'adapt_static':k==='left'||k==='right'?k+'_all':k<0?'left':'right';
+       csv.push([f.id,i+1,kind,k==='adapt'?0:isNaN(+k)?'':k,r.s,f.offset,peak(r.h),wrap(peak(r.h)-f.offset),r.mean,
+         wrap(r.mean-f.offset).toFixed(4),r.R,r.raw[0],r.cal[0],r.raw[1],r.cal[1],f.prediction[i],
+         k==='0'?f.residual[i]:'',k==='0'?f.held[i].toFixed(5):''].join(','));
+     }
+   });
+   const url=URL.createObjectURL(new Blob(['\ufeff'+csv.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+   const a=document.createElement('a');a.href=url;a.download='light_grid_directions.csv';a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),2000);
+ };
+ draw();
+})();
+</script>

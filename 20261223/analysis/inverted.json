@@ -1,0 +1,22 @@
+{
+  "M06-G": {
+    "date": "20261222",
+    "test": "01",
+    "condition": "grid",
+    "directory": "light grid",
+    "folder": "light_grid_optomotor_test_01",
+    "n_trials": 3,
+    "orientation": "inverted",
+    "sample": "M06"
+  },
+  "M06-B": {
+    "date": "20261222",
+    "test": "01",
+    "condition": "light",
+    "directory": "one dimensional experiment",
+    "folder": "one_d_test_01",
+    "n_trials": 5,
+    "orientation": "inverted",
+    "sample": "M06"
+  }
+}

@@ -1,0 +1,375 @@
+<div id="yg">
+<style>
+#yg{color:#1c3835;font-variant-numeric:tabular-nums;--pre:#526a96;--post:#007469;--bl:#235989;--or:#ac5125;--rule:#d6e1dd;line-height:1.55}
+#yg *{box-sizing:border-box}
+#yg [id]{scroll-margin-top:16px}
+#yg .yg-row,#yg .yg-control,#yg .yg-key{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem}
+#yg .yg-row{justify-content:space-between;margin-bottom:.65rem}
+#yg select,#yg button{border:1px solid #bbcec8;background:white;border-radius:4px;padding:.34rem .58rem;font:inherit;color:#144e47;cursor:pointer;max-width:100%}
+#yg select:hover,#yg button:hover{border-color:#07675c;background:#f0f7f4}
+#yg .yg-control,#yg .yg-key,#yg .yg-row>small{font-size:.86rem;color:#425f57}
+#yg .yg-key{justify-content:center;margin:.6rem 0 .2rem;font-size:.88rem}
+#yg .yg-key span{display:inline-flex;align-items:center;gap:.38rem}
+#yg .yg-key i{width:.94rem;height:.68rem;background:var(--pre);display:inline-block}
+#yg .yg-key .after{background:var(--post)}
+#yg .yg-key .left{background:var(--bl);width:.65rem;height:.65rem;border-radius:50%}
+#yg .yg-key .right{background:var(--or);width:.65rem;height:.65rem}
+#yg .yg-scroll{max-width:100%;overflow-x:auto}
+#yg .yg-scroll>svg{display:block;min-width:678px;width:100%}
+#yg .yg-dynamic svg{width:100%;height:auto;display:block;overflow:visible;font-family:Arial,"Microsoft JhengHei",sans-serif}
+#yg svg text{font-variant-numeric:tabular-nums}
+#yg svg [data-tip]:hover{cursor:help;stroke:#173c35;stroke-width:1.5}
+#yg table{font-size:.87rem;text-align:right;border-collapse:collapse;width:100%;white-space:nowrap;margin:.3rem 0}
+#yg th,#yg td{padding:.35rem .58rem;text-align:right;border-bottom:1px solid #d7e4de}
+#yg th{font-weight:600;color:#20483f;background:#f3f7f5}
+#yg :is(td,th):first-child{text-align:left}
+#yg td:first-child{font-weight:600}
+#yg .yg-before{color:var(--pre)}
+#yg .yg-after{color:var(--post);font-weight:650}
+#yg details{margin-top:.76rem}
+#yg summary{padding:.18rem 0}
+#yg .yg-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem;align-items:start}
+#yg .yg-two h6,#yg .yg-map h6{text-align:center;margin:.38rem 0 .25rem}
+#yg .yg-rule{border-top:1px solid var(--rule);padding-top:.85rem;margin-top:.92rem}
+#yg .yg-plot{max-width:890px;margin:auto}
+#yg .yg-heat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 70px;gap:1.05rem;margin:.55rem 0;align-items:stretch}
+#yg .yg-scale{position:relative;margin:3rem 0 3rem;min-height:115px;width:12px}
+#yg .yg-scale i{position:absolute;left:17px;transform:translateY(-50%);font-size:.77rem;color:#344f46;font-style:normal}
+#yg .yg-scale i:before{content:"";position:absolute;left:-6px;top:50%;width:4px;height:1px;background:#5f756f}
+#yg .yg-scale b{position:absolute;top:-1.7rem;font-size:.82rem;white-space:nowrap}
+#yg .yg-cell{shape-rendering:crispEdges}
+#yg .yg-hint{position:fixed;max-width:275px;pointer-events:none;z-index:4000;background:#163e38;color:#fff;font-size:.82rem;line-height:1.55;padding:6px 10px;border-radius:4px;box-shadow:0 3px 9px #10292422}
+#yg .yg-hint[hidden]{display:none}
+#yg .yg-stats{font-size:.9rem;display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;justify-content:center;margin-top:.2rem}
+#yg .yg-center{text-align:center}
+#yg .yg-sub{font-size:.85rem;color:#496559}
+#population-grid>.yg-archive{margin:1.2rem 0;padding:.75rem 0;border-top:1px solid #d4e3de}
+#population-grid>.yg-archive>summary{color:#145b50;cursor:pointer;font-weight:600}
+@media(max-width:870px){
+ #yg .yg-heat{grid-template-columns:repeat(2,minmax(0,1fr)) 68px;gap:.5rem}
+ #yg table{font-size:.82rem}
+ #yg td,#yg th{padding:.3rem .42rem}
+ #yg :is(th,td):first-child{position:sticky;left:0;background:#f4f8f6}
+}
+@media(max-width:700px){
+ #yg .yg-two{grid-template-columns:minmax(0,1fr);gap:.6rem}
+ #yg .yg-heat{grid-template-columns:minmax(0,1fr) 68px;gap:.55rem}
+ #yg .yg-map{grid-column:1}
+ #yg .yg-scale{grid-column:2;grid-row:1/3}
+ #yg .yg-scroll>svg{min-width:625px}
+ #yg .yg-key{gap:.35rem .8rem}
+ #yg .yg-control{gap:.35rem .65rem}
+}
+@media print{#yg .yg-control,#yg .yg-hint,#yg button{display:none}#yg .yg-two,#yg .yg-heat,#yg table{break-inside:avoid}#yg .yg-scroll{overflow:visible}}
+
+#yg .yg-dynamic h6{font-size:.95rem;font-weight:620;margin:.35rem 0;text-align:center}
+#yg .yg-control{justify-content:flex-end;gap:.4rem .8rem}
+#yg .yg-control label{display:flex;align-items:center;gap:.5rem}
+#yg .yg-row .yg-key{margin:0}
+#yg .yg-row{gap:.35rem .9rem}
+#yg .yg-row h6{margin:0}
+#yg .yg-compact{margin-top:.45rem}
+#yg summary,#grid-bearing summary{cursor:pointer;color:#315c54;font-size:.9rem}
+#yg .yg-label{font-size:.81rem;font-weight:600;white-space:nowrap}
+#yg .yg-same{font-size:.78rem;color:#667974;font-weight:400;white-space:nowrap}
+#yg .yg-dynamic[hidden],#yg [hidden]{display:none!important}
+#yg .yg-quad .yg-scale{grid-column:3;grid-row:1/3}
+#yg .yg-quad .yg-heat{row-gap:.6rem}
+#yg .yg-mid{margin:.7rem auto 0;max-width:800px}
+#yg .yg-fits{margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--rule)}
+#yg .yg-fits h6{font-size:.94rem}
+#yg .yg-stats{font-size:.85rem}
+#yg .yg-heat .yg-scale{margin-right:0}
+#yg .yg-dynamic .yg-map h6{margin:.38rem 0 .25rem}
+#yg .yg-dynamic .yg-map{min-width:0}
+#yg .yg-plot,.yg-dynamic{min-width:0}
+#yg .yg-paired>h6.sized{justify-content:flex-start;gap:.25rem .65rem}
+@media(max-width:940px) and (min-width:761px){
+ #yg .yg-triple{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #yg .yg-triple{grid-template-columns:minmax(0,1fr)}
+ #yg .yg-control{justify-content:flex-start}
+ #yg .yg-row{align-items:flex-start}
+ #yg select{max-width:100%;min-width:0;font-size:.8rem}
+}
+@media(max-width:700px){
+ #yg .yg-quad .yg-scale{grid-column:2;grid-row:1/5}
+}
+</style>
+<div id="grid-normalized">
+@@CHARTS@@
+</div>
+<div id="yg-tooltip" class="yg-hint" hidden></div>
+<script type="application/json" id="yg-payload">@@DATA@@</script>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('yg'), el=id=>document.getElementById('yg-'+id);
+const D=JSON.parse(el('payload').textContent), pool=D.pool, flies=D.flies, N=flies.length;
+const raw='#526a96',post='#007469',text='#213c38',muted='#506962',grid='#dce6e1',left='#235989',right='#ac5125';
+const names=['校正前','校正後'], colors=[raw,post],fmt=(x,n=3)=>Math.abs(x)<.5*10**(-n)?(0).toFixed(n):x.toFixed(n).replace('-','−');
+const sig=(x,n=2)=>(x>=.5*10**(-n)?'+':'')+fmt(x,n);
+const map=(arr,fn)=>arr.map(fn).join(''),seq=n=>Array.from({length:n},(_,i)=>i);
+const pair=(v,n=3,u='')=>v.map(x=>fmt(x,n)+u).join(' → ');
+const comp=(d,fn,n=3,u='')=>pair(d.pair.map(fn),n,u);
+const table=(header,body,highlight=false)=>'<div class="yg-scroll"><table><thead><tr>'+map(header,s=>'<th>'+s+'</th>')+'</tr></thead><tbody>'+map(body,r=>'<tr>'+map(r,(s,j)=>'<td'+(highlight&&j>0&&j<3?' class="yg-'+(j===1?'before':'after')+'"':'')+'>'+s+'</td>')+'</tr>')+'</tbody></table></div>';
+const svg=(w,h,label,html)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">'+html+'</svg>';
+const txt=(x,y,value,size=12,c=text,weight=400,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+value+'</text>';
+const line=(x,y,x1,y1,c=grid,s=1,dashed='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x1+'" y2="'+y1+'" stroke="'+c+'" stroke-width="'+s+'" '+(dashed?'stroke-dasharray="'+dashed+'"':'')+'/>';
+const rect=(x,y,w,h,c,tip='',attrs='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" '+(tip?'data-tip="'+tip+'"':'')+' '+attrs+'/>';
+const dot=(x,y,r,c,tip='',alpha=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+alpha+'" '+(tip?'data-tip="'+tip+'"':'')+'/>';
+const lab=(name,k)=>'<h6 class="yg-'+(k?'after':'before')+'">'+name+'</h6>';
+const enabled=(s)=>s.L<0&&s.R>0;
+
+const small=matchMedia('(max-width:700px)');
+function start(){
+ const options='<option value="pool">全部合併</option><option value="equal">逐隻計算再平均</option>'+map(flies,f=>'<option value="'+f.id+'">'+f.id+'</option>');
+
+ root.querySelectorAll('.yg-source').forEach(s=>{
+   s.innerHTML=options;
+   s.onchange=()=>renderChart(s.dataset.view,true);
+ });
+ el('matrix').onchange=conditional;
+ el('fitmode').onchange=regression;
+ el('sideview').onchange=()=>{
+   for(const v of ['pre','post','both'])el('side-'+v).hidden=el('sideview').value!==v;
+ };
+ el('waveview').onchange=()=>{
+    el('timeheat').hidden=el('waveview').value!=='speed';
+    el('accplot').hidden=!el('timeheat').hidden;
+ };
+ el('export').onclick=download;
+ directions();initialMatrices();waveMaps(D.equal);render(true);
+}
+function source(view){
+ const value=root.querySelector('[data-view="'+view+'"]').value;
+ return [pool,D.equal,...flies].find(d=>d.id===value);
+}
+function download(){
+ const rows=[['fly','trial','epoch','grating_deg_s','static_5s_deg_s','shared_baseline_deg_s','raw_yaw_deg_s','corrected_yaw_deg_s','raw_same','corrected_same']];
+ for(const f of flies)for(const [trial,i,s,b,y,,,base] of f.segments)rows.push([f.id,trial,i,s,b,base,y,+(y-base).toFixed(9),+(s*y>0),+(s*(y-base)>0)]);
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='light_grid_yaw_baseline.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function directions(){
+ let o='',w=1050,h=66+N*37;
+ const x=(c,v)=>c+v*1.98;
+ for(let i=0;i<N;i+=2)o+=rect(0,52+i*37,w,37,'#f2f7f5');
+ for(const [c,k] of [[282,0],[602,1]]){
+  o+=txt(c,17,names[k],16,colors[k],700);
+  for(const t of [-60,-30,0,30,60])o+=txt(x(c,t),41,String(t).replace('-','−'),12,muted)+line(x(c,t),51,x(c,t),h-14,t?'#dbe6e0':'#708d83',t?1:1.35);
+ }
+ for(const [c,t,u]of [[24,'果蠅',''],[90,'基線','°/s'],[811,'半差','°/s'],[889,'雙向 trial','前 → 後'],[990,'校正後','方向判讀']])o+=txt(c,18,t,14,text,650)+txt(c,41,u,12,muted);
+ const rows=[];
+ for(const [i,f] of flies.entries()){
+  const y=75+i*37,[u,v]=f.pair;
+  o+=txt(24,y,f.id,14,text,700)+txt(90,y,sig(f.base),13.5,text,500);
+  for(const [c,d]of [[282,u],[602,v]]){
+   const a=x(c,d.L),b=x(c,d.R),t=f.id+' · 左移 '+sig(d.L)+' · 右移 '+sig(d.R)+' °/s';
+   o+=line(a,y-5,b,y-5,'#8aa6a1',2.6)+dot(a,y-5,5.6,left,t)+rect(b-5.2,y-10.2,10.4,10.4,right,t);
+   o+=txt(Math.min(a,b)-9,y,sig(Math.min(d.L,d.R),1),12.5,a<b?left:right,500,'end')+txt(Math.max(a,b)+9,y,sig(Math.max(d.L,d.R),1),12.5,b>a?right:left,500,'start');
+  }
+  const reason=enabled(v)?'左右皆跟隨':v.L>0&&v.R<0?'兩側皆反向':v.L>=0?'兩側都右轉':'兩側都左轉';
+  o+=txt(811,y,sig(v.half),14,post,600)+txt(889,y,u.repeat+' → '+v.repeat,14)+txt(990,y,reason,14,enabled(v)?post:muted,600);
+  rows.push([f.id,...f.trialBases.map(x=>sig(x)),sig(f.base),sig(u.L)+' → '+sig(v.L),sig(u.R)+' → '+sig(v.R),u.nL+' → '+v.nL,u.nR+' → '+v.nR,u.repeat+' → '+v.repeat]);
+ }
+ el('lines').innerHTML=svg(w,h,'每隻校正前後的左右平均轉速、半差與雙向 trial 數',o);
+ el('bases').innerHTML=table(['果蠅','靜止 T1','靜止 T2','靜止 T3','共用基線 (°/s)','左移轉速','右移轉速','左同向 /36','右同向 /36','雙向 /3'],rows);
+}
+function bars(){
+ const d=source('bars');
+ const sets=[['每段 5 秒',q=>q.epoch],['全部移動幀',q=>q.correlations.all],['高速轉向幀',q=>q.correlations.fast]];
+ const mini=small.matches;
+ const draw=(list,label)=>{
+  let w=mini?390:930,h=mini?185:280,lo=mini?39:53,top=mini?25:34,base=h-52;
+  const dots=d.id==='equal';
+  const numbers=list.flatMap(([_,fn])=>(dots?flies:[d]).flatMap(f=>f.pair.flatMap(q=>fn(q).slice(0,2))));
+  const bottom=Math.min(0,Math.floor(Math.min(...numbers)*5)/5), high=Math.min(1,Math.max(.2,Math.ceil(Math.max(...numbers)*5)/5));
+  const Y=v=>base-(v-bottom)*(base-top)/(high-bottom);
+  let html='',step=(high-bottom)>.61?.2:.1;
+  for(let i=Math.round(bottom/step);i<=Math.round(high/step);i++){
+   const v=i*step;
+   html+=line(lo,Y(v),w-10,Y(v),i?grid:'#8a9f95',i ? .85 : 1.25)+txt(lo-8,Y(v)+4,fmt(v,1),12,muted,400,'end');
+  }
+  const size=(w-lo-10)/list.length;
+  for(const [i,[title,fn]]of list.entries()){
+   const x=lo+size*(i+.5);
+   html+=txt(x,15,title,14,text,650);
+   if(i)html+=line(x-size/2,2,x-size/2,h-2,'#c7d7d1');
+   for(let j=0;j<2;j++){
+    const cx=x+size*(j?1:-1)/4;
+    html+=txt(cx,h-31,['Pearson r','Spearman ρ'][j],13,text,600);
+    d.pair.forEach((q,k)=>{
+     const v=fn(q)[j],px=cx+(k?1:-1)*size*.095,bw=size*.146;
+     html+=rect(px-bw/2,Math.min(Y(v),Y(0)),bw,Math.abs(Y(0)-Y(v)),colors[k],title+' · '+names[k]+' '+fmt(v,5),'opacity=".72"')+
+      line(px-bw/2,Y(v),px+bw/2,Y(v),colors[k],2)+txt(px,h-10,fmt(v),13,colors[k],650);
+    });
+    if(dots)flies.forEach((f,o)=>{
+     const dx=(o-(N-1)/2)*size*.013;
+     const xa=cx-size*.095+dx,xb=cx+size*.095+dx;
+     const a=fn(f.pair[0])[j],b=fn(f.pair[1])[j],hint=f.id+' · '+fmt(a,4)+' → '+fmt(b,4);
+     html+=line(xa,Y(a),xb,Y(b),'#889992',.8)+dot(xa,Y(a),2.6,raw,hint)+dot(xb,Y(b),2.6,post,hint);
+    });
+   }
+  }
+  return svg(w,h,label,html);
+ };
+ el('bars').innerHTML=mini?map(sets,t=>draw([t],t[0])):draw(sets,'校正前後的逐段與逐幀相關係數');
+ el('cordetail').innerHTML=table(['逐幀分析','轉速 r','轉速 ρ','加速度 r','加速度 ρ'],[['all','全部移動'],['fast','高速轉向'],['left','左移'],['right','右移']].map(([k,title])=>[title,...seq(4).map(i=>comp(d,v=>v.correlations[k][i],4))]));
+}
+function range(values,pad=.09,zero=true){
+ const lo=Math.min(...values),hi=Math.max(...values),r=Math.max(hi-lo,.0001);
+ let a=lo-pad*r,b=hi+pad*r;
+ if(zero){a=Math.min(0,a);b=Math.max(0,b)}
+ const unit=Math.pow(10,Math.floor(Math.log10((b-a)/4)));
+ const step=([1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*unit>=(b-a)/5)||10)*unit;
+ const ticks=[];for(let j=Math.floor(a/step);j<=Math.ceil(b/step);j++)ticks.push(j*step);
+ return ticks;
+}
+function axes(x0,x1,xt,yt,unit,axis,dec=0,wide=false){
+ const w=wide?700:462,h=255,l=58,r=w-19,t=30,b=207;
+ const X=v=>l+(r-l)*(v-x0)/(x1-x0);
+ const Y=v=>b-(v-yt[0])*(b-t)/(yt.at(-1)-yt[0]);
+ let o=txt(6,15,unit,12,muted,500,'start');
+ for(const y of yt)o+=line(l,Y(y),r,Y(y),Math.abs(y)<1e-9?'#839e95':grid)+txt(l-7,Y(y)+4,Number(y.toPrecision(5)).toString().replace('-','−'),11.5,muted,400,'end');
+ if(x0<0&&x1>0)o+=line(X(0),t,X(0),b,'#acbfba',1,'4 3');
+ for(const x of xt)o+=txt(X(x),b+18,fmt(x,dec),11.8,muted);
+ o+=txt((l+r)/2,h-6,axis,12.6);
+ return {w,h,X,Y,o};
+}
+function regression(){
+ const d=source('fit'), mode=el('fitmode').value, isAcc=mode==='fitA', fit=d.pair.map(t=>t[mode]);
+ const vals=fit.flatMap(f=>[...f.y,...[-36,36].map(x=>f.slope*x+f.intercept)]);
+ const ticks=range(vals), unit=isAcc?'轉向加速度 (°/s²)':'轉速 (°/s)';
+ el('fitplots').innerHTML=map(fit,(f,k)=>{
+  const {w,h,X,Y,o}=axes(-38,38,[-36,-24,-12,0,12,24,36],ticks,unit,'光柵速度 (°/s)');
+  let plot=o;
+  for(let i=0;i<f.x.length;i++){
+   const speed=D.speeds[i%12],key=mode==='stacked'?flies[Math.floor(i/12)].id+' · ':'';
+   plot+=dot(X(f.x[i]),Y(f.y[i]),mode==='stacked'?3.3:4.5,colors[k],key+names[k]+' · 光柵 '+sig(speed,0)+' °/s · '+fmt(f.y[i],2)+(isAcc?' °/s²':' °/s'),mode==='stacked' ? .65 : .9);
+  }
+  plot+=line(X(-36),Y(f.intercept-36*f.slope),X(36),Y(f.intercept+36*f.slope),colors[k],2.3);
+  return '<div>'+lab(names[k]+'　'+(d.id==='equal'?'平均 ':'')+'R² = '+fmt(f.r2,4),k)+svg(w,h,names[k]+' '+unit+'分箱迴歸',plot)+'</div>';
+ });
+ el('fitresult').innerHTML='<div class="yg-stats"><span>分箱 r　'+pair(fit.map(f=>f.r),4)+'</span><span>斜率　'+pair(fit.map(f=>f.slope),4)+'</span><span>截距　'+pair(fit.map(f=>f.intercept),2)+(isAcc?' °/s²':' °/s')+'</span></div>';
+}
+const palette=[[23,71,131],[82,155,209],[255,243,213],[244,148,73],[165,18,49]];
+function heat(panels,opts){
+ const values=panels.flatMap(p=>p.z.flat()).filter(v=>v>0).sort((a,b)=>a-b);
+ const q=frac=>values[Math.floor((values.length-1)*frac)];
+ let levels=[0,.25,.5,.75,1].map(q);
+ if(levels.some((v,j)=>j&&v<=levels[j-1]))levels=seq(5).map(i=>q(0)+i*(q(1)-q(0))/4);
+ const log=levels[4]>4*levels[3];
+ function shade(v){
+  if(v===0)return '#fff';
+  let i=0;while(i<3&&v>levels[i+1])i++;
+  const scale=z=>log&&i===3?Math.log(z):z;
+  const r=(scale(v)-scale(levels[i]))/(scale(levels[i+1])-scale(levels[i])||1);
+  return 'rgb('+palette[i].map((a,j)=>Math.round(a+r*(palette[i+1][j]-a))).join(',')+')';
+ }
+ const charts=map(panels,({z,title},k)=>{
+  const tall=opts.mini?146:217,w=426,h=tall+69,l=62,dx=351/z.length,dy=tall/z[0].length;
+  let html=txt(3,13,opts.ytitle,12,muted,500,'start');
+  for(const [i,col]of z.entries()){
+   const x=l+i*dx;
+   for(const [j,v] of col.entries()){
+    const y=23+(col.length-j-1)*dy;
+    html+=rect(x,y,dx,dy,shade(v),opts.tip(i,j)+' · '+fmt(v,3)+'%','class="yg-cell"');
+    if(opts.mini)html+=txt(x+dx/2,y+dy/2+5,fmt(v,1),14,(v<levels[1]*.86||v>levels[3]+.55*(levels[4]-levels[3]))?'#fff':'#18342b',600);
+   }
+   html+=txt(x+dx/2,23+tall+17,opts.x[i],opts.mini?13:11.4);
+  }
+  if(opts.mini)for(let j=0;j<3;j++)html+=txt(l-8,23+tall-(j+.5)*dy+4,opts.y[j],12,text,500,'end');
+  else{
+   const lo=opts.edges[0],hi=opts.edges.at(-1),Y=v=>23+tall*(hi-v)/(hi-lo);
+   html+=line(l,Y(0),l+351,Y(0),'#233b36',.9,'4 3');
+   for(const v of [lo,lo/2,0,hi/2,hi])html+=txt(l-6,Y(v)+4,fmt(v,0),11.5,muted,400,'end');
+  }
+  html+=txt(l+175.5,h-4,opts.xtitle,12);
+  return '<div class="yg-map">'+lab(title,k%2)+svg(w,h,title+' '+opts.ytitle,html)+'</div>';
+ });
+ return '<div class="yg-heat">'+charts+'<div class="yg-scale" style="background:linear-gradient(0deg,'+palette.map(ch=>'rgb('+ch.join(',')+')').join(',')+')"><b>%</b>'+map(levels,(v,i)=>'<i style="bottom:calc('+i*25+'% + 0px);transform:translateY(50%)">'+Number(v.toPrecision(3))+'</i>')+'</div></div>';
+}
+
+function initialMatrices(){
+ const panels=['givenStim','givenTurn'].flatMap((key,i)=>D.equal.pair.map((q,k)=>({
+   z:q[key],title:['P（果蠅轉向｜光柵方向）','P（光柵方向｜果蠅轉向）'][i]+'　'+names[k]
+ })));
+ const x=['左移','靜止','右移'],y=['左轉','停轉','右轉'];
+ el('matrix-pairs').innerHTML=heat(panels,{x,y,mini:true,tip:(i,j)=>x[i]+' · '+y[j],xtitle:'光柵方向',ytitle:'果蠅轉向'});
+}
+function conditional(){
+ const d=source('conditional'),field=el('matrix').value,rev=field==='givenTurn',mini=rev||field==='givenStim',acc=field==='heatA';
+
+ const orig=field==='original';
+ el('original').hidden=!orig;
+ el('maps').hidden=orig;
+ root.querySelector('[data-view="conditional"]').hidden=orig;
+ if(orig)return;
+ const turn=['左轉','停轉','右轉'],stim=['左移','靜止','右移'],edges=acc?D.ae:D.ye;
+ const x=mini?(rev?turn:stim):D.speeds,y=rev?stim:turn;
+ const unit=acc?' °/s²':' °/s';
+ const panels=d.pair.map((v,k)=>({z:rev?v[field][0].map((_,j)=>v[field].map(row=>row[j])):v[field],title:names[k]}));
+ const tip=(i,j)=>mini?x[i]+' · '+y[j]:'光柵 '+sig(x[i],0)+' °/s · '+fmt(edges[j],1)+' 至 '+fmt(edges[j+1],1)+unit;
+ el('maps').innerHTML=heat(panels,{x,y,mini,tip,edges,ytitle:mini?(rev?'光柵方向':'果蠅轉向'):(acc?'轉向加速度 (°/s²)':'果蠅轉速 (°/s)'),xtitle:mini?(rev?'果蠅轉向':'光柵方向'):'光柵速度 (°/s)'});
+}
+function waveMaps(d){
+ const data=[0,d.base].map(b=>d.wave.map(r=>r[0].map(v=>v-b)));
+ const peak=Math.ceil(Math.max(...data.flat(2).map(Math.abs)));
+ let parts='';
+ for(const [k,z] of data.entries()){
+  let o=txt(2,13,'光柵速度 (°/s)',12,muted,500,'start');
+  for(const [j,row] of z.entries()){
+   const y=22+18*(11-j);
+   o+=txt(47,y+13,sig(D.speeds[j],0),11.5,text,500,'end');
+   for(const [i,val]of row.entries()){
+    const h=2+2*val/peak,ii=Math.min(3,Math.floor(h));
+    const col=palette[ii].map((v,c)=>Math.round(v+(h-ii)*(palette[ii+1][c]-v)));
+    o+=rect(54+3.5*i,y,3.5,18,'rgb('+col.join(',')+')',fmt(D.times[i],2)+' s · 光柵 '+sig(D.speeds[j],0)+' °/s · 轉速 '+fmt(val,2)+' °/s','class="yg-cell"');
+   }
+  }
+  for(let i=0;i<=5;i++)o+=txt(54+i*70,254,i,12);
+  o+=txt(229,275,'起動後時間 (s)',12);
+  parts+='<div class="yg-map">'+lab(names[k],k)+svg(422,281,'轉速時程 '+names[k],o)+'</div>';
+ }
+ el('timeheat').innerHTML='<div class="yg-heat">'+parts+'<div class="yg-scale" style="background:linear-gradient(0deg,'+palette.map(ch=>'rgb('+ch.join(',')+')').join(',')+')"><b>°/s</b>'+map(seq(5),i=>'<i style="bottom:'+i*25+'%;transform:translateY(50%)">'+fmt((i-2)*peak/2,1)+'</i>')+'</div></div>';
+}
+function trials(){
+ const d=source('trial');
+ el('trialtable').innerHTML=table(['Trial','五秒段 r','逐幀 r','逐幀 ρ','分箱 R²','逐幀斜率'],[0,1,2].map(i=>['T'+(i+1),...['epoch','r','rho','r2','slope'].map(k=>comp(d,q=>{
+  const t=q.trials[i];return k==='epoch'?t.epoch[0]:k==='r'?t.corr[0]:k==='rho'?t.corr[1]:t[k];
+ }))]));
+}
+function renderChart(view,reset){
+ if(view==='trial')return trials();
+ if(view==='bars')return bars();
+ if(view==='conditional')return conditional();
+ const selected=source('fit');
+ if(reset){
+  const control=el('fitmode'),old=control.value;
+  const modes=[['fit','移動幀 · 每個速度一點'],['segmentFit','五秒段 · 每個速度一點'],['fitA','轉向加速度 · 每個速度一點']];
+  if(selected===pool)modes.unshift(['stacked',N+' 隻 × 12 種速度 · '+12*N+' 點']);
+  control.innerHTML=map(modes,([k,name])=>'<option value="'+k+'">'+name+'</option>');
+  if(modes.some(x=>x[0]===old)&&selected!==pool)control.value=old;
+ }
+ regression();
+}
+function render(reset){
+ for(const name of ['bars','fit','conditional','trial'])renderChart(name,reset);
+}
+const tip=el('tooltip');
+root.addEventListener('pointermove',e=>{
+ const mark=e.target.closest('[data-tip]');
+ if(!mark){tip.hidden=true;return;}
+ tip.textContent=mark.dataset.tip;tip.hidden=false;
+ tip.style.left=Math.max(5,Math.min(e.clientX+13,innerWidth-tip.offsetWidth-10))+'px';
+ tip.style.top=(e.clientY+20+tip.offsetHeight<innerHeight?e.clientY+14:e.clientY-tip.offsetHeight-12)+'px';
+});
+for(const name of ['pointerleave','click','change'])root.addEventListener(name,()=>tip.hidden=true);
+window.addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+small.addEventListener('change',()=>render(false));
+start();
+})();
+</script>
+</div>
