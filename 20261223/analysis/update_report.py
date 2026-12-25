@@ -127,7 +127,7 @@ def adjust_daily(s):
   ly=(k=='I04');a=s.index('id="daily-'+('grid' if ly else 'sweep')+'-'+k+'"')
   start=s.index('<figure',a);end=s.index('</figure>',start)+9
   fl=full[k]
-  panel=heading_for_test(fl,'光柵' if ly else '亮條').replace('共用基線','刺激靜止時的前進主峰').replace('靜止 °/s','靜止均值 °/s')
+  panel=heading_for_test(fl,'光柵' if ly else '亮條').replace('共用基線','前進轉速擬合峰位').replace('靜止 °/s','靜止均值 °/s')
   if not ly:
    end=s.index('</figure>',end)+9
    panel+=curve(fl)
@@ -182,7 +182,7 @@ def apply_changes(s):
   i=s.rindex('<section ',0,s.index('data-fig="'+tag+'"'));j=s.index('</section>',i)+10
   s=s[:i]+sector_panel(name,s[i:j],results)+s[j:]
  s=change_directions(s)
- s=s.replace('扣除靜止主峰後分早晚計算','扣除刺激靜止、果蠅前進時的主峰後分早晚計算')
+ s=s.replace('扣除靜止主峰後分早晚計算','扣除靜止期前進轉速的二次擬合峰位後分早晚計算')
  if 'id="direction-legend-css"' not in s:
   s=s.replace('</head>','''<style id="direction-legend-css">
   .dir-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.8rem auto 1rem;font-size:.9rem;line-height:1.65;text-align:left;color:#3c5553}

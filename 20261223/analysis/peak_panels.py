@@ -17,7 +17,24 @@ from matplotlib.ticker import MaxNLocator
 from matplotlib.colors import LinearSegmentedColormap
 from PIL import Image
 from lxml import html
-ids0={'yg':'A02 A03 C01 E01 E02 E03 E04 I04'.split(),'sw':'I02 I08 J05 J06 J07 J08'.split()}
+ids0={'yg':'A02 A03 C01 E01 E02 E03 E04 I04'.split(),'sw':'I02 I08 J05 J06 J07 J08 L03 L11'.split()}
+def quadratic_top(values):
+ # Estimate a single baseline per fly. The fit is restricted to the connected
+ # 80%-of-maximum region around the highest peak, without pooling distinct modes.
+ y=np.hstack(values)
+ x=np.arange(np.floor(y.min())-100,np.ceil(y.max())+100,.025)
+ curve,mode,_,_=kde(values,x,.025)
+ i=int(curve.argmax());h=float(curve[i]);low=i;high=i
+ while low>0 and curve[low-1]>=.8*h:low-=1
+ while high+1<len(x) and curve[high+1]>=.8*h:high+=1
+ if high-low<2:raise ValueError('Insufficient points on peak')
+ span=slice(low,high+1)
+ a,b,c=np.polyfit(x[span]-mode,curve[span],2)
+ v=mode-b/(2*a) if a<0 else np.nan
+ if not (x[low]<=v<=x[high]):raise ValueError('No concave vertex on peak')
+ coeff=[a,2*a*(v-mode)+b,np.polyval([a,b,c],v-mode)]
+ residual=-coeff[1]/(2*coeff[0])
+ return x,curve,float(v),dict(walking=float(v),window=[float(x[low]),float(x[high])],height=float(coeff[2]),curvature=float(a),post=float(residual))
 def peak_data(name):
  forward_samples=dict(np.load(stage/'forward_samples.npz'))
  flies=[]; waves=[];oi=[];table=[];traces=[];B=[];groups=[]
@@ -29,8 +46,8 @@ def peak_data(name):
   combined=np.concatenate([a['static'] for a in records])
   raw=[forward_samples[k+str(j)] for j in (1,2,3)]
   all_forward=np.hstack(raw)
-  axis=np.arange(np.floor(all_forward.min())-100,np.ceil(all_forward.max())+100,.025)
-  curve,base,peakval,zero=kde(raw,axis,.025)
+  axis,curve,base,fitted=quadratic_top(raw)
+  peakval=fitted['height'];zero=fitted['post']
   assert abs(zero)<.00001
   e=np.vstack([gr.epochs(a,j) for j,a in enumerate(records,1)])
   assert e.shape==(72,7) and np.allclose(np.sort(e[:,2]),np.repeat(sp,6))
@@ -83,10 +100,10 @@ def peak_data(name):
  for row in [0,1]:
   def means(a):return np.stack([a[1:,a[0]==s].mean(axis=1) for s in sp],axis=1)
   tables.append([means(g[row]) for g in groups]);aggregate.append(means(np.hstack([g[row]for g in groups])))
- lim=80
- z=np.linspace(-lim,lim,2001)
+ lim=120 if max(abs(item[2])for item in waves)>54 else 80
+ z=np.linspace(-lim,lim,int(lim*25)+1)
  dens=np.array([[np.interp(z+b*base,ax,curve)for ax,curve,base,mx,v in waves]for b in (0,1)])
- assert np.max(abs(z[dens[1].argmax(1)]))<.00001
+ assert max(abs(v[-1])for v in waves)<1e-6
  np.savez_compressed(stage/(name+'_calc.npz'),B=B,oi=oi,traces=traces,tl=tl,each=each,se=se,pool=pf,table=tables,aggregate=aggregate,z=z,density=dens,post=[v[-1]for v in waves])
  (stage/(name+'_stats.json')).write_text(json.dumps(gr.clean(data),default=lambda x:x.tolist(),allow_nan=False),'utf8')
  print('done',name,lim, np.mean(oi,0),flush=True)
@@ -124,7 +141,7 @@ def walking_check():
   def peak(ls):
    a=np.hstack(ls)
    return float(kde(ls,np.arange(np.floor(a.min())-100,np.ceil(a.max())+100,.025),.025)[1])
-  out[k]=dict(walking=peak(trials),all=peak(allv),fraction=sum(nb)/sum(tot))
+  out[k]=dict(**quadratic_top(trials)[3],all=peak(allv),fraction=sum(nb)/sum(tot))
   print(k,out[k],flush=True)
  (stage/'walking.json').write_text(json.dumps(out),'utf8')
  np.savez_compressed(stage/'forward_samples.npz',**forward_samples)
@@ -305,10 +322,10 @@ def overview(fl,stim):
  g=''
  for j in range(n):
   if j%2==0:g+=box(0,51+40*j,1140,40,'#f2f7f5')
- for x,a,b in [(32,'果蠅','個體'),(110,'前進主峰','°/s'),(896,'半差','°/s'),(985,'雙向試次','前 → 後'),(1087,'校正後','方向判讀')]:
+ for x,a,b in [(32,'果蠅','個體'),(110,'擬合峰位','°/s'),(896,'半差','°/s'),(985,'雙向試次','前 → 後'),(1087,'校正後','方向判讀')]:
   g+=txt(x,17,a,14,bold=660)+txt(x,40,b,12.5)
  for i,x in enumerate([328,681]):
-  g+=txt(x,17,['校正前','扣除同隻前進主峰後'][i],15,[blue,sea][i],bold=650)
+  g+=txt(x,17,['校正前','扣除同隻擬合峰位後'][i],15,[blue,sea][i],bold=650)
   for v in [-60,-30,0,30,60]:
    xx=x+2.0*v
    g+=ln(xx,50,xx,h0-9,'#7a8a86' if not v else '#dbe5df',1.1)+txt(xx,40,str(v),12)
@@ -396,25 +413,28 @@ def motion(name):
  walk=json.loads((stage/'walking.json').read_text('utf8'))
  np.testing.assert_allclose(base,[walk[k]['walking']for k in ids],atol=1.e-6)
  panels=[]
- for i,tag in enumerate(['刺激靜止、果蠅前進 · 原始轉速','同一批前進樣本 · 扣除各隻主峰後']):
-  lim=60
-  v=Plot((-lim,lim),(0,density.max()*1.10),yaw,'轉速機率密度（s/°）',np.arange(-60,61,20),W=485,H=280,left=72)
+ for i,tag in enumerate(['刺激靜止、果蠅前進 · 原始轉速','同一批前進樣本 · 扣除擬合峰位後']):
+  lim=60 if max(abs(base))<=54 else int(z[-1])
+  v=Plot((-lim,lim),(0,density.max()*1.10),yaw,'轉速機率密度（s/°）',np.arange(-lim,lim+1,20 if lim<=80 else 40),W=485,H=280,left=72)
   v.bg+=ln(v.X(0),v.u,v.X(0),v.b,ink,1.15,'4 3')
-  m=abs(z)<=61
+  m=abs(z)<=lim
   for j,lny in enumerate(density[i]):
    v.line(z[m],lny[m],pal[j],1.7,.88,ids[j])
   for j,lny in enumerate(density[i]):
    pk=base[j] if i==0 else 0
-   v.g+=dot(v.X(pk),v.Y(lny.max()),pal[j],3.4,ids[j]+f'　前進主峰 {pk:+.3f} °/s')
+   fit=walk[ids[j]];a0,b0=np.array(fit['window'])-i*base[j]
+   xx0=np.linspace(a0,b0,41)
+   v.line(xx0,fit['height']+fit['curvature']*(xx0-pk)**2,pal[j],2.7,1,ids[j]+' · 局部二次擬合')
+   v.g+=dot(v.X(pk),v.Y(fit['height']),pal[j],3.4,ids[j]+f'　擬合峰位 {pk:+.3f} °/s')
   panels.append(v.draw(tag))
  tab='<div class="rv-scroll"><table class="rv-table"><thead><tr><th>有號轉速（°/s）</th>'+''.join(f'<th>{k}</th>'for k in ids)+'</tr></thead><tbody>'
  avgs=[np.mean(np.array(a['segments'])[:,3]) for a in fl]
- for n,vec,focus in [('含停步的原均值',avgs,False),('前進主峰 · 扣除量',base,True),('校正後前進主峰',posterr,True),('含停步的原主峰',[walk[k]['all']for k in ids],False)]:
+ for n,vec,focus in [('含停步的原均值',avgs,False),('擬合峰位 · 扣除量',base,True),('校正後擬合頂點',posterr,True),('含停步的原主峰',[walk[k]['all']for k in ids],False)]:
   tab+='<tr'+(' style="background:#e7f5f2;font-weight:650"' if focus else '')+'><th>'+n+'</th>'+''.join(f'<td>{(v if abs(v)>=.0005 else 0):+.3f}</td>'for v in vec)+'</tr>'
  info['baseline']=dict(ids=ids,offset=base,old=avgs,post=posterr)
- add('J','以刺激靜止、果蠅前進時的轉速主峰校正',row(panels)+legend(ids)+tab+'</tbody></table></div>','每色一隻，圓點為主峰，虛線為 0°/s。兩圖放大 ±60°/s，找峰使用完整分布。每隻取 72 個刺激靜止段內前進速率 ≥ 0.5 mm/s 的樣本。3 次 trial 的轉速密度曲線等權平均後，最高點的轉速即為校正量。'+
+ add('J','刺激靜止、果蠅前進時的轉速校正 · 局部二次擬合',row(panels)+legend(ids)+tab+'</tbody></table></div>','每色一隻，粗線為局部二次擬合，圓點為頂點，虛線為 0°/s。每隻取 72 個刺激靜止段內前進速率 ≥ 0.5 mm/s 的樣本。3 次 trial 的轉速密度曲線等權平均後，在最高點周圍的連續 ≥80% 峰高區間擬合二次曲線，以頂點的轉速為校正量。'+
   '</p><p class="rv-note">每隻 3 次 trial 的全部有號轉速都減去這一個值。表中含停步的均值與主峰僅供比較。'+
-  '</p><details class="rv-raw"><summary>取樣與校正方法</summary><p class="rv-note">每次取 24 個移動前的 5 秒靜止段，排除最初 15 秒適應期。逐幀轉速用 1 秒置中滑動平均，每次以高斯核密度估計及 Scott 頻寬找出分布，再取三次平均曲線的主峰。舊均值為各段先依有效時間加權再將 72 段等權平均。前進速率取身體前向分量。歸零只約束刺激靜止且果蠅前進時的主峰，這個偏移也可能含個體的自然轉向。</p></details><p hidden>')
+  '</p><details class="rv-raw"><summary>取樣與校正方法</summary><p class="rv-note">每次取 24 個移動前的 5 秒靜止段，排除最初 15 秒適應期。逐幀轉速用 1 秒置中滑動平均，每次以高斯核密度估計及 Scott 頻寬找出分布，再對三次等權平均密度的主峰頂部做局部二次擬合。舊均值為各段先依有效時間加權再將 72 段等權平均。前進速率取身體前向分量。歸零只約束擬合頂點，這個偏移也可能含個體的自然轉向。</p></details><p hidden>')
 
  titles=['轉速 · 校正前','轉速 · 校正後','轉向角加速度'];names=[yaw,yaw,acc];matrix=[]
  check=[]

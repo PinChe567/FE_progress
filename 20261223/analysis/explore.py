@@ -96,7 +96,7 @@ def qc():
    vs.append((a[a[:,2]>0,4].mean()-a[a[:,2]<0,4].mean())/2)
   status=('保留'+(' · '+'、'.join(q['flags']) if q['flags']else ''))if q['keep']else '僅逐隻 · '+'、'.join(q['reasons'])
   t.append([k,m['fly']['test'],str(q['good'])+'/3',str(q['high'])+'/3',f"{q['walk']:.1f}",f"{stats[k]['walking']:+.2f}" if k in stats else '—',f'{np.mean(vs):+.2f}',status])
- return '<details><summary>品質篩選 · 8 隻保留 6 隻</summary>'+table(['個體','Test','追蹤合格','末暗期重度偏側','行走中位數（%）','前進主峰（°/s）','半差（°/s）','群體分析'],t)+'</details><p class="exnote">K06 的行走比例中位數為 13.0%，低於 20% 門檻。見 <a href="#daily-sweep-K06">逐隻結果</a> 與 <a href="#chart-DL">加入 K06 後的比較（DL）</a>。</p>'
+ return '<details><summary>品質篩選 · 8 隻保留 6 隻</summary>'+table(['個體','Test','追蹤合格','末暗期重度偏側','行走中位數（%）','擬合峰位（°/s）','半差（°/s）','群體分析'],t)+'</details><p class="exnote">K06 的行走比例中位數為 13.0%，低於 20% 門檻。見 <a href="#daily-sweep-K06">逐隻結果</a> 與 <a href="#chart-DL">加入 K06 後的比較（DL）</a>。</p>'
 
 def stability():
  def ok(t):return t['R15'] is not None and t['R60'] is not None
